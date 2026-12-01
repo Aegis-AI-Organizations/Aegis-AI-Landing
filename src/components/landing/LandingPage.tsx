@@ -176,77 +176,53 @@ function Hero() {
   );
 }
 
-/* ---------- Chiffres + manifeste ---------- */
-function Context() {
+/* ---------- Problème ---------- */
+function Problem() {
   const { t } = useLanguage();
-  const stats = [
+  const facts = [
     {
-      label: t("Avant de détecter une intrusion"),
       to: 277,
       unit: t("jours"),
-      text: t("en moyenne. Autant de temps offert à l'attaquant."),
+      text: t("jours en moyenne avant de détecter une intrusion."),
       src: "IBM Cost of a Data Breach, 2023",
     },
     {
-      label: t("Coût d'une brèche"),
       to: 4.45,
       decimals: 2,
       unit: "M$",
-      text: t("en moyenne, tous secteurs confondus."),
+      text: t("de coût moyen pour une brèche."),
       src: "IBM Cost of a Data Breach, 2023",
     },
     {
-      label: t("Erreur humaine"),
       to: 68,
       unit: "%",
-      text: t(
-        "des violations viennent d'une simple erreur. Une configuration oubliée suffit.",
-      ),
+      text: t("des violations viennent d'une simple erreur."),
       src: "Verizon DBIR, 2024",
     },
   ];
   return (
-    <section className="sec">
+    <section className="sec problem">
       <div className="wrap">
-        <div className="stats">
-          {stats.map((s, i) => (
-            <Reveal
-              key={s.label}
-              className="surface stat spot"
-              delay={i * 0.08}
-              onPointerMove={trackSpot}
-            >
-              <span className="label">{s.label}</span>
+        <ScrollText
+          as="p"
+          className="manifesto"
+          end={0.42}
+          parts={[
+            t("Un audit photographie votre infrastructure un jour par an."),
+            { text: t("Les 364 autres, vous avancez sans filet."), tone: "em" },
+          ]}
+        />
+        <div className="facts">
+          {facts.map((f, i) => (
+            <Reveal key={f.src + f.to} className="fact" delay={i * 0.08}>
               <div className="n">
-                <CountUp to={s.to} decimals={s.decimals} />
-                <small>{s.unit}</small>
+                <CountUp to={f.to} decimals={f.decimals} />
+                <small>{f.unit}</small>
               </div>
-              <p>{s.text}</p>
-              <span className="src">{s.src}</span>
+              <p>{f.text}</p>
+              <span className="src">{f.src}</span>
             </Reveal>
           ))}
-        </div>
-        <div className="mani" style={{ marginTop: 136 }}>
-          <div className="side">
-            <span className="label">{t("Pourquoi maintenant")}</span>
-            <p>
-              {t(
-                "Les attaquants utilisent déjà l'IA pour trouver vos failles plus vite. Votre défense peut faire de même, sans aucun risque.",
-              )}
-            </p>
-          </div>
-          <ScrollText
-            as="p"
-            className="manifesto"
-            end={0.42}
-            parts={[
-              t(
-                "Un audit de sécurité photographie votre infrastructure un jour par an. Les 364 autres, vous avancez sans filet. Aegis la teste chaque jour,",
-              ),
-              { text: t("sur une copie,"), tone: "hl" },
-              t("pour que votre production ne soit jamais touchée."),
-            ]}
-          />
         </div>
       </div>
     </section>
@@ -832,7 +808,7 @@ export default function LandingPage() {
         <SiteNav page="home" />
         <main>
           <Hero />
-          <Context />
+          <Problem />
           <Story />
           <Tour />
           <Guarantees />

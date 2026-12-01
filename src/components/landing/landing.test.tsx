@@ -166,6 +166,22 @@ describe("landing", () => {
     expect(question).toHaveAttribute("aria-expanded", "false");
   });
 
+  it("states the problem in one sentence with sourced figures", () => {
+    const { container } = render(<LandingPage />);
+    const statement = container.querySelector(".manifesto")!.textContent;
+    expect(statement).toContain(
+      "Un audit photographie votre infrastructure un jour par an.",
+    );
+    expect(statement).toContain("Les 364 autres, vous avancez sans filet.");
+    expect(container.querySelectorAll(".facts .fact")).toHaveLength(3);
+    const facts = container.querySelector(".facts") as HTMLElement;
+    expect(
+      within(facts).getAllByText("IBM Cost of a Data Breach, 2023"),
+    ).toHaveLength(2);
+    expect(within(facts).getByText("Verizon DBIR, 2024")).toBeInTheDocument();
+    expect(container.querySelector(".stat")).toBeNull();
+  });
+
   it("keeps the prism under attack and reacts to the pointer and scroll", () => {
     const { container } = render(<LandingPage />);
     advance(2000);
@@ -184,9 +200,6 @@ describe("landing", () => {
     move(cta, 10, 10);
     expect(cta.style.transform).toContain("translate");
     fireEvent.pointerLeave(cta);
-    const card = container.querySelector(".stat") as HTMLElement;
-    move(card, 20, 30);
-    expect(card.style.getPropertyValue("--x")).toBe("20px");
     act(() => {
       window.scrollY = 400;
       window.dispatchEvent(new Event("scroll"));

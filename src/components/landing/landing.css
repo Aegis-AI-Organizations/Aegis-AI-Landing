@@ -872,63 +872,46 @@ html.lenis body {
   color: var(--fg-2);
 }
 
-/* Chiffres */
-.lp .stats {
+/* Problème */
+.lp .manifesto {
+  font: 500 var(--fs-h1) / 1.18 var(--display);
+  letter-spacing: -0.028em;
+  max-width: 24ch;
+  margin: 0 auto;
+  text-align: center;
+}
+.lp .facts {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 20px;
+  gap: var(--space-6);
+  margin-top: var(--space-8);
 }
-.lp .stat {
-  padding: 36px 32px;
+.lp .fact {
   display: grid;
-  gap: 12px;
+  gap: var(--space-2);
   align-content: start;
+  text-align: center;
+  justify-items: center;
 }
-.lp .stat .n {
-  font: 500 48px/1 var(--display);
+.lp .fact .n {
+  font: 500 var(--fs-h2) / 1 var(--display);
   letter-spacing: -0.035em;
   font-variant-numeric: tabular-nums;
 }
-.lp .stat .n small {
-  font-size: 18px;
+.lp .fact .n small {
+  font-size: var(--fs-lead);
   color: var(--muted);
   margin-left: 6px;
   letter-spacing: -0.01em;
 }
-.lp .stat p {
-  color: var(--muted);
-  max-width: 30ch;
+.lp .fact p {
+  font-size: var(--fs-body);
+  color: var(--fg-2);
+  max-width: 28ch;
 }
 @media (max-width: 860px) {
-  .lp .stats {
+  .lp .facts {
     grid-template-columns: 1fr;
-  }
-}
-
-/* Manifeste */
-.lp .mani {
-  display: grid;
-  grid-template-columns: 0.8fr 1.2fr;
-  gap: 64px;
-  align-items: start;
-}
-.lp .mani .side {
-  display: grid;
-  gap: 14px;
-}
-.lp .mani .side p {
-  color: var(--muted);
-  max-width: 36ch;
-}
-.lp .manifesto {
-  font: 500 clamp(24px, 2.6vw, 34px) / 1.32 var(--display);
-  letter-spacing: -0.022em;
-  max-width: 30ch;
-}
-@media (max-width: 860px) {
-  .lp .mani {
-    grid-template-columns: 1fr;
-    gap: 24px;
   }
 }
 
