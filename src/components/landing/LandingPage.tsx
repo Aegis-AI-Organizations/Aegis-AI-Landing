@@ -183,7 +183,7 @@ function Problem() {
     {
       to: 277,
       unit: t("jours"),
-      text: t("jours en moyenne avant de détecter une intrusion."),
+      text: t("en moyenne avant de détecter une intrusion."),
       src: "IBM Cost of a Data Breach, 2023",
     },
     {
