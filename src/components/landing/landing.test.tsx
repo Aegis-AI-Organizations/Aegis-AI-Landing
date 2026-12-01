@@ -519,6 +519,28 @@ describe("landing", () => {
     ).toBeUndefined();
   });
 
+  it.each([["#securite"], ["#pilote"]])(
+    "keeps the rail and the numbers in sync in %s",
+    (scope) => {
+      const { container } = render(<LandingPage />);
+      const rail = container.querySelector(`${scope} .rail i`) as HTMLElement;
+      for (const [progress, lit] of [
+        [0, 1],
+        [0.33, 1],
+        [0.34, 2],
+        [0.66, 2],
+        [0.67, 3],
+        [1, 4],
+      ]) {
+        act(() => triggerFor(`${scope} .steps`).onUpdate?.({ progress }));
+        expect(container.querySelectorAll(`${scope} .step.on`)).toHaveLength(
+          lit,
+        );
+        expect(rail.style.transform).toBe(`scaleX(${progress})`);
+      }
+    },
+  );
+
   it("shows the whole security timeline without motion", () => {
     window.matchMedia = ((query: string) => ({
       matches:

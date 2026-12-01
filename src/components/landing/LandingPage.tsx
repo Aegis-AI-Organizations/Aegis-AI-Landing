@@ -625,7 +625,7 @@ function Timeline({
 }) {
   const steps = useRef<HTMLDivElement>(null);
   const rail = useRef<HTMLElement>(null);
-  const [reached, setReached] = useState(-1);
+  const [lit, setLit] = useState(1);
   const still = useStill();
   const last = items.length - 1;
   useEffect(() => {
@@ -639,19 +639,20 @@ function Timeline({
       onUpdate: (self) => {
         if (rail.current)
           rail.current.style.transform = `scaleX(${self.progress})`;
-        setReached(Math.floor(self.progress * last + 0.02));
+        // Le cercle i s'allume quand le rail rempli atteint son centre (i / last).
+        setLit(Math.floor(self.progress * last + 1e-9) + 1);
       },
     });
     return () => st.kill();
   }, [still, last]);
-  const shown = still ? last : reached;
+  const shown = still ? items.length : lit;
   return (
     <div className="steps" ref={steps}>
       <span className="rail" aria-hidden="true">
-        <i ref={rail} style={still ? { transform: "scaleX(1)" } : undefined} />
+        <i ref={rail} style={{ transform: `scaleX(${still ? 1 : 0})` }} />
       </span>
       {items.map(([k, title, text], i) => (
-        <div key={title} className={`step ${i <= shown ? "on" : ""}`}>
+        <div key={title} className={`step ${i < shown ? "on" : ""}`}>
           <span className="k">{i + 1}</span>
           <span className={`src ${accent.includes(i) ? "acc" : ""}`}>{k}</span>
           <h3 className="h3">{title}</h3>

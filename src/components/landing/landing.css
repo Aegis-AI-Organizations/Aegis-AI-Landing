@@ -1257,8 +1257,9 @@ html.lenis body {
 }
 .lp .steps .rail {
   position: absolute;
-  left: 30px;
-  right: 30px;
+  /* du centre du cercle 1 au centre du cercle 4 : 28px de marge + 16px de rayon */
+  left: 44px;
+  right: calc((100% - 60px) / 4 - 44px);
   top: 47px;
   height: 1px;
   background: var(--line-2);
@@ -1289,12 +1290,19 @@ html.lenis body {
   position: relative;
   z-index: 1;
   transition:
-    background 0.4s,
-    color 0.4s;
+    background 0.25s var(--out),
+    color 0.25s var(--out);
 }
 .lp .step.on .k {
   background: var(--fg);
   color: var(--bg);
+}
+.lp .step > :not(.k) {
+  opacity: 0;
+  transition: opacity 0.25s var(--out);
+}
+.lp .step.on > :not(.k) {
+  opacity: 1;
 }
 .lp .step h3 {
   margin-top: 10px;
