@@ -208,7 +208,12 @@ function Story() {
     if (!wide || prefersReducedMotion()) {
       sc.style.setProperty("--lift", "150px");
       if (clone) clone.style.opacity = "1";
-      return;
+      // Rien n'est épinglé : on montre directement l'état final (faille corrigée).
+      const raf = requestAnimationFrame(() => {
+        setStep(2);
+        setFix(true);
+      });
+      return () => cancelAnimationFrame(raf);
     }
     const render = (p: number) => {
       sc.style.setProperty("--lift", `${Math.min(1, p / 0.2) * 150}px`);
@@ -238,7 +243,7 @@ function Story() {
       k: t("01 · La copie"),
       title: t("Aegis crée une copie de votre infrastructure."),
       text: t(
-        "Vos services sont reproduits à l'identique, à côté de votre production, sans jamais y toucher.",
+        "Vos services sont reproduits sur une copie isolée, hébergée chez Aegis, sans jamais toucher votre production.",
       ),
       chip: <span className="chip">{t("Prête en quelques minutes")}</span>,
     },
@@ -330,6 +335,20 @@ function Tour() {
   const interacted = useRef(false);
   const [view, setView] = useState<ConsoleView>("overview");
   const inView = useInView(section);
+
+  useEffect(() => {
+    const el = section.current;
+    if (!el) return;
+    const stop = () => {
+      interacted.current = true;
+    };
+    el.addEventListener("pointerenter", stop);
+    el.addEventListener("focusin", stop);
+    return () => {
+      el.removeEventListener("pointerenter", stop);
+      el.removeEventListener("focusin", stop);
+    };
+  }, []);
 
   useEffect(() => {
     const el = section.current;
@@ -432,7 +451,12 @@ function Tour() {
             ]}
           />
         </div>
-        <div className="tour-stage">
+        <div
+          className="tour-stage"
+          id="tour-panel"
+          role="tabpanel"
+          aria-labelledby={`tour-tab-${view}`}
+        >
           <div className="tour-dash" ref={dash}>
             <ConsoleDemo view={view} onNavigate={select} />
           </div>
@@ -440,7 +464,7 @@ function Tour() {
         <div
           className="tour-pills"
           role="tablist"
-          aria-label={t("Vues de la console")}
+          aria-label={t("Choisir une vue")}
         >
           {steps.map((s, i) => (
             <button
@@ -449,6 +473,8 @@ function Tour() {
                 pills.current[i] = node;
               }}
               role="tab"
+              id={`tour-tab-${s.view}`}
+              aria-controls="tour-panel"
               aria-selected={view === s.view}
               tabIndex={view === s.view ? 0 : -1}
               className={view === s.view ? "on" : ""}
@@ -503,6 +529,9 @@ function Transparency() {
             </span>
             {node(t("Agent Aegis"), t("Rust · périmètre verrouillé"))}
           </div>
+          <span className="flow-edge flow-bridge">
+            {t("Métadonnées · reconstruit")}
+          </span>
           <div className="flow-zone aegis">
             <span className="label acc">{t("Chez Aegis · France")}</span>
             {node(

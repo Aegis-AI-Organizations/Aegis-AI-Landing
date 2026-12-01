@@ -1,3 +1,4 @@
+// Note : seules les clés littérales t("…") sont vérifiées ; les clés dynamiques t(variable) ne le sont pas.
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";

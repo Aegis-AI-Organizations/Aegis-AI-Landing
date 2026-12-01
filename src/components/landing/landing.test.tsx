@@ -194,7 +194,7 @@ describe("landing", () => {
 
   it("switches the console view from the pills and shows its caption", () => {
     const { container } = render(<LandingPage />);
-    const tabs = screen.getByRole("tablist", { name: "Vues de la console" });
+    const tabs = screen.getByRole("tablist", { name: "Choisir une vue" });
     const findings = within(tabs).getByRole("tab", {
       name: "Les failles trouvées",
     });
@@ -214,7 +214,7 @@ describe("landing", () => {
 
   it("rotates views on its own until the visitor interacts", () => {
     render(<LandingPage />);
-    const tabs = screen.getByRole("tablist", { name: "Vues de la console" });
+    const tabs = screen.getByRole("tablist", { name: "Choisir une vue" });
     const tab = (name: string) => within(tabs).getByRole("tab", { name });
     advance(6100);
     expect(tab("Votre infrastructure")).toHaveAttribute(
@@ -226,9 +226,64 @@ describe("landing", () => {
     expect(tab("Le rapport")).toHaveAttribute("aria-selected", "true");
   });
 
+  it.each([
+    ["narrow screens", (q: string) => q.includes("pointer: fine")],
+    [
+      "reduced motion",
+      (q: string) =>
+        q.includes("min-width") || q.includes("prefers-reduced-motion: reduce"),
+    ],
+  ])("shows the story's end state on %s", (_name, match) => {
+    window.matchMedia = ((query: string) => ({
+      matches: match(query),
+    })) as never;
+    const { container } = render(<LandingPage />);
+    advance(100);
+    expect(container.querySelectorAll(".story .cap")).toHaveLength(3);
+    expect(container.querySelector(".story .prcard.on")).not.toBeNull();
+    expect(container.querySelector(".story .prodok.on")).not.toBeNull();
+    expect(container.querySelector(".story .tile.fixed")).not.toBeNull();
+    expect(container.querySelector(".story .callout.on")).toBeNull();
+  });
+
+  it("explains the isolated copy without touching production", () => {
+    const { container } = render(<LandingPage />);
+    expect(container.querySelector(".story")).toHaveTextContent(
+      "Vos services sont reproduits sur une copie isolée, hébergée chez Aegis, sans jamais toucher votre production.",
+    );
+  });
+
+  it("links each console tab to the panel it controls", () => {
+    const { container } = render(<LandingPage />);
+    const tabs = screen.getByRole("tablist", { name: "Choisir une vue" });
+    const panel = container.querySelector(".tour-stage") as HTMLElement;
+    expect(panel).toHaveAttribute("role", "tabpanel");
+    for (const tab of within(tabs).getAllByRole("tab")) {
+      expect(tab.id).not.toBe("");
+      expect(tab).toHaveAttribute("aria-controls", panel.id);
+    }
+    const active = within(tabs).getByRole("tab", { selected: true });
+    expect(panel).toHaveAttribute("aria-labelledby", active.id);
+    fireEvent.click(within(tabs).getByRole("tab", { name: "Le rapport" }));
+    expect(panel).toHaveAttribute(
+      "aria-labelledby",
+      within(tabs).getByRole("tab", { name: "Le rapport" }).id,
+    );
+  });
+
+  it("stops rotating once the visitor hovers or focuses the console", () => {
+    const { container } = render(<LandingPage />);
+    const tabs = screen.getByRole("tablist", { name: "Choisir une vue" });
+    fireEvent.pointerEnter(container.querySelector("#console") as Element);
+    advance(13000);
+    expect(
+      within(tabs).getByRole("tab", { name: "Vue d'ensemble" }),
+    ).toHaveAttribute("aria-selected", "true");
+  });
+
   it("moves between pills with the arrow keys", () => {
     render(<LandingPage />);
-    const tabs = screen.getByRole("tablist", { name: "Vues de la console" });
+    const tabs = screen.getByRole("tablist", { name: "Choisir une vue" });
     const tab = (name: string) => within(tabs).getByRole("tab", { name });
     act(() => tab("Vue d'ensemble").focus());
     fireEvent.keyDown(tab("Vue d'ensemble"), { key: "ArrowRight" });
@@ -296,6 +351,7 @@ describe("landing", () => {
     ).toBeInTheDocument();
     expect(s.getByText("Chez vous")).toBeInTheDocument();
     expect(s.getByText("Chez Aegis · France")).toBeInTheDocument();
+    expect(s.getByText("Métadonnées · reconstruit")).toBeInTheDocument();
     expect(s.getByText("Ce qu'Aegis reçoit")).toBeInTheDocument();
     expect(
       s.getByText("Ce qui ne quitte jamais votre infrastructure"),
