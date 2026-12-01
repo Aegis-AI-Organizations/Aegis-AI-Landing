@@ -55,42 +55,106 @@ export async function AttributionDashboard() {
     <main style={{ padding: "32px", maxWidth: 1120 }}>
       <p style={{ color: "#768398", margin: 0 }}>30 derniers jours</p>
       <h1 style={{ marginTop: 6 }}>Acquisition & conversion</h1>
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(180px,1fr))", gap: 16, margin: "28px 0" }}>
+      <div
+        style={{
+          display: "grid",
+          gridTemplateColumns: "repeat(auto-fit,minmax(180px,1fr))",
+          gap: 16,
+          margin: "28px 0",
+        }}
+      >
         {[
           ["Visites attribuées", views],
           ["Clics pilote", conversions],
           ["Taux de conversion", `${rate.toFixed(1)} %`],
           ["Campagnes", campaigns.length],
         ].map(([label, value]) => (
-          <section key={label} style={{ border: "1px solid #293345", borderRadius: 10, padding: 18 }}>
+          <section
+            key={label}
+            style={{
+              border: "1px solid #293345",
+              borderRadius: 10,
+              padding: 18,
+            }}
+          >
             <div style={{ color: "#94a0b4", fontSize: 13 }}>{label}</div>
-            <strong style={{ display: "block", fontSize: 28, marginTop: 8 }}>{value}</strong>
+            <strong style={{ display: "block", fontSize: 28, marginTop: 8 }}>
+              {value}
+            </strong>
           </section>
         ))}
       </div>
-      <section style={{ border: "1px solid #293345", borderRadius: 10, overflow: "hidden" }}>
-        <div style={{ padding: "18px 20px", borderBottom: "1px solid #293345" }}>
+      <section
+        style={{
+          border: "1px solid #293345",
+          borderRadius: 10,
+          overflow: "hidden",
+        }}
+      >
+        <div
+          style={{ padding: "18px 20px", borderBottom: "1px solid #293345" }}
+        >
           <strong>Résultats par campagne</strong>
         </div>
         <div style={{ overflowX: "auto" }}>
           <table style={{ width: "100%", borderCollapse: "collapse" }}>
-            <thead><tr>{["Source", "Campagne", "Visites", "Clics pilote", "Conversion"].map((label) => <th key={label} style={{ textAlign: "left", padding: "12px 20px", color: "#94a0b4", fontSize: 12 }}>{label}</th>)}</tr></thead>
+            <thead>
+              <tr>
+                {[
+                  "Source",
+                  "Campagne",
+                  "Visites",
+                  "Clics pilote",
+                  "Conversion",
+                ].map((label) => (
+                  <th
+                    key={label}
+                    style={{
+                      textAlign: "left",
+                      padding: "12px 20px",
+                      color: "#94a0b4",
+                      fontSize: 12,
+                    }}
+                  >
+                    {label}
+                  </th>
+                ))}
+              </tr>
+            </thead>
             <tbody>
-              {campaigns.length ? campaigns.map((row) => (
-                <tr key={`${row.source}:${row.campaign}`} style={{ borderTop: "1px solid #293345" }}>
-                  <td style={{ padding: "14px 20px" }}>{row.source}</td>
-                  <td style={{ padding: "14px 20px" }}>{row.campaign}</td>
-                  <td style={{ padding: "14px 20px" }}>{row.views}</td>
-                  <td style={{ padding: "14px 20px" }}>{row.conversions}</td>
-                  <td style={{ padding: "14px 20px" }}>{row.views ? `${((row.conversions / row.views) * 100).toFixed(1)} %` : "—"}</td>
+              {campaigns.length ? (
+                campaigns.map((row) => (
+                  <tr
+                    key={`${row.source}:${row.campaign}`}
+                    style={{ borderTop: "1px solid #293345" }}
+                  >
+                    <td style={{ padding: "14px 20px" }}>{row.source}</td>
+                    <td style={{ padding: "14px 20px" }}>{row.campaign}</td>
+                    <td style={{ padding: "14px 20px" }}>{row.views}</td>
+                    <td style={{ padding: "14px 20px" }}>{row.conversions}</td>
+                    <td style={{ padding: "14px 20px" }}>
+                      {row.views
+                        ? `${((row.conversions / row.views) * 100).toFixed(
+                            1,
+                          )} %`
+                        : "—"}
+                    </td>
+                  </tr>
+                ))
+              ) : (
+                <tr>
+                  <td colSpan={5} style={{ padding: 24, color: "#94a0b4" }}>
+                    Aucune visite UTM enregistrée sur cette période.
+                  </td>
                 </tr>
-              )) : <tr><td colSpan={5} style={{ padding: 24, color: "#94a0b4" }}>Aucune visite UTM enregistrée sur cette période.</td></tr>}
+              )}
             </tbody>
           </table>
         </div>
       </section>
       <p style={{ color: "#768398", fontSize: 13, marginTop: 16 }}>
-        Mesure sans cookie persistant, adresse IP ni donnée personnelle. Une attribution reste limitée à la session du navigateur.
+        Mesure sans cookie persistant, adresse IP ni donnée personnelle. Une
+        attribution reste limitée à la session du navigateur.
       </p>
     </main>
   );

@@ -7,14 +7,19 @@ import {
   publishedOrTeam,
 } from "./access";
 
-
 export const AttributionEvents: CollectionConfig = {
   slug: "attribution-events",
   labels: { singular: "Événement d’attribution", plural: "Attribution UTM" },
   admin: {
     group: "Mesure",
     useAsTitle: "utm_campaign",
-    defaultColumns: ["eventType", "utm_source", "utm_campaign", "utm_content", "createdAt"],
+    defaultColumns: [
+      "eventType",
+      "utm_source",
+      "utm_campaign",
+      "utm_content",
+      "createdAt",
+    ],
     hideAPIURL: true,
   },
   access: {

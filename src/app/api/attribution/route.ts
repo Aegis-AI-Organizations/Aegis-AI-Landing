@@ -21,7 +21,10 @@ function cleanPath(value: unknown) {
 export async function POST(request: NextRequest) {
   const fetchSite = request.headers.get("sec-fetch-site");
   if (fetchSite && fetchSite !== "same-origin" && fetchSite !== "same-site") {
-    return NextResponse.json({ error: "cross-site request rejected" }, { status: 403 });
+    return NextResponse.json(
+      { error: "cross-site request rejected" },
+      { status: 403 },
+    );
   }
 
   let input: Record<string, unknown>;
@@ -33,7 +36,11 @@ export async function POST(request: NextRequest) {
 
   const eventType = input.eventType;
   const path = cleanPath(input.path);
-  if (typeof eventType !== "string" || !EVENT_TYPES.has(eventType as AttributionEventType) || !path) {
+  if (
+    typeof eventType !== "string" ||
+    !EVENT_TYPES.has(eventType as AttributionEventType) ||
+    !path
+  ) {
     return NextResponse.json({ error: "invalid event" }, { status: 400 });
   }
 
@@ -58,7 +65,9 @@ export async function POST(request: NextRequest) {
       eventType: eventType as AttributionEventType,
       path,
       locale:
-        input.locale === "fr" || input.locale === "en" ? input.locale : undefined,
+        input.locale === "fr" || input.locale === "en"
+          ? input.locale
+          : undefined,
       target:
         typeof input.target === "string"
           ? sanitizeAttributionValue(input.target)

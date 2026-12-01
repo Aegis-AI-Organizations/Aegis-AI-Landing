@@ -52,7 +52,8 @@ export default buildConfig({
       Nav: "/src/components/cms/Sidebar#Sidebar",
       views: {
         analytics: {
-          Component: "/src/components/cms/AttributionDashboard#AttributionDashboard",
+          Component:
+            "/src/components/cms/AttributionDashboard#AttributionDashboard",
           path: "/analytics",
           exact: true,
           meta: { title: "Acquisition & conversion" },

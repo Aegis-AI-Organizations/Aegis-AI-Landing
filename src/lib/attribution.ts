@@ -51,7 +51,9 @@ export function parseStoredAttribution(raw: string | null): Attribution | null {
 
 export function getSessionAttribution(): Attribution | null {
   if (typeof window === "undefined") return null;
-  return parseStoredAttribution(sessionStorage.getItem(ATTRIBUTION_STORAGE_KEY));
+  return parseStoredAttribution(
+    sessionStorage.getItem(ATTRIBUTION_STORAGE_KEY),
+  );
 }
 
 export function captureSessionAttribution(search = window.location.search) {
@@ -100,7 +102,9 @@ export function trackAttributionEvent(
     target: sanitizeAttributionValue(target),
     referrerHost: (() => {
       try {
-        return document.referrer ? new URL(document.referrer).hostname : undefined;
+        return document.referrer
+          ? new URL(document.referrer).hostname
+          : undefined;
       } catch {
         return undefined;
       }

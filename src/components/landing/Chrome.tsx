@@ -54,9 +54,7 @@ export function PilotButton({
   const ref = useMagnetic<HTMLAnchorElement>();
   const [destination, setDestination] = useState(href);
   useEffect(() => {
-    setDestination(
-      appendAttributionToUrl(href, captureSessionAttribution()),
-    );
+    setDestination(appendAttributionToUrl(href, captureSessionAttribution()));
   }, [href]);
   return (
     <a
