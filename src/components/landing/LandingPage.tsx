@@ -1,11 +1,5 @@
 "use client";
-import {
-  useEffect,
-  useRef,
-  useState,
-  useSyncExternalStore,
-  type KeyboardEvent,
-} from "react";
+import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { useLanguage } from "../../i18n/Language";
@@ -593,19 +587,7 @@ function Transparency() {
 }
 
 /* ---------- Pilote + FAQ + CTA ---------- */
-const noSubscribe = () => () => {};
-/** Vrai sur petit écran ou avec le mouvement réduit : l'animation laisse place à l'état final. */
-function useStill() {
-  return useSyncExternalStore(
-    noSubscribe,
-    () =>
-      !(window.matchMedia?.("(min-width: 981px)").matches ?? true) ||
-      prefersReducedMotion(),
-    () => false,
-  );
-}
-
-/** Frise numérotée liée au scroll ; entièrement affichée sur petit écran ou avec le mouvement réduit. */
+/** Frise numérotée : chaque étape apparaît une seule fois à l'entrée dans l'écran. */
 function Timeline({
   items,
   accent = [],
@@ -613,41 +595,16 @@ function Timeline({
   items: string[][];
   accent?: number[];
 }) {
-  const steps = useRef<HTMLDivElement>(null);
-  const rail = useRef<HTMLElement>(null);
-  const [lit, setLit] = useState(1);
-  const still = useStill();
-  const last = items.length - 1;
-  useEffect(() => {
-    const el = steps.current;
-    if (!el || still) return;
-    const st = ScrollTrigger.create({
-      trigger: el,
-      start: "top 75%",
-      end: "bottom 45%",
-      scrub: true,
-      onUpdate: (self) => {
-        if (rail.current)
-          rail.current.style.transform = `scaleX(${self.progress})`;
-        // Le cercle i s'allume quand le rail rempli atteint son centre (i / last).
-        setLit(Math.floor(self.progress * last + 1e-9) + 1);
-      },
-    });
-    return () => st.kill();
-  }, [still, last]);
-  const shown = still ? items.length : lit;
   return (
-    <div className="steps" ref={steps}>
-      <span className="rail" aria-hidden="true">
-        <i ref={rail} style={{ transform: `scaleX(${still ? 1 : 0})` }} />
-      </span>
+    <div className="steps">
+      <span className="rail" aria-hidden="true" />
       {items.map(([k, title, text], i) => (
-        <div key={title} className={`step ${i < shown ? "on" : ""}`}>
+        <Reveal key={title} className="step quick" delay={i * 0.08}>
           <span className="k">{i + 1}</span>
           <span className={`src ${accent.includes(i) ? "acc" : ""}`}>{k}</span>
           <h3 className="h3">{title}</h3>
           <p>{text}</p>
-        </div>
+        </Reveal>
       ))}
     </div>
   );

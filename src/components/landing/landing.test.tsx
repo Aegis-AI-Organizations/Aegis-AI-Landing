@@ -499,61 +499,35 @@ describe("landing", () => {
         "Les attaquants n'attendent pas votre prochain audit.",
       ),
     ).toBeNull();
-    act(() => triggerFor("#pilote .steps").onUpdate?.({ progress: 1 }));
-    expect(container.querySelectorAll("#pilote .step.on")).toHaveLength(4);
-  });
-
-  it("shows the whole pilot timeline without motion", () => {
-    window.matchMedia = ((query: string) => ({
-      matches:
-        query.includes("min-width") ||
-        query.includes("prefers-reduced-motion: reduce"),
-    })) as never;
-    const { container } = render(<LandingPage />);
-    expect(container.querySelectorAll("#pilote .step.on")).toHaveLength(4);
-    expect(
-      triggers.find(
-        (c) =>
-          c.trigger instanceof Element && c.trigger.matches("#pilote .steps"),
-      ),
-    ).toBeUndefined();
   });
 
   it.each([["#securite"], ["#pilote"]])(
-    "keeps the rail and the numbers in sync in %s",
+    "shows every step of the %s timeline without scroll-linked motion",
     (scope) => {
       const { container } = render(<LandingPage />);
-      const rail = container.querySelector(`${scope} .rail i`) as HTMLElement;
-      for (const [progress, lit] of [
-        [0, 1],
-        [0.33, 1],
-        [0.34, 2],
-        [0.66, 2],
-        [0.67, 3],
-        [1, 4],
-      ]) {
-        act(() => triggerFor(`${scope} .steps`).onUpdate?.({ progress }));
-        expect(container.querySelectorAll(`${scope} .step.on`)).toHaveLength(
-          lit,
-        );
-        expect(rail.style.transform).toBe(`scaleX(${progress})`);
+      const steps = container.querySelectorAll(`${scope} .step`);
+      expect(steps).toHaveLength(4);
+      for (const step of steps) {
+        expect(step.querySelector("h3")?.textContent).toBeTruthy();
+        expect(step.querySelector("p")?.textContent).toBeTruthy();
       }
+      expect(
+        triggers.find(
+          (c) => c.trigger instanceof Element && c.trigger.closest(scope),
+        ),
+      ).toBeUndefined();
     },
   );
 
-  it("shows the whole security timeline without motion", () => {
+  it("never leaves a timeline hidden with reduced motion", () => {
     window.matchMedia = ((query: string) => ({
       matches:
         query.includes("min-width") ||
         query.includes("prefers-reduced-motion: reduce"),
     })) as never;
     const { container } = render(<LandingPage />);
-    expect(container.querySelectorAll("#securite .step.on")).toHaveLength(4);
-    expect(
-      triggers.find(
-        (c) => c.trigger instanceof Element && c.trigger.closest("#securite"),
-      ),
-    ).toBeUndefined();
+    expect(container.querySelectorAll("#securite .step")).toHaveLength(4);
+    expect(container.querySelectorAll("#pilote .step")).toHaveLength(4);
   });
 
   it("lets English visitors reach the team about a pilot", () => {

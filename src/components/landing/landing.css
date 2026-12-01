@@ -322,6 +322,10 @@ html.lenis body {
     transform 1s var(--out);
   transition-delay: var(--d, 0s);
 }
+.lp .fade.quick {
+  transform: translateY(10px);
+  transition-duration: 0.5s;
+}
 .lp .fade.in {
   opacity: 1;
   transform: none;
@@ -1287,14 +1291,7 @@ html.lenis body {
   right: calc((100% - 60px) / 4 - 44px);
   top: 47px;
   height: 1px;
-  background: var(--line-2);
-}
-.lp .steps .rail i {
-  position: absolute;
-  inset: 0;
-  background: var(--fg);
-  transform-origin: left;
-  transform: scaleX(0);
+  background: var(--line-3);
 }
 .lp .step {
   padding: 32px 28px;
@@ -1307,27 +1304,13 @@ html.lenis body {
   width: 32px;
   height: 32px;
   border-radius: 50%;
-  background: var(--surface);
+  background: var(--fg);
   display: grid;
   place-items: center;
   font: 500 12px var(--mono);
-  color: var(--muted);
+  color: var(--bg);
   position: relative;
   z-index: 1;
-  transition:
-    background 0.25s var(--out),
-    color 0.25s var(--out);
-}
-.lp .step.on .k {
-  background: var(--fg);
-  color: var(--bg);
-}
-.lp .step > :not(.k) {
-  opacity: 0;
-  transition: opacity 0.25s var(--out);
-}
-.lp .step.on > :not(.k) {
-  opacity: 1;
 }
 .lp .step h3 {
   margin-top: 10px;
