@@ -13,53 +13,53 @@
  * via the `definition` "supportedTimezones".
  */
 export type SupportedTimezones =
-  | 'Pacific/Midway'
-  | 'Pacific/Niue'
-  | 'Pacific/Honolulu'
-  | 'Pacific/Rarotonga'
-  | 'America/Anchorage'
-  | 'Pacific/Gambier'
-  | 'America/Los_Angeles'
-  | 'America/Tijuana'
-  | 'America/Denver'
-  | 'America/Phoenix'
-  | 'America/Chicago'
-  | 'America/Guatemala'
-  | 'America/New_York'
-  | 'America/Bogota'
-  | 'America/Caracas'
-  | 'America/Santiago'
-  | 'America/Buenos_Aires'
-  | 'America/Sao_Paulo'
-  | 'Atlantic/South_Georgia'
-  | 'Atlantic/Azores'
-  | 'Atlantic/Cape_Verde'
-  | 'Europe/London'
-  | 'Europe/Berlin'
-  | 'Africa/Lagos'
-  | 'Europe/Athens'
-  | 'Africa/Cairo'
-  | 'Europe/Moscow'
-  | 'Asia/Riyadh'
-  | 'Asia/Dubai'
-  | 'Asia/Baku'
-  | 'Asia/Karachi'
-  | 'Asia/Tashkent'
-  | 'Asia/Calcutta'
-  | 'Asia/Dhaka'
-  | 'Asia/Almaty'
-  | 'Asia/Jakarta'
-  | 'Asia/Bangkok'
-  | 'Asia/Shanghai'
-  | 'Asia/Singapore'
-  | 'Asia/Tokyo'
-  | 'Asia/Seoul'
-  | 'Australia/Brisbane'
-  | 'Australia/Sydney'
-  | 'Pacific/Guam'
-  | 'Pacific/Noumea'
-  | 'Pacific/Auckland'
-  | 'Pacific/Fiji';
+  | "Pacific/Midway"
+  | "Pacific/Niue"
+  | "Pacific/Honolulu"
+  | "Pacific/Rarotonga"
+  | "America/Anchorage"
+  | "Pacific/Gambier"
+  | "America/Los_Angeles"
+  | "America/Tijuana"
+  | "America/Denver"
+  | "America/Phoenix"
+  | "America/Chicago"
+  | "America/Guatemala"
+  | "America/New_York"
+  | "America/Bogota"
+  | "America/Caracas"
+  | "America/Santiago"
+  | "America/Buenos_Aires"
+  | "America/Sao_Paulo"
+  | "Atlantic/South_Georgia"
+  | "Atlantic/Azores"
+  | "Atlantic/Cape_Verde"
+  | "Europe/London"
+  | "Europe/Berlin"
+  | "Africa/Lagos"
+  | "Europe/Athens"
+  | "Africa/Cairo"
+  | "Europe/Moscow"
+  | "Asia/Riyadh"
+  | "Asia/Dubai"
+  | "Asia/Baku"
+  | "Asia/Karachi"
+  | "Asia/Tashkent"
+  | "Asia/Calcutta"
+  | "Asia/Dhaka"
+  | "Asia/Almaty"
+  | "Asia/Jakarta"
+  | "Asia/Bangkok"
+  | "Asia/Shanghai"
+  | "Asia/Singapore"
+  | "Asia/Tokyo"
+  | "Asia/Seoul"
+  | "Australia/Brisbane"
+  | "Australia/Sydney"
+  | "Pacific/Guam"
+  | "Pacific/Noumea"
+  | "Pacific/Auckland"
+  | "Pacific/Fiji";
 
 export interface Config {
   auth: {
@@ -70,34 +70,39 @@ export interface Config {
     users: User;
     posts: Post;
     media: Media;
-    'attribution-events': AttributionEvent;
-    'beta-interests': BetaInterest;
-    'ux-participants': UxParticipant;
-    'pilot-applications': PilotApplication;
-    'payload-kv': PayloadKv;
-    'payload-folders': FolderInterface;
-    'payload-locked-documents': PayloadLockedDocument;
-    'payload-preferences': PayloadPreference;
-    'payload-migrations': PayloadMigration;
+    "attribution-events": AttributionEvent;
+    "beta-interests": BetaInterest;
+    "ux-participants": UxParticipant;
+    "pilot-applications": PilotApplication;
+    "payload-kv": PayloadKv;
+    "payload-folders": FolderInterface;
+    "payload-locked-documents": PayloadLockedDocument;
+    "payload-preferences": PayloadPreference;
+    "payload-migrations": PayloadMigration;
   };
   collectionsJoins: {
-    'payload-folders': {
-      documentsAndFolders: 'payload-folders' | 'media';
+    "payload-folders": {
+      documentsAndFolders: "payload-folders" | "media";
     };
   };
   collectionsSelect: {
     users: UsersSelect<false> | UsersSelect<true>;
     posts: PostsSelect<false> | PostsSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
-    'attribution-events': AttributionEventsSelect<false> | AttributionEventsSelect<true>;
-    'beta-interests': BetaInterestsSelect<false> | BetaInterestsSelect<true>;
-    'ux-participants': UxParticipantsSelect<false> | UxParticipantsSelect<true>;
-    'pilot-applications': PilotApplicationsSelect<false> | PilotApplicationsSelect<true>;
-    'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
-    'payload-folders': PayloadFoldersSelect<false> | PayloadFoldersSelect<true>;
-    'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
-    'payload-preferences': PayloadPreferencesSelect<false> | PayloadPreferencesSelect<true>;
-    'payload-migrations': PayloadMigrationsSelect<false> | PayloadMigrationsSelect<true>;
+    "attribution-events":
+      AttributionEventsSelect<false> | AttributionEventsSelect<true>;
+    "beta-interests": BetaInterestsSelect<false> | BetaInterestsSelect<true>;
+    "ux-participants": UxParticipantsSelect<false> | UxParticipantsSelect<true>;
+    "pilot-applications":
+      PilotApplicationsSelect<false> | PilotApplicationsSelect<true>;
+    "payload-kv": PayloadKvSelect<false> | PayloadKvSelect<true>;
+    "payload-folders": PayloadFoldersSelect<false> | PayloadFoldersSelect<true>;
+    "payload-locked-documents":
+      PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
+    "payload-preferences":
+      PayloadPreferencesSelect<false> | PayloadPreferencesSelect<true>;
+    "payload-migrations":
+      PayloadMigrationsSelect<false> | PayloadMigrationsSelect<true>;
   };
   db: {
     defaultIDType: number;
@@ -140,7 +145,7 @@ export interface UserAuthOperations {
 export interface User {
   id: number;
   name: string;
-  role?: ('admin' | 'editor') | null;
+  role?: ("admin" | "editor") | null;
   updatedAt: string;
   createdAt: string;
   email: string;
@@ -159,7 +164,7 @@ export interface User {
       }[]
     | null;
   password?: string | null;
-  collection: 'users';
+  collection: "users";
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -184,20 +189,20 @@ export interface Post {
         version: number;
         [k: string]: unknown;
       }[];
-      direction: ('ltr' | 'rtl') | null;
-      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      direction: ("ltr" | "rtl") | null;
+      format: "left" | "start" | "center" | "right" | "end" | "justify" | "";
       indent: number;
       version: number;
     };
     [k: string]: unknown;
   };
-  language: 'fr' | 'en';
+  language: "fr" | "en";
   /**
    * Ex. comprendre-le-pentest. Adresse unique, y compris entre les langues.
    */
   slug: string;
   authorName: string;
-  category: 'research' | 'product' | 'guides';
+  category: "research" | "product" | "guides";
   /**
    * Date affichée ; ce champ ne programme pas la publication.
    */
@@ -208,7 +213,7 @@ export interface Post {
   };
   updatedAt: string;
   createdAt: string;
-  _status?: ('draft' | 'published') | null;
+  _status?: ("draft" | "published") | null;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -251,18 +256,18 @@ export interface FolderInterface {
   documentsAndFolders?: {
     docs?: (
       | {
-          relationTo?: 'payload-folders';
+          relationTo?: "payload-folders";
           value: number | FolderInterface;
         }
       | {
-          relationTo?: 'media';
+          relationTo?: "media";
           value: number | Media;
         }
     )[];
     hasNextPage?: boolean;
     totalDocs?: number;
   };
-  folderType?: 'media'[] | null;
+  folderType?: "media"[] | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -272,10 +277,10 @@ export interface FolderInterface {
  */
 export interface AttributionEvent {
   id: number;
-  eventType: 'attributed_page_view' | 'pilot_cta_click';
+  eventType: "attributed_page_view" | "pilot_cta_click";
   path: string;
   target?: string | null;
-  locale?: ('fr' | 'en') | null;
+  locale?: ("fr" | "en") | null;
   utm_source?: string | null;
   utm_medium?: string | null;
   utm_campaign?: string | null;
@@ -291,7 +296,7 @@ export interface AttributionEvent {
  */
 export interface BetaInterest {
   id: number;
-  status: 'new' | 'contact' | 'qualified' | 'waitlisted' | 'closed';
+  status: "new" | "contact" | "qualified" | "waitlisted" | "closed";
   firstName: string;
   lastName: string;
   workEmail: string;
@@ -302,7 +307,7 @@ export interface BetaInterest {
   responsibility: string;
   availability: string;
   motivation: string;
-  locale?: ('fr' | 'en') | null;
+  locale?: ("fr" | "en") | null;
   acceptedContact: boolean;
   acceptedPrivacy: boolean;
   utm_source?: string | null;
@@ -319,7 +324,13 @@ export interface BetaInterest {
  */
 export interface UxParticipant {
   id: number;
-  status: 'new' | 'screening' | 'selected' | 'scheduled' | 'completed' | 'not_selected';
+  status:
+    | "new"
+    | "screening"
+    | "selected"
+    | "scheduled"
+    | "completed"
+    | "not_selected";
   firstName: string;
   lastName: string;
   workEmail: string;
@@ -330,7 +341,7 @@ export interface UxParticipant {
   responsibility: string;
   availability: string;
   motivation: string;
-  locale?: ('fr' | 'en') | null;
+  locale?: ("fr" | "en") | null;
   acceptedContact: boolean;
   acceptedPrivacy: boolean;
   utm_source?: string | null;
@@ -347,7 +358,8 @@ export interface UxParticipant {
  */
 export interface PilotApplication {
   id: number;
-  status: 'new' | 'reviewing' | 'interview' | 'accepted' | 'rejected' | 'closed';
+  status:
+    "new" | "reviewing" | "interview" | "accepted" | "rejected" | "closed";
   firstName: string;
   lastName: string;
   workEmail: string;
@@ -358,7 +370,7 @@ export interface PilotApplication {
   responsibility: string;
   availability: string;
   motivation: string;
-  locale?: ('fr' | 'en') | null;
+  locale?: ("fr" | "en") | null;
   acceptedContact: boolean;
   acceptedPrivacy: boolean;
   utm_source?: string | null;
@@ -394,40 +406,40 @@ export interface PayloadLockedDocument {
   id: number;
   document?:
     | ({
-        relationTo: 'users';
+        relationTo: "users";
         value: number | User;
       } | null)
     | ({
-        relationTo: 'posts';
+        relationTo: "posts";
         value: number | Post;
       } | null)
     | ({
-        relationTo: 'media';
+        relationTo: "media";
         value: number | Media;
       } | null)
     | ({
-        relationTo: 'attribution-events';
+        relationTo: "attribution-events";
         value: number | AttributionEvent;
       } | null)
     | ({
-        relationTo: 'beta-interests';
+        relationTo: "beta-interests";
         value: number | BetaInterest;
       } | null)
     | ({
-        relationTo: 'ux-participants';
+        relationTo: "ux-participants";
         value: number | UxParticipant;
       } | null)
     | ({
-        relationTo: 'pilot-applications';
+        relationTo: "pilot-applications";
         value: number | PilotApplication;
       } | null)
     | ({
-        relationTo: 'payload-folders';
+        relationTo: "payload-folders";
         value: number | FolderInterface;
       } | null);
   globalSlug?: string | null;
   user: {
-    relationTo: 'users';
+    relationTo: "users";
     value: number | User;
   };
   updatedAt: string;
@@ -440,7 +452,7 @@ export interface PayloadLockedDocument {
 export interface PayloadPreference {
   id: number;
   user: {
-    relationTo: 'users';
+    relationTo: "users";
     value: number | User;
   };
   key?: string | null;
@@ -708,7 +720,7 @@ export interface CollectionsWidget {
   data?: {
     [k: string]: unknown;
   };
-  width: 'full';
+  width: "full";
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -718,7 +730,6 @@ export interface Auth {
   [k: string]: unknown;
 }
 
-
-declare module 'payload' {
+declare module "payload" {
   export interface GeneratedTypes extends Config {}
 }
