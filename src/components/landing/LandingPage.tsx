@@ -42,8 +42,9 @@ const TECHS = [
 /* ---------- Hero ---------- */
 function Hero() {
   const { locale, t } = useLanguage();
+  const section = useRef<HTMLElement>(null);
+  const scene = useRef<HTMLDivElement>(null);
   const [phase, setPhase] = useState<0 | 1 | 2>(0);
-  const [attacks, setAttacks] = useState(1284);
   useEffect(() => {
     if (prefersReducedMotion()) return;
     const durations = [3200, 2400, 2600];
@@ -55,110 +56,62 @@ function Hero() {
       timer = window.setTimeout(next, durations[current]);
     };
     timer = window.setTimeout(next, durations[0]);
-    const counter = window.setInterval(
-      () => setAttacks((a) => a + Math.floor(Math.random() * 5) + 1),
-      700,
-    );
-    return () => {
-      window.clearTimeout(timer);
-      window.clearInterval(counter);
-    };
+    return () => window.clearTimeout(timer);
+  }, []);
+  useEffect(() => {
+    const heroEl = section.current;
+    const sc = scene.current;
+    if (!heroEl || !sc) return;
+    const wide = window.matchMedia?.("(min-width: 981px)").matches ?? true;
+    if (!wide || prefersReducedMotion()) return;
+    const trigger = ScrollTrigger.create({
+      trigger: heroEl,
+      start: "top top",
+      end: "bottom top",
+      scrub: true,
+      onUpdate: (s) =>
+        sc.style.setProperty("--lift", `${150 + s.progress * 90}px`),
+    });
+    return () => trigger.kill();
   }, []);
   const states: Record<number, TileState> =
     phase === 1 ? { 2: "crit" } : phase === 2 ? { 2: "fixed" } : {};
-  const finding = [
-    [
-      "var(--warn)",
-      t("Recherche de failles…"),
-      t("Les agents testent la copie"),
-    ],
-    [
-      "var(--danger)",
-      t("Faille critique trouvée"),
-      t("Vos données clients étaient exposées"),
-    ],
-    [
-      "var(--success)",
-      t("Corrigée avant la production"),
-      t("La correction est prête"),
-    ],
-  ][phase];
 
   return (
-    <section className="hero">
-      <div className="wrap hero-grid">
-        <div className="hero-copy">
-          <Reveal as="span" className="badge">
-            <span className="dot live" />
-            {t("Bêta privée · 3 places pour un pilote gratuit")}
-          </Reveal>
-          <SplitTitle
-            as="h1"
-            className="h1"
-            lines
-            parts={[t("Attaquez le clone."), t("Jamais la production.")]}
+    <section className="hero" ref={section}>
+      <div className="wrap hero-copy">
+        <Reveal as="span" className="badge">
+          <span className="dot live" />
+          {t("Bêta privée · 3 places pour un pilote gratuit")}
+        </Reveal>
+        <SplitTitle
+          as="h1"
+          className="h1 display"
+          lines
+          parts={[
+            t("Attaquez le clone."),
+            { text: t("Jamais la production."), tone: "em" },
+          ]}
+        />
+        <Reveal as="p" className="lead" delay={0.35}>
+          {t(
+            "Des agents IA testent en continu une copie isolée de votre infrastructure, et vous livrent la correction.",
+          )}
+        </Reveal>
+        <Reveal className="actions" delay={0.5}>
+          <PilotButton
+            label={t("Démarrer un pilote")}
+            href={`/${locale}/candidature/pilot`}
           />
-          <Reveal as="p" className="lead" delay={0.35}>
-            {t(
-              "Des agents IA testent votre infrastructure en continu, sur une copie isolée. Vous découvrez vos failles avant les attaquants, avec la solution pour les corriger.",
-            )}
-          </Reveal>
-          <Reveal className="actions" delay={0.5}>
-            <PilotButton
-              label={t("Démarrer un pilote")}
-              href={`/${locale}/candidature/pilot`}
-            />
-            <a className="btn ghost" href={`/${locale}#console`}>
-              {t("Voir la console")}
-            </a>
-          </Reveal>
-          <Reveal className="hero-kpis" delay={0.65}>
-            <div>
-              <b>0</b>
-              <span>{t("risque pour votre production")}</span>
-            </div>
-            <div>
-              <b>24 h/24</b>
-              <span>{t("tests en continu")}</span>
-            </div>
-            <div>
-              <b>2 h</b>
-              <span>{t("pour démarrer")}</span>
-            </div>
-          </Reveal>
-        </div>
-        <Reveal className="hero-stage" delay={0.4}>
-          <PrismScene attackEvery={520} states={states} />
-          <div className="anno a1">
-            <b>
-              <span
-                className="dot live"
-                style={{ background: "var(--warn)" }}
-              />
-              {t("Copie attaquée")}
-            </b>
-            <span>
-              {attacks.toLocaleString("fr-FR")}{" "}
-              {t("attaques testées aujourd'hui")}
-            </span>
-          </div>
-          <div className="anno a2">
-            <b>
-              <span className="dot" style={{ background: finding[0] }} />
-              {finding[1]}
-            </b>
-            <span>{finding[2]}</span>
-          </div>
-          <div className="anno a3">
-            <b>
-              <span className="dot" />
-              {t("Votre production")}
-            </b>
-            <span>{t("Aucun impact, à aucun moment")}</span>
-          </div>
+          <a className="btn ghost" href={`/${locale}#console`}>
+            {t("Voir la console")}
+          </a>
         </Reveal>
       </div>
-      <div className="wrap stack">
+      <Reveal className="hero-stage" delay={0.4}>
+        <PrismScene ref={scene} attackEvery={520} states={states} />
+      </Reveal>
+      <div className="wrap stack hero-tools">
         <p className="small">
           {t("Fonctionne avec les outils que vous utilisez déjà")}
         </p>

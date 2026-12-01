@@ -108,17 +108,66 @@ describe("landing", () => {
     expect(screen.queryByText(/CVSS/)).not.toBeInTheDocument();
   });
 
+  it("presents a centered hero with one primary action", () => {
+    const { container } = render(<LandingPage />);
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
+      /Attaquez le clone\.\s*Jamais la production\./,
+    );
+    expect(
+      screen.getByText(
+        "Des agents IA testent en continu une copie isolée de votre infrastructure, et vous livrent la correction.",
+      ),
+    ).toBeInTheDocument();
+    const hero = within(container.querySelector(".hero") as HTMLElement);
+    const pilots = hero.getAllByRole("link", { name: /Démarrer un pilote/ });
+    expect(pilots).toHaveLength(1);
+    expect(pilots[0]).toHaveAttribute("href", "/fr/candidature/pilot");
+    expect(hero.getByRole("link", { name: "Voir la console" })).toHaveAttribute(
+      "href",
+      "/fr#console",
+    );
+    expect(container.querySelector(".hero .anno")).toBeNull();
+    expect(container.querySelector(".hero-kpis")).toBeNull();
+  });
+
   it("animates the hero prism through search, finding and fix", () => {
-    render(<LandingPage />);
-    expect(screen.getByText("Recherche de failles…")).toBeInTheDocument();
+    const { container } = render(<LandingPage />);
     advance(3300);
     expect(
-      screen.getByText("Faille critique trouvée", { selector: ".anno b" }),
+      container.querySelector(".hero .plate.clone .tile.crit"),
     ).toBeInTheDocument();
     advance(2500);
     expect(
-      screen.getByText("Corrigée avant la production"),
+      container.querySelector(".hero .plate.clone .tile.fixed"),
     ).toBeInTheDocument();
+  });
+
+  it("starts splitting the prism as the hero scrolls away", () => {
+    const { container } = render(<LandingPage />);
+    act(() => triggerFor(".hero").onUpdate?.({ progress: 1 }));
+    const scene = container.querySelector(".hero .scene") as HTMLElement;
+    expect(scene.style.getPropertyValue("--lift")).toBe("240px");
+  });
+
+  it("keeps the hero still on small screens and with reduced motion", () => {
+    const heroTrigger = () =>
+      triggers.find(
+        (c) => c.trigger instanceof Element && c.trigger.matches(".hero"),
+      );
+    window.matchMedia = ((query: string) => ({
+      matches: query.includes("pointer: fine"),
+    })) as never;
+    render(<LandingPage />);
+    expect(heroTrigger()).toBeUndefined();
+    cleanup();
+    triggers.length = 0;
+    window.matchMedia = ((query: string) => ({
+      matches:
+        query.includes("min-width") ||
+        query.includes("prefers-reduced-motion: reduce"),
+    })) as never;
+    render(<LandingPage />);
+    expect(heroTrigger()).toBeUndefined();
   });
 
   it("tells the story step by step as the page scrolls", () => {
@@ -188,7 +237,10 @@ describe("landing", () => {
     expect(container.querySelectorAll(".hero .plate.clone .tile").length).toBe(
       9,
     );
-    const cta = screen.getAllByRole("link", { name: /Démarrer un pilote/ })[1];
+    const cta = within(container.querySelector(".hero") as HTMLElement).getByRole(
+      "link",
+      { name: /Démarrer un pilote/ },
+    );
     const move = (el: Element, x: number, y: number) =>
       el.dispatchEvent(
         new MouseEvent("pointermove", {
