@@ -549,14 +549,14 @@ function Transparency() {
           accent={[1, 2]}
         />
         <div className="flow-cols">
-          <Reveal className="surface flow-col">
+          <Reveal className="flow-col">
             <h3 className="h3">{t("Ce qu'Aegis reçoit")}</h3>
             <ul>
               <li>{t("Le nom et la version de vos services")}</li>
               <li>{t("Les connexions entre eux")}</li>
             </ul>
           </Reveal>
-          <Reveal className="surface flow-col" delay={0.06}>
+          <Reveal className="flow-col" delay={0.06}>
             <h3 className="h3">
               {t("Ce qui ne quitte jamais votre infrastructure")}
             </h3>
@@ -689,7 +689,7 @@ function Pilot() {
   return (
     <section className="sec">
       <div className="wrap">
-        <div className="surface offer" id="pilote">
+        <div className="offer" id="pilote">
           <div className="offer-copy">
             <span className="label acc">
               {t("Programme pilote · 3 places")}
