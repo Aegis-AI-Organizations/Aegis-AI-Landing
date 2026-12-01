@@ -1229,7 +1229,34 @@ html.lenis body {
   }
 }
 
-/* Pilote */
+/* Pilote : offre unique, halo d'accent, puis la frise des 4 étapes. */
+.lp .offer {
+  display: grid;
+  gap: var(--space-7);
+  padding: var(--space-8) var(--space-7) var(--space-6);
+}
+.lp .offer::before {
+  content: "";
+  position: absolute;
+  inset: -30% 10% auto;
+  height: 80%;
+  background: radial-gradient(
+    closest-side,
+    color-mix(in oklch, var(--accent) 30%, transparent),
+    transparent
+  );
+  filter: blur(40px);
+  pointer-events: none;
+}
+.lp .offer > * {
+  position: relative;
+}
+.lp .offer-copy {
+  display: grid;
+  gap: var(--space-4);
+  justify-items: center;
+  text-align: center;
+}
 .lp .steps {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -1285,6 +1312,9 @@ html.lenis body {
   font-size: 14.5px;
 }
 @media (max-width: 900px) {
+  .lp .offer {
+    padding: var(--space-6) var(--space-4) var(--space-4);
+  }
   .lp .steps {
     grid-template-columns: 1fr;
     gap: 0;

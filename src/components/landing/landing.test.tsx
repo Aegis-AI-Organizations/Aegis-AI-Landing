@@ -369,14 +369,50 @@ describe("landing", () => {
     expect(container.querySelector(".hdr.scrolled")).toBeInTheDocument();
   });
 
-  it("toggles the mobile menu and drives the pilot timeline", () => {
-    const { container } = render(<LandingPage />);
+  it("toggles the mobile menu", () => {
+    render(<LandingPage />);
     fireEvent.click(screen.getByRole("button", { name: "Ouvrir le menu" }));
     expect(
       screen.getByRole("button", { name: "Fermer le menu" }),
     ).toHaveAttribute("aria-expanded", "true");
+  });
+
+  it("ends on one pilot offer with a way to reach the team", () => {
+    const { container } = render(<LandingPage />);
+    const offer = within(container.querySelector("#pilote") as HTMLElement);
+    expect(offer.getByText("Programme pilote · 3 places")).toBeInTheDocument();
+    expect(
+      offer.getByText(
+        "90 jours gratuits sur votre infrastructure. Sans engagement, sans carte bancaire. Les rapports restent à vous.",
+      ),
+    ).toBeInTheDocument();
+    expect(
+      offer.getByRole("link", { name: /Démarrer un pilote/ }),
+    ).toHaveAttribute("href", "/fr/candidature/pilot");
+    expect(
+      offer.getByRole("link", { name: /Parler à l'équipe/ }),
+    ).toHaveAttribute(
+      "href",
+      "mailto:contact@aegis-ai.fr?subject=Pilote%20Aegis%20AI",
+    );
+    expect(
+      screen.queryByText(
+        "Les attaquants n'attendent pas votre prochain audit.",
+      ),
+    ).toBeNull();
     act(() => triggerFor(".steps").onUpdate?.({ progress: 1 }));
     expect(container.querySelectorAll(".step.on")).toHaveLength(4);
+  });
+
+  it("lets English visitors reach the team about a pilot", () => {
+    render(
+      <LanguageProvider locale="en">
+        <LandingPage />
+      </LanguageProvider>,
+    );
+    expect(
+      screen.getByRole("link", { name: /Talk to the team/ }),
+    ).toHaveAttribute("href", contactHref("Aegis AI pilot"));
   });
 
   it("renders the English landing", () => {

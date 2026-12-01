@@ -8,6 +8,7 @@ import {
   DASHBOARD_URL,
   Mark,
   apiDocsUrl,
+  contactHref,
   docsUrl,
   PilotButton,
   SiteFooter,
@@ -565,7 +566,7 @@ function Transparency() {
 
 /* ---------- Pilote + FAQ + CTA ---------- */
 function Pilot() {
-  const { t } = useLanguage();
+  const { locale, t } = useLanguage();
   const steps = useRef<HTMLDivElement>(null);
   const rail = useRef<HTMLElement>(null);
   const [reached, setReached] = useState(-1);
@@ -608,37 +609,48 @@ function Pilot() {
     ],
   ];
   return (
-    <section className="sec" id="pilote">
+    <section className="sec">
       <div className="wrap">
-        <div className="head">
-          <ScrollText
-            className="h2 two-tone"
-            parts={[
-              t("Vos premières failles,"),
-              { text: t("le jour même."), tone: "em" },
-            ]}
-          />
-          <div className="side">
-            <span className="label">{t("Votre pilote")}</span>
-            <p>
+        <div className="surface offer" id="pilote">
+          <div className="offer-copy">
+            <span className="label acc">
+              {t("Programme pilote · 3 places")}
+            </span>
+            <ScrollText
+              className="h2 two-tone"
+              parts={[
+                t("Vos premières failles,"),
+                { text: t("le jour même."), tone: "em" },
+              ]}
+            />
+            <p className="lead">
               {t(
-                "90 jours gratuits sur votre infrastructure. Sans engagement.",
+                "90 jours gratuits sur votre infrastructure. Sans engagement, sans carte bancaire. Les rapports restent à vous.",
               )}
             </p>
-          </div>
-        </div>
-        <div className="steps" ref={steps}>
-          <span className="rail" aria-hidden="true">
-            <i ref={rail} />
-          </span>
-          {items.map(([k, title, text], i) => (
-            <div key={title} className={`step ${i <= reached ? "on" : ""}`}>
-              <span className="k">{i + 1}</span>
-              <span className="src">{k}</span>
-              <h3 className="h3">{title}</h3>
-              <p>{text}</p>
+            <div className="actions">
+              <PilotButton
+                label={t("Démarrer un pilote")}
+                href={`/${locale}/candidature/pilot`}
+              />
+              <a className="btn ghost" href={contactHref(t("Pilote Aegis AI"))}>
+                {t("Parler à l'équipe")}
+              </a>
             </div>
-          ))}
+          </div>
+          <div className="steps" ref={steps}>
+            <span className="rail" aria-hidden="true">
+              <i ref={rail} />
+            </span>
+            {items.map(([k, title, text], i) => (
+              <div key={title} className={`step ${i <= reached ? "on" : ""}`}>
+                <span className="k">{i + 1}</span>
+                <span className="src">{k}</span>
+                <h3 className="h3">{title}</h3>
+                <p>{text}</p>
+              </div>
+            ))}
+          </div>
         </div>
       </div>
     </section>
@@ -764,7 +776,6 @@ export default function LandingPage() {
           <Transparency />
           <Pilot />
           <Faq />
-          <FinalCta />
         </main>
         <SiteFooter />
       </div>
