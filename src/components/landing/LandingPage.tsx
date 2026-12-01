@@ -189,6 +189,7 @@ function Story() {
   const scene = useRef<HTMLDivElement>(null);
   const bars = useRef<(HTMLElement | null)[]>([]);
   const [step, setStep] = useState(0);
+  const [fix, setFix] = useState(false);
 
   useEffect(() => {
     const el = section.current;
@@ -207,9 +208,11 @@ function Story() {
       if (clone) clone.style.opacity = String(Math.min(1, p / 0.14));
       bars.current.forEach((b, i) => {
         if (b)
-          b.style.transform = `scaleX(${Math.min(1, Math.max(0, p * 4 - i))})`;
+          b.style.transform = `scaleX(${Math.min(1, Math.max(0, p * 3 - i))})`;
       });
-      setStep(Math.min(3, Math.floor(p * 4)));
+      const s = Math.min(2, Math.floor(p * 3));
+      setStep(s);
+      setFix(s === 2 && p * 3 - 2 >= 0.5);
     };
     const trigger = ScrollTrigger.create({
       trigger: el,
@@ -240,24 +243,16 @@ function Story() {
       chip: <span className="chip">{t("24 h/24, 7 j/7")}</span>,
     },
     {
-      k: t("03 · Les failles"),
-      title: t("Vous voyez ce qui est vraiment dangereux."),
+      k: t("03 · La correction"),
+      title: t("Vous recevez la faille et sa correction, déjà testée."),
       text: t(
-        "Pas des centaines d'alertes : seulement les failles qu'un attaquant pourrait réellement exploiter, preuve à l'appui.",
-      ),
-      chip: <span className="sev crit">{t("Faille critique")}</span>,
-    },
-    {
-      k: t("04 · La correction"),
-      title: t("Vous recevez la correction, déjà testée."),
-      text: t(
-        "Aegis vérifie sur la copie que la correction fonctionne, avant que vous ne l'appliquiez en production.",
+        "Seulement les failles réellement exploitables, preuve à l'appui. Aegis vérifie la correction sur la copie avant que vous ne l'appliquiez.",
       ),
       chip: <span className="sev ok">{t("Aucun impact sur la prod")}</span>,
     },
   ];
   const states: Record<number, TileState> =
-    step === 2 ? { 2: "crit" } : step === 3 ? { 2: "fixed" } : {};
+    step === 2 ? { 2: fix ? "fixed" : "crit" } : {};
 
   return (
     <section className="story" id="fonctionnement" ref={section}>
@@ -288,18 +283,18 @@ function Story() {
         <div style={{ position: "relative" }}>
           <PrismScene
             ref={scene}
-            attackEvery={step >= 1 && step <= 2 ? 160 : 0}
+            attackEvery={step === 1 || (step === 2 && !fix) ? 160 : 0}
             states={states}
             cloneOpacity={0}
           />
-          <div className={`ov card callout ${step === 2 ? "on" : ""}`}>
+          <div className={`ov card callout ${step === 2 && !fix ? "on" : ""}`}>
             <b>
               <span className="dot" style={{ background: "var(--danger)" }} />
               {t("Faille critique trouvée")}
             </b>
             <span>{t("Un attaquant pourrait lire vos données clients.")}</span>
           </div>
-          <div className={`ov card prcard ${step === 3 ? "on" : ""}`}>
+          <div className={`ov card prcard ${step === 2 && fix ? "on" : ""}`}>
             <b>
               <span className="dot" />
               {t("Correction prête")}

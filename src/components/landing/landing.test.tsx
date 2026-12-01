@@ -173,14 +173,21 @@ describe("landing", () => {
   it("tells the story step by step as the page scrolls", () => {
     const { container } = render(<LandingPage />);
     const story = triggerFor(".story");
-    act(() => story.onUpdate?.({ progress: 0.6 }));
-    expect(container.querySelector(".cap.on")).toHaveTextContent(
-      "Vous voyez ce qui est vraiment dangereux.",
+    expect(container.querySelectorAll(".story .cap")).toHaveLength(3);
+    act(() => story.onUpdate?.({ progress: 0.4 }));
+    expect(container.querySelector(".story .cap.on")).toHaveTextContent(
+      "Des agents IA l'attaquent, jour et nuit.",
     );
-    act(() => story.onUpdate?.({ progress: 0.9 }));
-    expect(container.querySelector(".cap.on")).toHaveTextContent(
-      "Vous recevez la correction, déjà testée.",
+    act(() => story.onUpdate?.({ progress: 0.75 }));
+    expect(container.querySelector(".story .cap.on")).toHaveTextContent(
+      "Vous recevez la faille et sa correction, déjà testée.",
     );
+    expect(container.querySelector(".story .callout.on")).not.toBeNull();
+    expect(container.querySelector(".story .tile.crit")).not.toBeNull();
+    act(() => story.onUpdate?.({ progress: 0.95 }));
+    expect(container.querySelector(".story .prcard.on")).not.toBeNull();
+    expect(container.querySelector(".story .tile.fixed")).not.toBeNull();
+    expect(container.querySelector(".story .callout.on")).toBeNull();
   });
 
   it("puts the console on the step you click, and follows the scroll otherwise", () => {

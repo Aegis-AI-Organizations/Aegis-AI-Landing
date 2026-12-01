@@ -879,7 +879,7 @@ html.lenis body {
 
 /* Histoire épinglée */
 .lp .story {
-  height: 360vh;
+  height: 270vh;
   position: relative;
   /* Le texte épinglé est centré (320px de haut) : on remonte la section pour garder l'écart commun. */
   margin-top: calc(var(--sec-pad) + 144px - 50vh);
