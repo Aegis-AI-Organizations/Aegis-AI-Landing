@@ -682,7 +682,7 @@ function Faq() {
     [
       t("Où en est le produit ?"),
       t(
-        "Aegis est en bêta privée. Trois entreprises l’utilisent pendant 90 jours pour façonner le produit avec l’équipe.",
+        "Aegis est en bêta privée. Nous ouvrons trois places de pilote gratuit, pendant 90 jours, pour façonner le produit avec les premières équipes.",
       ),
     ],
   ];

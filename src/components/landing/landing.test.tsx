@@ -325,6 +325,16 @@ describe("landing", () => {
     expect(question).toHaveAttribute("aria-expanded", "false");
   });
 
+  it("does not claim customers it does not have", () => {
+    render(<LandingPage />);
+    expect(
+      screen.getByText(
+        "Aegis est en bêta privée. Nous ouvrons trois places de pilote gratuit, pendant 90 jours, pour façonner le produit avec les premières équipes.",
+      ),
+    ).toBeInTheDocument();
+    expect(screen.queryByText(/Trois entreprises l’utilisent/)).toBeNull();
+  });
+
   it("states the problem in one sentence with sourced figures", () => {
     const { container } = render(<LandingPage />);
     const statement = container.querySelector(".manifesto")!.textContent;
