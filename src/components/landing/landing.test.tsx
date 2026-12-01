@@ -380,8 +380,26 @@ describe("landing", () => {
       expect(s.getByRole("heading", { name: title })).toBeInTheDocument();
       expect(s.getByText(text)).toBeInTheDocument();
     }
+    expect(s.getAllByRole("group", { name: "Chez vous" })).toHaveLength(2);
+    const aegisGroup = within(
+      s.getByRole("group", { name: "Chez Aegis · France" }),
+    );
+    expect(
+      aegisGroup.getAllByRole("heading").map((h) => h.textContent),
+    ).toEqual(["Il clone", "Il attaque"]);
     expect(s.getAllByText("Chez vous")).toHaveLength(2);
-    expect(s.getAllByText("Chez Aegis · France")).toHaveLength(2);
+    expect(s.getAllByText("Chez Aegis · France")).toHaveLength(1);
+    expect(
+      Array.from(section.querySelectorAll(".zone .n")).map(
+        (n) => n.textContent,
+      ),
+    ).toEqual(["1", "2", "3", "4"]);
+    expect(section.querySelector(".rail, .step, .k")).toBeNull();
+    expect(
+      triggers.find(
+        (c) => c.trigger instanceof Element && c.trigger.closest("#securite"),
+      ),
+    ).toBeUndefined();
     expect(s.queryByText("Agent Aegis")).toBeNull();
     expect(s.queryByText("Clone isolé")).toBeNull();
     expect(s.queryByText("Métadonnées · reconstruit")).toBeNull();
@@ -501,23 +519,15 @@ describe("landing", () => {
     ).toBeNull();
   });
 
-  it.each([["#securite"], ["#pilote"]])(
-    "shows every step of the %s timeline without scroll-linked motion",
-    (scope) => {
-      const { container } = render(<LandingPage />);
-      const steps = container.querySelectorAll(`${scope} .step`);
-      expect(steps).toHaveLength(4);
-      for (const step of steps) {
-        expect(step.querySelector("h3")?.textContent).toBeTruthy();
-        expect(step.querySelector("p")?.textContent).toBeTruthy();
-      }
-      expect(
-        triggers.find(
-          (c) => c.trigger instanceof Element && c.trigger.closest(scope),
-        ),
-      ).toBeUndefined();
-    },
-  );
+  it("shows every pilot step without scroll-linked motion", () => {
+    const { container } = render(<LandingPage />);
+    expect(container.querySelectorAll("#pilote .step")).toHaveLength(4);
+    expect(
+      triggers.find(
+        (c) => c.trigger instanceof Element && c.trigger.closest("#pilote"),
+      ),
+    ).toBeUndefined();
+  });
 
   it("never leaves a timeline hidden with reduced motion", () => {
     window.matchMedia = ((query: string) => ({
@@ -526,7 +536,7 @@ describe("landing", () => {
         query.includes("prefers-reduced-motion: reduce"),
     })) as never;
     const { container } = render(<LandingPage />);
-    expect(container.querySelectorAll("#securite .step")).toHaveLength(4);
+    expect(container.querySelectorAll("#securite .zone li")).toHaveLength(4);
     expect(container.querySelectorAll("#pilote .step")).toHaveLength(4);
   });
 

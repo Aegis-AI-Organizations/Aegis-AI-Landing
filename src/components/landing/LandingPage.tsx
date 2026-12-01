@@ -491,6 +491,50 @@ function Transparency() {
   const { locale, t } = useLanguage();
   const here = t("Chez vous");
   const aegis = t("Chez Aegis · France");
+  // Trois groupes : la frontière de confiance entoure les étapes 2 et 3.
+  const zones = [
+    {
+      label: here,
+      start: 1,
+      steps: [
+        [
+          t("Il lit"),
+          t(
+            "L'agent lit la structure de vos services, en lecture seule : leurs noms, leurs versions, leurs connexions.",
+          ),
+        ],
+      ],
+    },
+    {
+      label: aegis,
+      start: 2,
+      isAegis: true,
+      steps: [
+        [
+          t("Il clone"),
+          t(
+            "Aegis reconstruit une copie isolée, détruite après chaque session.",
+          ),
+        ],
+        [
+          t("Il attaque"),
+          t(
+            "Les agents IA attaquent uniquement la copie. Votre production ne reçoit rien.",
+          ),
+        ],
+      ],
+    },
+    {
+      label: here,
+      start: 4,
+      steps: [
+        [
+          t("Vous recevez"),
+          t("La preuve et la correction, produites sur la copie."),
+        ],
+      ],
+    },
+  ];
   return (
     <section className="sec" id="securite">
       <div className="wrap">
@@ -511,37 +555,30 @@ function Transparency() {
             </p>
           </div>
         </div>
-        <Timeline
-          items={[
-            [
-              here,
-              t("Il lit"),
-              t(
-                "L'agent lit la structure de vos services, en lecture seule : leurs noms, leurs versions, leurs connexions.",
-              ),
-            ],
-            [
-              aegis,
-              t("Il clone"),
-              t(
-                "Aegis reconstruit une copie isolée, détruite après chaque session.",
-              ),
-            ],
-            [
-              aegis,
-              t("Il attaque"),
-              t(
-                "Les agents IA attaquent uniquement la copie. Votre production ne reçoit rien.",
-              ),
-            ],
-            [
-              here,
-              t("Vous recevez"),
-              t("La preuve et la correction, produites sur la copie."),
-            ],
-          ]}
-          accent={[1, 2]}
-        />
+        <div className="zones">
+          {zones.map((z, g) => (
+            <Reveal
+              key={g}
+              className={`zone ${z.isAegis ? "aegis" : ""}`}
+              role="group"
+              aria-label={z.label}
+              delay={g * 0.08}
+            >
+              <span className={`label ${z.isAegis ? "acc" : ""}`}>
+                {z.label}
+              </span>
+              <ol start={z.start}>
+                {z.steps.map(([title, text], i) => (
+                  <li key={title}>
+                    <span className="n">{z.start + i}</span>
+                    <h3 className="h3">{title}</h3>
+                    <p>{text}</p>
+                  </li>
+                ))}
+              </ol>
+            </Reveal>
+          ))}
+        </div>
         <div className="flow-cols">
           <Reveal className="flow-col">
             <h3 className="h3">{t("Ce qu'Aegis reçoit")}</h3>
@@ -588,20 +625,14 @@ function Transparency() {
 
 /* ---------- Pilote + FAQ + CTA ---------- */
 /** Frise numérotée : chaque étape apparaît une seule fois à l'entrée dans l'écran. */
-function Timeline({
-  items,
-  accent = [],
-}: {
-  items: string[][];
-  accent?: number[];
-}) {
+function Timeline({ items }: { items: string[][] }) {
   return (
     <div className="steps">
       <span className="rail" aria-hidden="true" />
       {items.map(([k, title, text], i) => (
         <Reveal key={title} className="step quick" delay={i * 0.08}>
           <span className="k">{i + 1}</span>
-          <span className={`src ${accent.includes(i) ? "acc" : ""}`}>{k}</span>
+          <span className="src">{k}</span>
           <h3 className="h3">{title}</h3>
           <p>{text}</p>
         </Reveal>

@@ -146,9 +146,6 @@ html.lenis body {
   font: 400 11px/1.4 var(--mono);
   color: var(--faint);
 }
-.lp .src.acc {
-  color: var(--accent-ink);
-}
 
 /* Boutons */
 .lp .btn {
@@ -1185,11 +1182,52 @@ html.lenis body {
 }
 
 /* Transparence : frontière de confiance */
+.lp .zones {
+  display: grid;
+  margin-top: var(--space-6);
+}
+.lp .zone {
+  position: relative;
+  display: grid;
+  gap: var(--space-4);
+  padding: var(--space-6) 0 var(--space-6) var(--space-5);
+}
+.lp .zone + .zone {
+  border-top: 1px solid var(--line);
+}
+.lp .zone.aegis::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: var(--space-5);
+  bottom: var(--space-5);
+  width: 2px;
+  background: var(--accent);
+}
+.lp .zone ol {
+  display: grid;
+  gap: var(--space-5);
+  list-style: none;
+}
+.lp .zone li {
+  display: grid;
+  grid-template-columns: 48px 220px minmax(0, 60ch);
+  gap: var(--space-4);
+  align-items: baseline;
+}
+.lp .zone .n {
+  font: 500 var(--fs-h3) / 1.2 var(--display);
+  color: var(--faint);
+}
+.lp .zone li p {
+  color: var(--muted);
+  font-size: var(--fs-body);
+}
 .lp .flow-cols {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: var(--space-7);
-  margin-top: var(--space-7);
+  margin-top: var(--space-8);
 }
 .lp .flow-col {
   padding-top: var(--space-5);
@@ -1259,6 +1297,13 @@ html.lenis body {
 @media (max-width: 980px) {
   .lp .flow-cols {
     grid-template-columns: 1fr;
+  }
+  .lp .zone li {
+    grid-template-columns: 40px minmax(0, 1fr);
+    row-gap: var(--space-2);
+  }
+  .lp .zone li p {
+    grid-column: 2;
   }
 }
 
