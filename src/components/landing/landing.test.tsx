@@ -9,8 +9,14 @@ import {
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { LanguageProvider } from "../../i18n/Language";
 
-type TriggerConfig = { onUpdate?: (self: { progress: number }) => void };
+type TriggerConfig = {
+  trigger?: Element;
+  onUpdate?: (self: { progress: number }) => void;
+};
 const triggers = vi.hoisted(() => [] as TriggerConfig[]);
+/** Config ScrollTrigger enregistrée pour l'élément déclencheur qui correspond à `sel`. */
+const triggerFor = (sel: string) =>
+  triggers.find((c) => c.trigger instanceof Element && c.trigger.matches(sel))!;
 const lenisScroll = vi.hoisted(() => vi.fn());
 
 vi.mock("gsap", () => ({
@@ -117,7 +123,7 @@ describe("landing", () => {
 
   it("tells the story step by step as the page scrolls", () => {
     const { container } = render(<LandingPage />);
-    const story = triggers[0];
+    const story = triggerFor(".story");
     act(() => story.onUpdate?.({ progress: 0.6 }));
     expect(container.querySelector(".cap.on")).toHaveTextContent(
       "Vous voyez ce qui est vraiment dangereux.",
@@ -141,7 +147,7 @@ describe("landing", () => {
       screen.getByRole("heading", { name: "Failles trouvées" }),
     ).toBeInTheDocument();
     expect(lenisScroll).toHaveBeenCalled();
-    const tour = triggers[1];
+    const tour = triggerFor(".tour");
     advance(1700);
     act(() => tour.onUpdate?.({ progress: 0.25 }));
     expect(
@@ -195,7 +201,7 @@ describe("landing", () => {
     expect(
       screen.getByRole("button", { name: "Fermer le menu" }),
     ).toHaveAttribute("aria-expanded", "true");
-    act(() => triggers[2].onUpdate?.({ progress: 1 }));
+    act(() => triggerFor(".steps").onUpdate?.({ progress: 1 }));
     expect(container.querySelectorAll(".step.on")).toHaveLength(4);
   });
 
