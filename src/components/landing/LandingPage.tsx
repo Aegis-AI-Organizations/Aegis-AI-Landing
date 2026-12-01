@@ -495,12 +495,8 @@ function Tour() {
 /* ---------- Transparence ---------- */
 function Transparency() {
   const { locale, t } = useLanguage();
-  const node = (title: string, text: string) => (
-    <div className="flow-node">
-      <b>{title}</b>
-      <span>{text}</span>
-    </div>
-  );
+  const here = t("Chez vous");
+  const aegis = t("Chez Aegis · France");
   return (
     <section className="sec" id="securite">
       <div className="wrap">
@@ -521,31 +517,37 @@ function Transparency() {
             </p>
           </div>
         </div>
-        <Reveal className="flow">
-          <div className="flow-zone">
-            <span className="label">{t("Chez vous")}</span>
-            {node(t("Votre production"), t("Aucun trafic d'attaque"))}
-            <span className="flow-edge">
-              {t("Lecture seule · métadonnées")}
-            </span>
-            {node(t("Agent Aegis"), t("Rust · périmètre verrouillé"))}
-          </div>
-          <span className="flow-edge flow-bridge">
-            {t("Métadonnées · reconstruit")}
-          </span>
-          <div className="flow-zone aegis">
-            <span className="label acc">{t("Chez Aegis · France")}</span>
-            {node(
-              t("Clone isolé"),
-              t("Sandbox gVisor · détruit après chaque session"),
-            )}
-            {node(t("Agents IA"), t("Attaquent uniquement le clone"))}
-            {node(
-              t("Console"),
-              t("Preuves et corrections, produites sur le clone"),
-            )}
-          </div>
-        </Reveal>
+        <Timeline
+          items={[
+            [
+              here,
+              t("Il lit"),
+              t(
+                "L'agent lit la structure de vos services, en lecture seule : leurs noms, leurs versions, leurs connexions.",
+              ),
+            ],
+            [
+              aegis,
+              t("Il clone"),
+              t(
+                "Aegis reconstruit une copie isolée, détruite après chaque session.",
+              ),
+            ],
+            [
+              aegis,
+              t("Il attaque"),
+              t(
+                "Les agents IA attaquent uniquement la copie. Votre production ne reçoit rien.",
+              ),
+            ],
+            [
+              here,
+              t("Vous recevez"),
+              t("La preuve et la correction, produites sur la copie."),
+            ],
+          ]}
+          accent={[1, 2]}
+        />
         <div className="flow-cols">
           <Reveal className="surface flow-col">
             <h3 className="h3">{t("Ce qu'Aegis reçoit")}</h3>
@@ -613,12 +615,19 @@ function useStill() {
   );
 }
 
-function Pilot() {
-  const { locale, t } = useLanguage();
+/** Frise numérotée liée au scroll ; entièrement affichée sur petit écran ou avec le mouvement réduit. */
+function Timeline({
+  items,
+  accent = [],
+}: {
+  items: string[][];
+  accent?: number[];
+}) {
   const steps = useRef<HTMLDivElement>(null);
   const rail = useRef<HTMLElement>(null);
   const [reached, setReached] = useState(-1);
   const still = useStill();
+  const last = items.length - 1;
   useEffect(() => {
     const el = steps.current;
     if (!el || still) return;
@@ -630,12 +639,31 @@ function Pilot() {
       onUpdate: (self) => {
         if (rail.current)
           rail.current.style.transform = `scaleX(${self.progress})`;
-        setReached(Math.floor(self.progress * 3 + 0.02));
+        setReached(Math.floor(self.progress * last + 0.02));
       },
     });
     return () => st.kill();
-  }, [still]);
-  const shown = still ? 3 : reached;
+  }, [still, last]);
+  const shown = still ? last : reached;
+  return (
+    <div className="steps" ref={steps}>
+      <span className="rail" aria-hidden="true">
+        <i ref={rail} style={still ? { transform: "scaleX(1)" } : undefined} />
+      </span>
+      {items.map(([k, title, text], i) => (
+        <div key={title} className={`step ${i <= shown ? "on" : ""}`}>
+          <span className="k">{i + 1}</span>
+          <span className={`src ${accent.includes(i) ? "acc" : ""}`}>{k}</span>
+          <h3 className="h3">{title}</h3>
+          <p>{text}</p>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function Pilot() {
+  const { locale, t } = useLanguage();
   const items = [
     [
       t("Jour 1 · 2 h"),
@@ -688,22 +716,7 @@ function Pilot() {
               </a>
             </div>
           </div>
-          <div className="steps" ref={steps}>
-            <span className="rail" aria-hidden="true">
-              <i
-                ref={rail}
-                style={still ? { transform: "scaleX(1)" } : undefined}
-              />
-            </span>
-            {items.map(([k, title, text], i) => (
-              <div key={title} className={`step ${i <= shown ? "on" : ""}`}>
-                <span className="k">{i + 1}</span>
-                <span className="src">{k}</span>
-                <h3 className="h3">{title}</h3>
-                <p>{text}</p>
-              </div>
-            ))}
-          </div>
+          <Timeline items={items} />
         </div>
       </div>
     </section>

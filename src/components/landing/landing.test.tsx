@@ -362,9 +362,29 @@ describe("landing", () => {
         "Pas encore de logos à vous montrer. Alors on vous montre exactement comment ça marche.",
       ),
     ).toBeInTheDocument();
-    expect(s.getByText("Chez vous")).toBeInTheDocument();
-    expect(s.getByText("Chez Aegis · France")).toBeInTheDocument();
-    expect(s.getByText("Métadonnées · reconstruit")).toBeInTheDocument();
+    for (const [title, text] of [
+      [
+        "Il lit",
+        "L'agent lit la structure de vos services, en lecture seule : leurs noms, leurs versions, leurs connexions.",
+      ],
+      [
+        "Il clone",
+        "Aegis reconstruit une copie isolée, détruite après chaque session.",
+      ],
+      [
+        "Il attaque",
+        "Les agents IA attaquent uniquement la copie. Votre production ne reçoit rien.",
+      ],
+      ["Vous recevez", "La preuve et la correction, produites sur la copie."],
+    ]) {
+      expect(s.getByRole("heading", { name: title })).toBeInTheDocument();
+      expect(s.getByText(text)).toBeInTheDocument();
+    }
+    expect(s.getAllByText("Chez vous")).toHaveLength(2);
+    expect(s.getAllByText("Chez Aegis · France")).toHaveLength(2);
+    expect(s.queryByText("Agent Aegis")).toBeNull();
+    expect(s.queryByText("Clone isolé")).toBeNull();
+    expect(s.queryByText("Métadonnées · reconstruit")).toBeNull();
     expect(s.getByText("Ce qu'Aegis reçoit")).toBeInTheDocument();
     expect(
       s.getByText("Ce qui ne quitte jamais votre infrastructure"),
@@ -479,8 +499,8 @@ describe("landing", () => {
         "Les attaquants n'attendent pas votre prochain audit.",
       ),
     ).toBeNull();
-    act(() => triggerFor(".steps").onUpdate?.({ progress: 1 }));
-    expect(container.querySelectorAll(".step.on")).toHaveLength(4);
+    act(() => triggerFor("#pilote .steps").onUpdate?.({ progress: 1 }));
+    expect(container.querySelectorAll("#pilote .step.on")).toHaveLength(4);
   });
 
   it("shows the whole pilot timeline without motion", () => {
@@ -490,10 +510,26 @@ describe("landing", () => {
         query.includes("prefers-reduced-motion: reduce"),
     })) as never;
     const { container } = render(<LandingPage />);
-    expect(container.querySelectorAll(".step.on")).toHaveLength(4);
+    expect(container.querySelectorAll("#pilote .step.on")).toHaveLength(4);
     expect(
       triggers.find(
-        (c) => c.trigger instanceof Element && c.trigger.matches(".steps"),
+        (c) =>
+          c.trigger instanceof Element && c.trigger.matches("#pilote .steps"),
+      ),
+    ).toBeUndefined();
+  });
+
+  it("shows the whole security timeline without motion", () => {
+    window.matchMedia = ((query: string) => ({
+      matches:
+        query.includes("min-width") ||
+        query.includes("prefers-reduced-motion: reduce"),
+    })) as never;
+    const { container } = render(<LandingPage />);
+    expect(container.querySelectorAll("#securite .step.on")).toHaveLength(4);
+    expect(
+      triggers.find(
+        (c) => c.trigger instanceof Element && c.trigger.closest("#securite"),
       ),
     ).toBeUndefined();
   });
