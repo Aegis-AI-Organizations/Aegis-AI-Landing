@@ -887,6 +887,15 @@ html.lenis body {
   /* Le texte épinglé est centré (320px de haut) : on remonte la section pour garder l'écart commun. */
   margin-top: calc(var(--sec-pad) + 144px - 50vh);
 }
+/* Cible du lien « Fonctionnement » : là où le contenu épinglé commence vraiment. */
+.lp .story-anchor {
+  position: absolute;
+  top: calc(50vh - 120px);
+  left: 0;
+  width: 1px;
+  height: 1px;
+  pointer-events: none;
+}
 .lp .story-pin {
   position: sticky;
   top: 0;
@@ -1002,6 +1011,9 @@ html.lenis body {
     height: auto;
     margin-top: 0;
   }
+  .lp .story-anchor {
+    top: 0;
+  }
   .lp .story-pin {
     position: relative;
     height: auto;
@@ -1029,6 +1041,9 @@ html.lenis body {
   .lp .story {
     height: auto;
     margin-top: 0;
+  }
+  .lp .story-anchor {
+    top: 0;
   }
   .lp .story-pin {
     position: relative;

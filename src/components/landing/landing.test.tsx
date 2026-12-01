@@ -172,6 +172,19 @@ describe("landing", () => {
     expect(heroTrigger()).toBeUndefined();
   });
 
+  it("targets the story content with the fonctionnement anchor", () => {
+    const { container } = render(<LandingPage />);
+    const anchor = container.querySelector("#fonctionnement");
+    const story = container.querySelector(".story");
+    expect(anchor).not.toBeNull();
+    expect(anchor).toHaveClass("story-anchor");
+    expect(story?.contains(anchor)).toBe(true);
+    expect(story).not.toHaveAttribute("id");
+    expect(
+      screen.getAllByText("Fonctionnement")[0].closest("a"),
+    ).toHaveAttribute("href", "/fr#fonctionnement");
+  });
+
   it("tells the story step by step as the page scrolls", () => {
     const { container } = render(<LandingPage />);
     const story = triggerFor(".story");

@@ -268,7 +268,8 @@ function Story() {
     step === 2 ? { 2: fix ? "fixed" : "crit" } : {};
 
   return (
-    <section className="story" id="fonctionnement" ref={section}>
+    <section className="story" ref={section}>
+      <span id="fonctionnement" className="story-anchor" aria-hidden="true" />
       <div className="wrap story-pin">
         <div>
           <div className="prog" aria-hidden="true">
