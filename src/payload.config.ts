@@ -11,6 +11,11 @@ import { initializeCMS } from "./cms/runtime";
 import { migrations } from "./migrations";
 import { adminOnly, authenticated } from "./cms/access";
 import { AttributionEvents, Media, Posts, Users } from "./cms/collections";
+import {
+  BetaInterests,
+  PilotApplications,
+  UxParticipants,
+} from "./cms/application-collections";
 
 const dirname = path.dirname(fileURLToPath(import.meta.url));
 export default buildConfig({
@@ -100,7 +105,15 @@ export default buildConfig({
       }),
     ],
   },
-  collections: [Users, Posts, Media, AttributionEvents],
+  collections: [
+    Users,
+    Posts,
+    Media,
+    AttributionEvents,
+    BetaInterests,
+    UxParticipants,
+    PilotApplications,
+  ],
   editor: lexicalEditor(),
   db: sqliteAdapter({
     prodMigrations: migrations,

@@ -106,7 +106,7 @@ function Hero() {
           <Reveal className="actions" delay={0.5}>
             <PilotButton
               label={t("Démarrer un pilote")}
-              href={`/${locale}#pilote`}
+              href={`/${locale}/candidature/pilot`}
             />
             <a className="btn ghost" href={`/${locale}#console`}>
               {t("Voir la console")}
@@ -782,7 +782,7 @@ function Faq() {
 }
 
 export function FinalCta() {
-  const { t } = useLanguage();
+  const { locale, t } = useLanguage();
   return (
     <section className="sec">
       <div className="wrap">
@@ -803,7 +803,10 @@ export function FinalCta() {
               )}
             </p>
             <div className="actions">
-              <PilotButton label={t("Candidater")} href={DASHBOARD_URL} />
+              <PilotButton
+                label={t("Candidater")}
+                href={`/${locale}/candidature/pilot`}
+              />
               <PilotButton
                 className="btn ghost"
                 label={t("Parler à l'équipe")}

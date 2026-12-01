@@ -71,6 +71,9 @@ export interface Config {
     posts: Post;
     media: Media;
     "attribution-events": AttributionEvent;
+    "beta-interests": BetaInterest;
+    "ux-participants": UxParticipant;
+    "pilot-applications": PilotApplication;
     "payload-kv": PayloadKv;
     "payload-folders": FolderInterface;
     "payload-locked-documents": PayloadLockedDocument;
@@ -89,6 +92,11 @@ export interface Config {
     "attribution-events":
       | AttributionEventsSelect<false>
       | AttributionEventsSelect<true>;
+    "beta-interests": BetaInterestsSelect<false> | BetaInterestsSelect<true>;
+    "ux-participants": UxParticipantsSelect<false> | UxParticipantsSelect<true>;
+    "pilot-applications":
+      | PilotApplicationsSelect<false>
+      | PilotApplicationsSelect<true>;
     "payload-kv": PayloadKvSelect<false> | PayloadKvSelect<true>;
     "payload-folders": PayloadFoldersSelect<false> | PayloadFoldersSelect<true>;
     "payload-locked-documents":
@@ -289,6 +297,102 @@ export interface AttributionEvent {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "beta-interests".
+ */
+export interface BetaInterest {
+  id: number;
+  status: "new" | "contact" | "qualified" | "waitlisted" | "closed";
+  firstName: string;
+  lastName: string;
+  workEmail: string;
+  role: string;
+  company: string;
+  companySize: string;
+  kubernetesUsage: string;
+  responsibility: string;
+  availability: string;
+  motivation: string;
+  locale?: ("fr" | "en") | null;
+  acceptedContact: boolean;
+  acceptedPrivacy: boolean;
+  utm_source?: string | null;
+  utm_medium?: string | null;
+  utm_campaign?: string | null;
+  utm_content?: string | null;
+  utm_term?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ux-participants".
+ */
+export interface UxParticipant {
+  id: number;
+  status:
+    | "new"
+    | "screening"
+    | "selected"
+    | "scheduled"
+    | "completed"
+    | "not_selected";
+  firstName: string;
+  lastName: string;
+  workEmail: string;
+  role: string;
+  company: string;
+  companySize: string;
+  kubernetesUsage: string;
+  responsibility: string;
+  availability: string;
+  motivation: string;
+  locale?: ("fr" | "en") | null;
+  acceptedContact: boolean;
+  acceptedPrivacy: boolean;
+  utm_source?: string | null;
+  utm_medium?: string | null;
+  utm_campaign?: string | null;
+  utm_content?: string | null;
+  utm_term?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "pilot-applications".
+ */
+export interface PilotApplication {
+  id: number;
+  status:
+    | "new"
+    | "reviewing"
+    | "interview"
+    | "accepted"
+    | "rejected"
+    | "closed";
+  firstName: string;
+  lastName: string;
+  workEmail: string;
+  role: string;
+  company: string;
+  companySize: string;
+  kubernetesUsage: string;
+  responsibility: string;
+  availability: string;
+  motivation: string;
+  locale?: ("fr" | "en") | null;
+  acceptedContact: boolean;
+  acceptedPrivacy: boolean;
+  utm_source?: string | null;
+  utm_medium?: string | null;
+  utm_campaign?: string | null;
+  utm_content?: string | null;
+  utm_term?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv".
  */
 export interface PayloadKv {
@@ -326,6 +430,18 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: "attribution-events";
         value: number | AttributionEvent;
+      } | null)
+    | ({
+        relationTo: "beta-interests";
+        value: number | BetaInterest;
+      } | null)
+    | ({
+        relationTo: "ux-participants";
+        value: number | UxParticipant;
+      } | null)
+    | ({
+        relationTo: "pilot-applications";
+        value: number | PilotApplication;
       } | null)
     | ({
         relationTo: "payload-folders";
@@ -470,6 +586,87 @@ export interface AttributionEventsSelect<T extends boolean = true> {
   utm_content?: T;
   utm_term?: T;
   referrerHost?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "beta-interests_select".
+ */
+export interface BetaInterestsSelect<T extends boolean = true> {
+  status?: T;
+  firstName?: T;
+  lastName?: T;
+  workEmail?: T;
+  role?: T;
+  company?: T;
+  companySize?: T;
+  kubernetesUsage?: T;
+  responsibility?: T;
+  availability?: T;
+  motivation?: T;
+  locale?: T;
+  acceptedContact?: T;
+  acceptedPrivacy?: T;
+  utm_source?: T;
+  utm_medium?: T;
+  utm_campaign?: T;
+  utm_content?: T;
+  utm_term?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ux-participants_select".
+ */
+export interface UxParticipantsSelect<T extends boolean = true> {
+  status?: T;
+  firstName?: T;
+  lastName?: T;
+  workEmail?: T;
+  role?: T;
+  company?: T;
+  companySize?: T;
+  kubernetesUsage?: T;
+  responsibility?: T;
+  availability?: T;
+  motivation?: T;
+  locale?: T;
+  acceptedContact?: T;
+  acceptedPrivacy?: T;
+  utm_source?: T;
+  utm_medium?: T;
+  utm_campaign?: T;
+  utm_content?: T;
+  utm_term?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "pilot-applications_select".
+ */
+export interface PilotApplicationsSelect<T extends boolean = true> {
+  status?: T;
+  firstName?: T;
+  lastName?: T;
+  workEmail?: T;
+  role?: T;
+  company?: T;
+  companySize?: T;
+  kubernetesUsage?: T;
+  responsibility?: T;
+  availability?: T;
+  motivation?: T;
+  locale?: T;
+  acceptedContact?: T;
+  acceptedPrivacy?: T;
+  utm_source?: T;
+  utm_medium?: T;
+  utm_campaign?: T;
+  utm_content?: T;
+  utm_term?: T;
   updatedAt?: T;
   createdAt?: T;
 }
