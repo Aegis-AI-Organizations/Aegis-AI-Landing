@@ -47,6 +47,7 @@ vi.mock("lenis", () => ({
 import LandingPage from "./LandingPage";
 import PlatformPage from "./PlatformPage";
 import { ConsoleDemo, CONSOLE_VIEWS } from "./ConsoleDemo";
+import { apiDocsUrl, contactHref } from "./Chrome";
 
 /** Avance le temps par petits pas pour laisser React planifier les minuteries suivantes. */
 const advance = (ms: number) => {
@@ -321,6 +322,24 @@ describe("console demo", () => {
       screen.getByText("Base clients exposée", { selector: ".frow span" }),
     );
     expect(container.querySelector(".toast-pr.on")).not.toBeInTheDocument();
+  });
+});
+
+describe("links", () => {
+  it("points the API docs link at the French docs for fr and at the root for en", () => {
+    expect(apiDocsUrl("fr")).toMatch(
+      /\/Aegis-AI-Documentation\/fr\/docs\/Swagger-API\/aegis-ai-gateway-api\/$/,
+    );
+    expect(apiDocsUrl("en")).not.toContain("/fr");
+    expect(apiDocsUrl("en")).toMatch(
+      /\/Aegis-AI-Documentation\/docs\/Swagger-API\/aegis-ai-gateway-api\/$/,
+    );
+  });
+
+  it("builds a contact mailto with an encoded subject", () => {
+    expect(contactHref("Pilote Aegis AI")).toBe(
+      "mailto:contact@aegis-ai.fr?subject=Pilote%20Aegis%20AI",
+    );
   });
 });
 

@@ -18,6 +18,18 @@ export function docsUrl(locale: string) {
   }/docs/Agent/architecture/`;
 }
 
+export function apiDocsUrl(locale: string) {
+  return `https://aegis-ai-organizations.github.io/Aegis-AI-Documentation${
+    locale === "fr" ? "/fr" : ""
+  }/docs/Swagger-API/aegis-ai-gateway-api/`;
+}
+
+export const CONTACT_EMAIL = "contact@aegis-ai.fr";
+
+export function contactHref(subject: string) {
+  return `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}`;
+}
+
 /** Logo Aegis (bouclier hexagonal) aux couleurs de la charte. */
 export function Mark({ size = 22 }: { size?: number }) {
   const id = useId();
