@@ -91,7 +91,7 @@ describe("landing", () => {
     );
     expect(
       screen.getAllByRole("link", { name: /Démarrer un pilote/ })[0],
-    ).toHaveAttribute("href", "/fr#pilote");
+    ).toHaveAttribute("href", "/fr/candidature/pilot");
     expect(
       screen.getAllByRole("link", { name: "Plateforme" })[0],
     ).toHaveAttribute("href", "/fr/plateforme");

@@ -44,7 +44,8 @@ export function PilotButton({
   label,
   href,
   className = "btn primary",
-  trackConversion = /^https?:\/\//i.test(href),
+  trackConversion = /^https?:\/\//i.test(href) ||
+    href.includes("/candidature/pilot"),
 }: {
   label: string;
   href: string;
@@ -80,7 +81,13 @@ const PAGE_PATHS = {
 
 export type SitePage = keyof typeof PAGE_PATHS;
 
-export function SiteNav({ page }: { page: SitePage }) {
+export function SiteNav({
+  page,
+  pathOverride,
+}: {
+  page: SitePage;
+  pathOverride?: string;
+}) {
   const { locale, t } = useLanguage();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
@@ -92,7 +99,7 @@ export function SiteNav({ page }: { page: SitePage }) {
   }, []);
   const home = `/${locale}`;
   const close = () => setOpen(false);
-  const path = PAGE_PATHS[page];
+  const path = pathOverride ?? PAGE_PATHS[page];
   const current = (p: SitePage) => (page === p ? "page" : undefined);
   return (
     <header className={`hdr ${scrolled ? "scrolled" : ""}`}>
@@ -162,7 +169,7 @@ export function SiteNav({ page }: { page: SitePage }) {
           <a className="btn plain sm" href={DASHBOARD_URL}>
             {t("Se connecter")}
           </a>
-          <a className="btn ghost sm" href={`${home}#pilote`}>
+          <a className="btn ghost sm" href={`${home}/candidature/pilot`}>
             {t("Démarrer un pilote")}
           </a>
           <button
@@ -212,7 +219,11 @@ export function SiteFooter() {
           </div>
           <div>
             <h4>{t("Entreprise")}</h4>
-            <a href={`${home}#pilote`}>{t("Programme design partner")}</a>
+            <Link href={`${home}/candidature/pilot`}>
+              {t("Programme design partner")}
+            </Link>
+            <Link href={`${home}/candidature/beta`}>{t("Intérêt bêta")}</Link>
+            <Link href={`${home}/candidature/ux`}>{t("Tests UX")}</Link>
             <a href={DASHBOARD_URL}>{t("Se connecter")}</a>
           </div>
         </div>
