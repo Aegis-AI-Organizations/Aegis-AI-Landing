@@ -20,7 +20,7 @@ describe("landing i18n", () => {
   it("translates every French string passed to t()", () => {
     const keys = landingKeys();
     expect(keys.length).toBeGreaterThan(0);
-    const missing = [...new Set(keys)].filter((key) => !(key in en));
+    const missing = [...new Set(keys)].filter((key) => !Object.hasOwn(en, key));
     expect(missing, `Missing keys in en.json:\n${missing.join("\n")}`).toEqual(
       [],
     );

@@ -414,6 +414,21 @@ describe("landing", () => {
     expect(container.querySelectorAll(".step.on")).toHaveLength(4);
   });
 
+  it("shows the whole pilot timeline without motion", () => {
+    window.matchMedia = ((query: string) => ({
+      matches:
+        query.includes("min-width") ||
+        query.includes("prefers-reduced-motion: reduce"),
+    })) as never;
+    const { container } = render(<LandingPage />);
+    expect(container.querySelectorAll(".step.on")).toHaveLength(4);
+    expect(
+      triggers.find(
+        (c) => c.trigger instanceof Element && c.trigger.matches(".steps"),
+      ),
+    ).toBeUndefined();
+  });
+
   it("lets English visitors reach the team about a pilot", () => {
     render(
       <LanguageProvider locale="en">

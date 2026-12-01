@@ -1,5 +1,11 @@
 "use client";
-import { useEffect, useRef, useState, type KeyboardEvent } from "react";
+import {
+  useEffect,
+  useRef,
+  useState,
+  useSyncExternalStore,
+  type KeyboardEvent,
+} from "react";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { useLanguage } from "../../i18n/Language";
@@ -565,14 +571,27 @@ function Transparency() {
 }
 
 /* ---------- Pilote + FAQ + CTA ---------- */
+const noSubscribe = () => () => {};
+/** Vrai sur petit écran ou avec le mouvement réduit : l'animation laisse place à l'état final. */
+function useStill() {
+  return useSyncExternalStore(
+    noSubscribe,
+    () =>
+      !(window.matchMedia?.("(min-width: 981px)").matches ?? true) ||
+      prefersReducedMotion(),
+    () => false,
+  );
+}
+
 function Pilot() {
   const { locale, t } = useLanguage();
   const steps = useRef<HTMLDivElement>(null);
   const rail = useRef<HTMLElement>(null);
   const [reached, setReached] = useState(-1);
+  const still = useStill();
   useEffect(() => {
     const el = steps.current;
-    if (!el) return;
+    if (!el || still) return;
     const st = ScrollTrigger.create({
       trigger: el,
       start: "top 75%",
@@ -585,7 +604,8 @@ function Pilot() {
       },
     });
     return () => st.kill();
-  }, []);
+  }, [still]);
+  const shown = still ? 3 : reached;
   const items = [
     [
       t("Jour 1 · 2 h"),
@@ -640,10 +660,13 @@ function Pilot() {
           </div>
           <div className="steps" ref={steps}>
             <span className="rail" aria-hidden="true">
-              <i ref={rail} />
+              <i
+                ref={rail}
+                style={still ? { transform: "scaleX(1)" } : undefined}
+              />
             </span>
             {items.map(([k, title, text], i) => (
-              <div key={title} className={`step ${i <= reached ? "on" : ""}`}>
+              <div key={title} className={`step ${i <= shown ? "on" : ""}`}>
                 <span className="k">{i + 1}</span>
                 <span className="src">{k}</span>
                 <h3 className="h3">{title}</h3>

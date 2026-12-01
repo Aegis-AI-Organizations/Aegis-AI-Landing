@@ -44,7 +44,11 @@ export function PrismScene({
       d.style.left = `${tile.offsetLeft + tile.offsetWidth / 2 + 26}px`;
       d.style.top = `${tile.offsetTop + tile.offsetHeight / 2 + 26}px`;
       root.append(d);
-      const z = liftRef.current;
+      // Le scroll du héros fait varier --lift en direct : on vise la copie là où elle est.
+      const z =
+        parseFloat(
+          root.parentElement?.style.getPropertyValue("--lift") ?? "",
+        ) || liftRef.current;
       d.animate(
         [
           { transform: `translateZ(${z + 260}px)`, opacity: 0 },
@@ -65,7 +69,7 @@ export function PrismScene({
 
   const tiles = (clone: boolean) =>
     Array.from({ length: TILE_COUNT }, (_, i) => (
-      <div key={i} className={`tile ${clone ? states[i] ?? "" : ""}`}>
+      <div key={i} className={`tile ${clone ? (states[i] ?? "") : ""}`}>
         <i />
       </div>
     ));

@@ -1165,7 +1165,7 @@ html.lenis body {
   color: var(--fg-2);
 }
 .lp .flow-edge::after {
-  content: "→";
+  content: "→" / "";
   display: block;
   color: var(--accent-ink);
 }
@@ -1225,7 +1225,7 @@ html.lenis body {
     max-width: none;
   }
   .lp .flow-edge::after {
-    content: "↓";
+    content: "↓" / "";
   }
 }
 
