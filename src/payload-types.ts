@@ -90,19 +90,24 @@ export interface Config {
     posts: PostsSelect<false> | PostsSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
     "attribution-events":
-      AttributionEventsSelect<false> | AttributionEventsSelect<true>;
+      | AttributionEventsSelect<false>
+      | AttributionEventsSelect<true>;
     "beta-interests": BetaInterestsSelect<false> | BetaInterestsSelect<true>;
     "ux-participants": UxParticipantsSelect<false> | UxParticipantsSelect<true>;
     "pilot-applications":
-      PilotApplicationsSelect<false> | PilotApplicationsSelect<true>;
+      | PilotApplicationsSelect<false>
+      | PilotApplicationsSelect<true>;
     "payload-kv": PayloadKvSelect<false> | PayloadKvSelect<true>;
     "payload-folders": PayloadFoldersSelect<false> | PayloadFoldersSelect<true>;
     "payload-locked-documents":
-      PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
+      | PayloadLockedDocumentsSelect<false>
+      | PayloadLockedDocumentsSelect<true>;
     "payload-preferences":
-      PayloadPreferencesSelect<false> | PayloadPreferencesSelect<true>;
+      | PayloadPreferencesSelect<false>
+      | PayloadPreferencesSelect<true>;
     "payload-migrations":
-      PayloadMigrationsSelect<false> | PayloadMigrationsSelect<true>;
+      | PayloadMigrationsSelect<false>
+      | PayloadMigrationsSelect<true>;
   };
   db: {
     defaultIDType: number;
@@ -359,7 +364,12 @@ export interface UxParticipant {
 export interface PilotApplication {
   id: number;
   status:
-    "new" | "reviewing" | "interview" | "accepted" | "rejected" | "closed";
+    | "new"
+    | "reviewing"
+    | "interview"
+    | "accepted"
+    | "rejected"
+    | "closed";
   firstName: string;
   lastName: string;
   workEmail: string;
