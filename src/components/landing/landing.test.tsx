@@ -245,6 +245,24 @@ describe("landing", () => {
     expect(tab("Le rapport")).toHaveAttribute("aria-selected", "true");
   });
 
+  it("keeps the console still on small screens", () => {
+    window.matchMedia = ((query: string) => ({
+      matches: query.includes("pointer: fine"),
+    })) as never;
+    vi.mocked(gsap.fromTo).mockClear();
+    const { container } = render(<LandingPage />);
+    advance(13000);
+    expect(screen.getByRole("tab", { name: "Vue d'ensemble" })).toHaveAttribute(
+      "aria-selected",
+      "true",
+    );
+    const dash = container.querySelector(".tour-dash");
+    expect(dash).not.toBeNull();
+    expect(
+      vi.mocked(gsap.fromTo).mock.calls.some(([target]) => target === dash),
+    ).toBe(false);
+  });
+
   it("does not rotate or tilt the console with reduced motion", () => {
     window.matchMedia = ((query: string) => ({
       matches:

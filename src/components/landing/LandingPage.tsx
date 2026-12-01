@@ -349,9 +349,11 @@ function Tour() {
     };
   }, []);
 
-  /** Rotation automatique, jusqu'à la première interaction. Ne touche jamais le focus. */
+  /** Rotation automatique sur grand écran, jusqu'à la première interaction. Ne touche jamais le focus. */
   useEffect(() => {
-    if (!inView || interacted.current || prefersReducedMotion()) return;
+    const wide = window.matchMedia?.("(min-width: 981px)").matches ?? true;
+    if (!inView || !wide || interacted.current || prefersReducedMotion())
+      return;
     const id = window.setInterval(() => {
       if (interacted.current) {
         window.clearInterval(id);
