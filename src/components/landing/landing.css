@@ -1199,11 +1199,36 @@ html.lenis body {
   gap: var(--space-4);
   margin-top: var(--space-6);
 }
-.lp .flow-chips,
+.lp .flow-chips {
+  display: flex;
+  flex-wrap: wrap;
+  font-size: var(--fs-small);
+  color: var(--muted);
+}
+.lp .flow-chips li:not(:last-child)::after {
+  content: "·" / "";
+  margin: 0 var(--space-2);
+  color: var(--faint);
+}
 .lp .flow-links {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-2);
+  gap: var(--space-2) var(--space-5);
+}
+.lp .flow-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--fs-body);
+  color: var(--fg);
+  text-decoration: none;
+}
+.lp .flow-links a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.lp .flow-links a:hover .arr {
+  transform: translateX(3px);
 }
 .lp .ic-box {
   width: 40px;

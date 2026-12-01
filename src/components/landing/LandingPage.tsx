@@ -568,30 +568,20 @@ function Transparency() {
           </Reveal>
         </div>
         <div className="flow-foot">
-          <div className="flow-chips">
-            <span className="chip">{t("Arrêt d'urgence en un clic")}</span>
-            <span className="chip">{t("Zero-trust de bout en bout")}</span>
-            <span className="chip">{t("Conforme RGPD")}</span>
-            <span className="chip">{t("Hébergé en France")}</span>
-          </div>
+          <ul className="flow-chips">
+            <li>{t("Arrêt d'urgence en un clic")}</li>
+            <li>{t("Zero-trust de bout en bout")}</li>
+            <li>{t("Conforme RGPD")}</li>
+            <li>{t("Hébergé en France")}</li>
+          </ul>
           <div className="flow-links">
-            <a
-              className="btn ghost sm"
-              href={docsUrl(locale)}
-              target="_blank"
-              rel="noreferrer"
-            >
+            <a href={docsUrl(locale)} target="_blank" rel="noreferrer">
               {t("Lire l'architecture")} ↗
             </a>
-            <a
-              className="btn ghost sm"
-              href={apiDocsUrl(locale)}
-              target="_blank"
-              rel="noreferrer"
-            >
+            <a href={apiDocsUrl(locale)} target="_blank" rel="noreferrer">
               {t("API publique")} ↗
             </a>
-            <Link className="btn ghost sm" href={`/${locale}/plateforme`}>
+            <Link href={`/${locale}/plateforme`}>
               {t("Découvrir la plateforme")}{" "}
               <ArrowRight className="arr" size={14} />
             </Link>
