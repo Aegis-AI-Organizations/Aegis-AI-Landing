@@ -1,12 +1,14 @@
 "use client";
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import Link from "next/link";
-import { ArrowRight, Lock, Power, ShieldCheck, Trash2 } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { useLanguage } from "../../i18n/Language";
 import { ConsoleDemo, CONSOLE_VIEWS, type ConsoleView } from "./ConsoleDemo";
 import {
   DASHBOARD_URL,
   Mark,
+  apiDocsUrl,
+  docsUrl,
   PilotButton,
   SiteFooter,
   SiteNav,
@@ -20,7 +22,6 @@ import {
   SplitTitle,
   gsap,
   prefersReducedMotion,
-  trackSpot,
   useInView,
 } from "./motion";
 import { PrismScene, type TileState } from "./PrismScene";
@@ -457,39 +458,15 @@ function Tour() {
   );
 }
 
-/* ---------- Garanties ---------- */
-function Guarantees() {
+/* ---------- Transparence ---------- */
+function Transparency() {
   const { locale, t } = useLanguage();
-  const items = [
-    {
-      icon: ShieldCheck,
-      title: t("Rien ne touche votre production"),
-      text: t(
-        "Toutes les attaques visent la copie. Votre infrastructure réelle n'en reçoit aucune.",
-      ),
-    },
-    {
-      icon: Lock,
-      title: t("Vos données restent chez vous"),
-      text: t(
-        "Aegis ne lit que la structure de vos services, jamais le contenu de vos bases. Conforme RGPD.",
-      ),
-    },
-    {
-      icon: Power,
-      title: t("Un arrêt d'urgence"),
-      text: t(
-        "Vous pouvez tout arrêter à tout moment, en un clic, depuis la console.",
-      ),
-    },
-    {
-      icon: Trash2,
-      title: t("Une copie éphémère"),
-      text: t(
-        "La copie est détruite à la fin de chaque session. Rien ne traîne.",
-      ),
-    },
-  ];
+  const node = (title: string, text: string) => (
+    <div className="flow-node">
+      <b>{title}</b>
+      <span>{text}</span>
+    </div>
+  );
   return (
     <section className="sec" id="securite">
       <div className="wrap">
@@ -498,44 +475,89 @@ function Guarantees() {
             className="h2 two-tone"
             parts={[
               t("Offensif sur la copie."),
-              { text: t("Sans risque pour vous."), tone: "em" },
+              { text: t("Transparent sur tout le reste."), tone: "em" },
             ]}
           />
           <div className="side">
             <span className="label">{t("Sécurité")}</span>
             <p>
               {t(
-                "Les garanties que vous êtes en droit d'attendre avant de confier votre infrastructure.",
+                "Pas encore de logos à vous montrer. Alors on vous montre exactement comment ça marche.",
               )}
             </p>
           </div>
         </div>
-        <div className="guarantees">
-          {items.map((g, i) => (
-            <Reveal
-              key={g.title}
-              className="surface g spot"
-              delay={i * 0.06}
-              onPointerMove={trackSpot}
-            >
-              <span className="ic-box">
-                <g.icon size={19} />
-              </span>
-              <h3 className="h3">{g.title}</h3>
-              <p>{g.text}</p>
-            </Reveal>
-          ))}
-        </div>
-        <Reveal className="surface more">
-          <p>
-            <b>{t("Vous voulez les détails techniques ?")}</b>{" "}
-            {t("Isolation, architecture, chiffrement : tout est expliqué.")}
-          </p>
-          <Link className="btn ghost sm" href={`/${locale}/plateforme`}>
-            {t("Découvrir la plateforme")}{" "}
-            <ArrowRight className="arr" size={14} />
-          </Link>
+        <Reveal className="flow">
+          <div className="flow-zone">
+            <span className="label">{t("Chez vous")}</span>
+            {node(t("Votre production"), t("Aucun trafic d'attaque"))}
+            <span className="flow-edge">
+              {t("Lecture seule · métadonnées")}
+            </span>
+            {node(t("Agent Aegis"), t("Rust · périmètre verrouillé"))}
+          </div>
+          <div className="flow-zone aegis">
+            <span className="label acc">{t("Chez Aegis · France")}</span>
+            {node(
+              t("Clone isolé"),
+              t("Sandbox gVisor · détruit après chaque session"),
+            )}
+            {node(t("Agents IA"), t("Attaquent uniquement le clone"))}
+            {node(
+              t("Console"),
+              t("Preuves et corrections, produites sur le clone"),
+            )}
+          </div>
         </Reveal>
+        <div className="flow-cols">
+          <Reveal className="surface flow-col">
+            <h3 className="h3">{t("Ce qu'Aegis reçoit")}</h3>
+            <ul>
+              <li>{t("Le nom et la version de vos services")}</li>
+              <li>{t("Les connexions entre eux")}</li>
+            </ul>
+          </Reveal>
+          <Reveal className="surface flow-col" delay={0.06}>
+            <h3 className="h3">
+              {t("Ce qui ne quitte jamais votre infrastructure")}
+            </h3>
+            <ul>
+              <li>{t("Le contenu de vos bases de données")}</li>
+              <li>{t("Vos secrets et identifiants")}</li>
+              <li>{t("Le trafic de vos utilisateurs")}</li>
+            </ul>
+          </Reveal>
+        </div>
+        <div className="flow-foot">
+          <div className="flow-chips">
+            <span className="chip">{t("Arrêt d'urgence en un clic")}</span>
+            <span className="chip">{t("Zero-trust de bout en bout")}</span>
+            <span className="chip">{t("Conforme RGPD")}</span>
+            <span className="chip">{t("Hébergé en France")}</span>
+          </div>
+          <div className="flow-links">
+            <a
+              className="btn ghost sm"
+              href={docsUrl(locale)}
+              target="_blank"
+              rel="noreferrer"
+            >
+              {t("Lire l'architecture")} ↗
+            </a>
+            <a
+              className="btn ghost sm"
+              href={apiDocsUrl(locale)}
+              target="_blank"
+              rel="noreferrer"
+            >
+              {t("API publique")} ↗
+            </a>
+            <Link className="btn ghost sm" href={`/${locale}/plateforme`}>
+              {t("Découvrir la plateforme")}{" "}
+              <ArrowRight className="arr" size={14} />
+            </Link>
+          </div>
+        </div>
       </div>
     </section>
   );
@@ -739,7 +761,7 @@ export default function LandingPage() {
           <Problem />
           <Story />
           <Tour />
-          <Guarantees />
+          <Transparency />
           <Pilot />
           <Faq />
           <FinalCta />

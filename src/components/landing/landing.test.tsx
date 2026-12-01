@@ -48,7 +48,7 @@ import gsap from "gsap";
 import LandingPage from "./LandingPage";
 import PlatformPage from "./PlatformPage";
 import { ConsoleDemo, CONSOLE_VIEWS } from "./ConsoleDemo";
-import { apiDocsUrl, contactHref } from "./Chrome";
+import { apiDocsUrl, contactHref, docsUrl } from "./Chrome";
 
 /** Avance le temps par petits pas pour laisser React planifier les minuteries suivantes. */
 const advance = (ms: number) => {
@@ -281,6 +281,37 @@ describe("landing", () => {
     expect(
       vi.mocked(gsap.fromTo).mock.calls.some(([target]) => target === dash),
     ).toBe(false);
+  });
+
+  it("opens the hood instead of showing logos", () => {
+    const { container } = render(<LandingPage />);
+    const section = container.querySelector("#securite") as HTMLElement;
+    expect(section.textContent).toContain("Offensif sur la copie.");
+    expect(section.textContent).toContain("Transparent sur tout le reste.");
+    const s = within(section);
+    expect(
+      s.getByText(
+        "Pas encore de logos à vous montrer. Alors on vous montre exactement comment ça marche.",
+      ),
+    ).toBeInTheDocument();
+    expect(s.getByText("Chez vous")).toBeInTheDocument();
+    expect(s.getByText("Chez Aegis · France")).toBeInTheDocument();
+    expect(s.getByText("Ce qu'Aegis reçoit")).toBeInTheDocument();
+    expect(
+      s.getByText("Ce qui ne quitte jamais votre infrastructure"),
+    ).toBeInTheDocument();
+    expect(s.getByText("Hébergé en France")).toBeInTheDocument();
+    expect(
+      s.getByRole("link", { name: /Lire l'architecture/ }),
+    ).toHaveAttribute("href", docsUrl("fr"));
+    expect(s.getByRole("link", { name: /API publique/ })).toHaveAttribute(
+      "href",
+      apiDocsUrl("fr"),
+    );
+    expect(
+      s.getByRole("link", { name: /Découvrir la plateforme/ }),
+    ).toHaveAttribute("href", "/fr/plateforme");
+    expect(screen.queryByText(/Ce qui sort de chez vous/)).toBeNull();
   });
 
   it("opens one FAQ answer at a time", () => {
