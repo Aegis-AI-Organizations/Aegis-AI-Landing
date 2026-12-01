@@ -44,6 +44,7 @@ vi.mock("lenis", () => ({
   },
 }));
 
+import gsap from "gsap";
 import LandingPage from "./LandingPage";
 import PlatformPage from "./PlatformPage";
 import { ConsoleDemo, CONSOLE_VIEWS } from "./ConsoleDemo";
@@ -191,25 +192,77 @@ describe("landing", () => {
     expect(container.querySelector(".story .callout.on")).toBeNull();
   });
 
-  it("puts the console on the step you click, and follows the scroll otherwise", () => {
-    render(<LandingPage />);
-    const tabs = screen.getByRole("tablist", { name: "Étapes de la console" });
-    fireEvent.click(
-      within(tabs).getByRole("tab", { name: /Les failles trouvées/ }),
-    );
-    expect(
-      within(tabs).getByRole("tab", { name: /Les failles trouvées/ }),
-    ).toHaveAttribute("aria-selected", "true");
+  it("switches the console view from the pills and shows its caption", () => {
+    const { container } = render(<LandingPage />);
+    const tabs = screen.getByRole("tablist", { name: "Vues de la console" });
+    const findings = within(tabs).getByRole("tab", {
+      name: "Les failles trouvées",
+    });
+    fireEvent.click(findings);
+    expect(findings).toHaveAttribute("aria-selected", "true");
+    expect(findings).toHaveAttribute("tabindex", "0");
+    for (const tab of within(tabs).getAllByRole("tab"))
+      if (tab !== findings) expect(tab).toHaveAttribute("tabindex", "-1");
     expect(
       screen.getByRole("heading", { name: "Failles trouvées" }),
     ).toBeInTheDocument();
-    expect(lenisScroll).toHaveBeenCalled();
-    const tour = triggerFor(".tour");
-    advance(1700);
-    act(() => tour.onUpdate?.({ progress: 0.25 }));
+    expect(container.querySelector(".tour-caption")).toHaveTextContent(
+      "La preuve, puis la correction prête à appliquer.",
+    );
+    expect(lenisScroll).not.toHaveBeenCalled();
+  });
+
+  it("rotates views on its own until the visitor interacts", () => {
+    render(<LandingPage />);
+    const tabs = screen.getByRole("tablist", { name: "Vues de la console" });
+    const tab = (name: string) => within(tabs).getByRole("tab", { name });
+    advance(6100);
+    expect(tab("Votre infrastructure")).toHaveAttribute(
+      "aria-selected",
+      "true",
+    );
+    fireEvent.click(tab("Le rapport"));
+    advance(13000);
+    expect(tab("Le rapport")).toHaveAttribute("aria-selected", "true");
+  });
+
+  it("moves between pills with the arrow keys", () => {
+    render(<LandingPage />);
+    const tabs = screen.getByRole("tablist", { name: "Vues de la console" });
+    const tab = (name: string) => within(tabs).getByRole("tab", { name });
+    act(() => tab("Vue d'ensemble").focus());
+    fireEvent.keyDown(tab("Vue d'ensemble"), { key: "ArrowRight" });
+    expect(tab("Votre infrastructure")).toHaveAttribute(
+      "aria-selected",
+      "true",
+    );
+    expect(document.activeElement).toBe(tab("Votre infrastructure"));
+    fireEvent.keyDown(tab("Votre infrastructure"), { key: "ArrowLeft" });
+    fireEvent.keyDown(tab("Vue d'ensemble"), { key: "ArrowLeft" });
+    expect(tab("Le rapport")).toHaveAttribute("aria-selected", "true");
+    expect(document.activeElement).toBe(tab("Le rapport"));
+    advance(7000);
+    expect(tab("Le rapport")).toHaveAttribute("aria-selected", "true");
+  });
+
+  it("does not rotate or tilt the console with reduced motion", () => {
+    window.matchMedia = ((query: string) => ({
+      matches:
+        query.includes("min-width") ||
+        query.includes("prefers-reduced-motion: reduce"),
+    })) as never;
+    vi.mocked(gsap.fromTo).mockClear();
+    const { container } = render(<LandingPage />);
+    advance(13000);
+    expect(screen.getByRole("tab", { name: "Vue d'ensemble" })).toHaveAttribute(
+      "aria-selected",
+      "true",
+    );
+    const dash = container.querySelector(".tour-dash");
+    expect(dash).not.toBeNull();
     expect(
-      within(tabs).getByRole("tab", { name: /Votre infrastructure/ }),
-    ).toHaveAttribute("aria-selected", "true");
+      vi.mocked(gsap.fromTo).mock.calls.some(([target]) => target === dash),
+    ).toBe(false);
   });
 
   it("opens one FAQ answer at a time", () => {
@@ -245,10 +298,9 @@ describe("landing", () => {
     expect(container.querySelectorAll(".hero .plate.clone .tile").length).toBe(
       9,
     );
-    const cta = within(container.querySelector(".hero") as HTMLElement).getByRole(
-      "link",
-      { name: /Démarrer un pilote/ },
-    );
+    const cta = within(
+      container.querySelector(".hero") as HTMLElement,
+    ).getByRole("link", { name: /Démarrer un pilote/ });
     const move = (el: Element, x: number, y: number) =>
       el.dispatchEvent(
         new MouseEvent("pointermove", {

@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import Link from "next/link";
 import { ArrowRight, Lock, Power, ShieldCheck, Trash2 } from "lucide-react";
 import { useLanguage } from "../../i18n/Language";
@@ -21,7 +21,7 @@ import {
   gsap,
   prefersReducedMotion,
   trackSpot,
-  useScrollTo,
+  useInView,
 } from "./motion";
 import { PrismScene, type TileState } from "./PrismScene";
 import "./landing.css";
@@ -313,79 +313,70 @@ function Story() {
   );
 }
 
-/* ---------- La console (épinglée) ---------- */
+/* ---------- La console ---------- */
 function Tour() {
   const { t } = useLanguage();
   const section = useRef<HTMLElement>(null);
   const dash = useRef<HTMLDivElement>(null);
-  const bars = useRef<(HTMLElement | null)[]>([]);
-  const trigger = useRef<ScrollTrigger | null>(null);
-  const locked = useRef(false);
+  const pills = useRef<(HTMLButtonElement | null)[]>([]);
+  const interacted = useRef(false);
   const [view, setView] = useState<ConsoleView>("overview");
-  const scrollTo = useScrollTo();
+  const inView = useInView(section);
 
   useEffect(() => {
     const el = section.current;
-    if (!el) return;
     const wide = window.matchMedia?.("(min-width: 981px)").matches ?? true;
-    if (!wide) return;
-    const tween = prefersReducedMotion()
-      ? null
-      : gsap.fromTo(
-          dash.current,
-          { rotateX: 16, scale: 0.94, y: 40 },
-          {
-            rotateX: 0,
-            scale: 1,
-            y: 0,
-            ease: "none",
-            scrollTrigger: {
-              trigger: el,
-              start: "top 90%",
-              end: "top top",
-              scrub: 0.6,
-            },
-          },
-        );
-    trigger.current = ScrollTrigger.create({
-      trigger: el,
-      start: "top top",
-      end: "bottom bottom",
-      scrub: true,
-      onUpdate: (self) => {
-        const p = self.progress * CONSOLE_VIEWS.length;
-        bars.current.forEach((b, i) => {
-          if (b)
-            b.style.transform = `scaleX(${Math.min(1, Math.max(0, p - i))})`;
-        });
-        if (!locked.current)
-          setView(
-            CONSOLE_VIEWS[Math.min(CONSOLE_VIEWS.length - 1, Math.floor(p))],
-          );
+    if (!el || !wide || prefersReducedMotion()) return;
+    const tween = gsap.fromTo(
+      dash.current,
+      { rotateX: 24, scale: 0.86, y: 60 },
+      {
+        rotateX: 0,
+        scale: 1,
+        y: 0,
+        ease: "none",
+        scrollTrigger: {
+          trigger: el,
+          start: "top bottom",
+          end: "center center",
+          scrub: 0.6,
+        },
       },
-    });
+    );
     return () => {
-      tween?.scrollTrigger?.kill();
-      tween?.kill();
-      trigger.current?.kill();
-      trigger.current = null;
+      tween.scrollTrigger?.kill();
+      tween.kill();
     };
   }, []);
 
-  /** Un clic affiche l'étape tout de suite, puis aligne le scroll dessus. */
+  /** Rotation automatique, jusqu'à la première interaction. Ne touche jamais le focus. */
+  useEffect(() => {
+    if (!inView || interacted.current || prefersReducedMotion()) return;
+    const id = window.setInterval(() => {
+      if (interacted.current) {
+        window.clearInterval(id);
+        return;
+      }
+      setView(
+        (v) =>
+          CONSOLE_VIEWS[(CONSOLE_VIEWS.indexOf(v) + 1) % CONSOLE_VIEWS.length],
+      );
+    }, 6000);
+    return () => window.clearInterval(id);
+  }, [inView]);
+
   const select = (v: ConsoleView) => {
+    interacted.current = true;
     setView(v);
-    const st = trigger.current;
-    if (!st) return;
-    const i = CONSOLE_VIEWS.indexOf(v);
-    locked.current = true;
-    scrollTo(
-      st.start + (st.end - st.start) * ((i + 0.5) / CONSOLE_VIEWS.length) + 68,
-      () => {
-        locked.current = false;
-      },
-    );
-    window.setTimeout(() => (locked.current = false), 1600);
+  };
+
+  const onKeyDown = (e: KeyboardEvent, i: number) => {
+    if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+    e.preventDefault();
+    const n = CONSOLE_VIEWS.length;
+    const next = (i + (e.key === "ArrowRight" ? 1 : n - 1)) % n;
+    select(CONSOLE_VIEWS[next]);
+    pills.current[next]?.focus();
   };
 
   const steps: { view: ConsoleView; title: string; text: string }[] = [
@@ -415,10 +406,12 @@ function Tour() {
       text: t("Un bilan clair à présenter à votre direction."),
     },
   ];
+  const active = steps.find((s) => s.view === view) ?? steps[0];
   return (
     <section className="tour" id="console" ref={section}>
-      <div className="wrap tour-pin">
-        <div className="head">
+      <div className="wrap">
+        <div className="tour-head">
+          <span className="label acc">{t("La console Aegis")}</span>
           <ScrollText
             className="h2 two-tone"
             start={0.95}
@@ -428,50 +421,35 @@ function Tour() {
               { text: t("Dans une seule console."), tone: "em" },
             ]}
           />
-          <div className="side">
-            <span className="label acc">{t("La console Aegis")}</span>
-            <p>
-              {t(
-                "Suivez les attaques, les failles trouvées et leurs corrections, sans être expert en sécurité.",
-              )}
-            </p>
+        </div>
+        <div className="tour-stage">
+          <div className="tour-dash" ref={dash}>
+            <ConsoleDemo view={view} onNavigate={select} />
           </div>
         </div>
-        <div className="tour-grid">
-          <div
-            className="tour-list"
-            role="tablist"
-            aria-label={t("Étapes de la console")}
-          >
-            {steps.map((s, i) => (
-              <button
-                key={s.view}
-                role="tab"
-                aria-selected={view === s.view}
-                className={view === s.view ? "on" : ""}
-                onClick={() => select(s.view)}
-              >
-                <span className="n">0{i + 1}</span>
-                <span>
-                  <b>{s.title}</b>
-                  <span className="desc">{s.text}</span>
-                </span>
-                <span className="bar">
-                  <i
-                    ref={(node) => {
-                      bars.current[i] = node;
-                    }}
-                  />
-                </span>
-              </button>
-            ))}
-          </div>
-          <div className="tour-stage">
-            <div className="tour-dash" ref={dash}>
-              <ConsoleDemo view={view} onNavigate={select} />
-            </div>
-          </div>
+        <div
+          className="tour-pills"
+          role="tablist"
+          aria-label={t("Vues de la console")}
+        >
+          {steps.map((s, i) => (
+            <button
+              key={s.view}
+              ref={(node) => {
+                pills.current[i] = node;
+              }}
+              role="tab"
+              aria-selected={view === s.view}
+              tabIndex={view === s.view ? 0 : -1}
+              className={view === s.view ? "on" : ""}
+              onClick={() => select(s.view)}
+              onKeyDown={(e) => onKeyDown(e, i)}
+            >
+              {s.title}
+            </button>
+          ))}
         </div>
+        <p className="tour-caption">{active.text}</p>
       </div>
     </section>
   );
