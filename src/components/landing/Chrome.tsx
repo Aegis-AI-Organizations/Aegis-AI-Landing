@@ -4,6 +4,11 @@ import Link from "next/link";
 import { ArrowRight, Menu, X } from "lucide-react";
 import { useLanguage } from "../../i18n/Language";
 import { useMagnetic } from "./motion";
+import {
+  appendAttributionToUrl,
+  captureSessionAttribution,
+  trackAttributionEvent,
+} from "@/lib/attribution";
 
 export const DASHBOARD_URL = "https://app.aegis-ai.fr";
 
@@ -39,14 +44,28 @@ export function PilotButton({
   label,
   href,
   className = "btn primary",
+  trackConversion = /^https?:\/\//i.test(href),
 }: {
   label: string;
   href: string;
   className?: string;
+  trackConversion?: boolean;
 }) {
   const ref = useMagnetic<HTMLAnchorElement>();
+  const [destination, setDestination] = useState(href);
+  useEffect(() => {
+    setDestination(appendAttributionToUrl(href, captureSessionAttribution()));
+  }, [href]);
   return (
-    <a ref={ref} className={className} href={href}>
+    <a
+      ref={ref}
+      className={className}
+      href={destination}
+      onClick={() => {
+        if (trackConversion)
+          trackAttributionEvent("pilot_cta_click", destination);
+      }}
+    >
       {label} <ArrowRight className="arr" size={15} />
     </a>
   );

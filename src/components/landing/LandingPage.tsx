@@ -804,9 +804,11 @@ export function FinalCta() {
             </p>
             <div className="actions">
               <PilotButton label={t("Candidater")} href={DASHBOARD_URL} />
-              <a className="btn ghost" href={DASHBOARD_URL}>
-                {t("Parler à l'équipe")}
-              </a>
+              <PilotButton
+                className="btn ghost"
+                label={t("Parler à l'équipe")}
+                href={DASHBOARD_URL}
+              />
             </div>
           </div>
           <div className="orb" aria-hidden="true">

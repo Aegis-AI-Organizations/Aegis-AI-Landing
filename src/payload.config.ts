@@ -10,7 +10,7 @@ import { nodemailerAdapter } from "@payloadcms/email-nodemailer";
 import { initializeCMS } from "./cms/runtime";
 import { migrations } from "./migrations";
 import { adminOnly, authenticated } from "./cms/access";
-import { Media, Posts, Users } from "./cms/collections";
+import { AttributionEvents, Media, Posts, Users } from "./cms/collections";
 
 const dirname = path.dirname(fileURLToPath(import.meta.url));
 export default buildConfig({
@@ -51,6 +51,13 @@ export default buildConfig({
       },
       Nav: "/src/components/cms/Sidebar#Sidebar",
       views: {
+        analytics: {
+          Component:
+            "/src/components/cms/AttributionDashboard#AttributionDashboard",
+          path: "/analytics",
+          exact: true,
+          meta: { title: "Acquisition & conversion" },
+        },
         media: {
           Component: "/src/components/cms/MediaView#MediaView",
           meta: { title: "Médias" },
@@ -93,7 +100,7 @@ export default buildConfig({
       }),
     ],
   },
-  collections: [Users, Posts, Media],
+  collections: [Users, Posts, Media, AttributionEvents],
   editor: lexicalEditor(),
   db: sqliteAdapter({
     prodMigrations: migrations,

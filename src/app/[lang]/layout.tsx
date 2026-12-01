@@ -29,6 +29,7 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 import { notFound } from "next/navigation";
+import { AttributionTracker } from "../../components/analytics/AttributionTracker";
 import { LanguageProvider, type Locale } from "../../i18n/Language";
 export const dynamicParams = false;
 export function generateStaticParams() {
@@ -70,6 +71,7 @@ export default async function RootLayout({
     >
       <body>
         <LanguageProvider key={lang} locale={lang as Locale}>
+          <AttributionTracker />
           {children}
         </LanguageProvider>
       </body>

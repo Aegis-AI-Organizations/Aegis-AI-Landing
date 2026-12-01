@@ -7,6 +7,51 @@ import {
   publishedOrTeam,
 } from "./access";
 
+export const AttributionEvents: CollectionConfig = {
+  slug: "attribution-events",
+  labels: { singular: "Événement d’attribution", plural: "Attribution UTM" },
+  admin: {
+    group: "Mesure",
+    useAsTitle: "utm_campaign",
+    defaultColumns: [
+      "eventType",
+      "utm_source",
+      "utm_campaign",
+      "utm_content",
+      "createdAt",
+    ],
+    hideAPIURL: true,
+  },
+  access: {
+    create: adminOnly,
+    read: adminOnly,
+    update: adminOnly,
+    delete: adminOnly,
+  },
+  fields: [
+    {
+      name: "eventType",
+      label: "Événement",
+      type: "select",
+      required: true,
+      index: true,
+      options: [
+        { label: "Visite attribuée", value: "attributed_page_view" },
+        { label: "Clic pilote", value: "pilot_cta_click" },
+      ],
+    },
+    { name: "path", label: "Page", type: "text", required: true },
+    { name: "target", label: "Cible", type: "text" },
+    { name: "locale", label: "Langue", type: "select", options: ["fr", "en"] },
+    { name: "utm_source", label: "Source", type: "text", index: true },
+    { name: "utm_medium", label: "Support", type: "text" },
+    { name: "utm_campaign", label: "Campagne", type: "text", index: true },
+    { name: "utm_content", label: "Contenu", type: "text" },
+    { name: "utm_term", label: "Terme", type: "text" },
+    { name: "referrerHost", label: "Domaine référent", type: "text" },
+  ],
+};
+
 export const Users: CollectionConfig = {
   slug: "users",
   labels: { singular: "Membre", plural: "Équipe" },

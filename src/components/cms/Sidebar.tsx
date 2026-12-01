@@ -11,6 +11,7 @@ import {
   UserRound,
   LogOut,
   ExternalLink,
+  BarChart3,
   X,
 } from "lucide-react";
 
@@ -26,7 +27,10 @@ export function Sidebar() {
       Icon: ImageIcon,
     },
     ...(user?.role === "admin"
-      ? [{ href: "/admin/collections/users", label: "Équipe", Icon: Users }]
+      ? [
+          { href: "/admin/analytics", label: "Acquisition", Icon: BarChart3 },
+          { href: "/admin/collections/users", label: "Équipe", Icon: Users },
+        ]
       : []),
   ];
   const close = () => setNavOpen(false);

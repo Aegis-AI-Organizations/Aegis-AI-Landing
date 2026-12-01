@@ -70,6 +70,7 @@ export interface Config {
     users: User;
     posts: Post;
     media: Media;
+    "attribution-events": AttributionEvent;
     "payload-kv": PayloadKv;
     "payload-folders": FolderInterface;
     "payload-locked-documents": PayloadLockedDocument;
@@ -85,6 +86,9 @@ export interface Config {
     users: UsersSelect<false> | UsersSelect<true>;
     posts: PostsSelect<false> | PostsSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
+    "attribution-events":
+      | AttributionEventsSelect<false>
+      | AttributionEventsSelect<true>;
     "payload-kv": PayloadKvSelect<false> | PayloadKvSelect<true>;
     "payload-folders": PayloadFoldersSelect<false> | PayloadFoldersSelect<true>;
     "payload-locked-documents":
@@ -266,6 +270,25 @@ export interface FolderInterface {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "attribution-events".
+ */
+export interface AttributionEvent {
+  id: number;
+  eventType: "attributed_page_view" | "pilot_cta_click";
+  path: string;
+  target?: string | null;
+  locale?: ("fr" | "en") | null;
+  utm_source?: string | null;
+  utm_medium?: string | null;
+  utm_campaign?: string | null;
+  utm_content?: string | null;
+  utm_term?: string | null;
+  referrerHost?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv".
  */
 export interface PayloadKv {
@@ -299,6 +322,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: "media";
         value: number | Media;
+      } | null)
+    | ({
+        relationTo: "attribution-events";
+        value: number | AttributionEvent;
       } | null)
     | ({
         relationTo: "payload-folders";
@@ -427,6 +454,24 @@ export interface MediaSelect<T extends boolean = true> {
               filename?: T;
             };
       };
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "attribution-events_select".
+ */
+export interface AttributionEventsSelect<T extends boolean = true> {
+  eventType?: T;
+  path?: T;
+  target?: T;
+  locale?: T;
+  utm_source?: T;
+  utm_medium?: T;
+  utm_campaign?: T;
+  utm_content?: T;
+  utm_term?: T;
+  referrerHost?: T;
+  updatedAt?: T;
+  createdAt?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
