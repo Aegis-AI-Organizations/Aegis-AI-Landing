@@ -1,14 +1,44 @@
 "use client";
+import { useRef } from "react";
 import { useLanguage } from "../../../i18n/Language";
-import { ConsoleDemo } from "../../home/ConsoleDemo";
 import { PilotButton } from "../../site/Chrome";
-import { Reveal, SplitTitle } from "../../site/motion";
+import { Reveal, SplitTitle, useInView } from "../../site/motion";
+
+/** La vie d'une session, de la lecture à la destruction du clone. */
+function SessionLine() {
+  const { t } = useLanguage();
+  const ref = useRef<HTMLOListElement>(null);
+  const seen = useInView(ref, 0.3);
+  const steps = [
+    [t("Lecture"), t("noms · versions · connexions")],
+    [t("Clone"), t("copie isolée chez Aegis")],
+    [t("Attaques"), t("sur la copie uniquement")],
+    [t("Preuve"), t("requête · réponse · résultat")],
+    [t("Correctif"), t("rejoué avant livraison")],
+    [t("Destruction"), t("après chaque session")],
+  ];
+  return (
+    <ol
+      ref={ref}
+      className={`session ${seen ? "in" : ""}`}
+      aria-label={t("La vie d'une session")}
+    >
+      {steps.map(([name, detail], i) => (
+        <li key={name} style={{ "--i": i } as React.CSSProperties}>
+          <span className="session-dot" aria-hidden="true" />
+          <b>{name}</b>
+          <span>{detail}</span>
+        </li>
+      ))}
+    </ol>
+  );
+}
 
 export function TechHero() {
   const { locale, t } = useLanguage();
   return (
-    <section className="hero tech-hero">
-      <div className="wrap hero-copy">
+    <section className="tech-hero">
+      <div className="wrap tech-hero-copy">
         <Reveal as="span" className="label acc">
           {t("Technologie")}
         </Reveal>
@@ -33,18 +63,9 @@ export function TechHero() {
           />
         </Reveal>
       </div>
-      <Reveal className="wrap tech-console" delay={0.4}>
-        <div className="tour-stage">
-          <div className="tour-dash">
-            <ConsoleDemo view="findings" />
-          </div>
-        </div>
-        <p className="tour-caption">
-          {t(
-            "Données de démonstration : une faille, sa preuve, son correctif.",
-          )}
-        </p>
-      </Reveal>
+      <div className="wrap">
+        <SessionLine />
+      </div>
     </section>
   );
 }

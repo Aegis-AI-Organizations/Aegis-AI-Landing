@@ -30,13 +30,27 @@ describe("technology page", () => {
     ).toHaveAttribute("aria-current", "page");
   });
 
-  it("shows the real console in the hero, then what each finding contains", () => {
+  it("tells the life of a session in the hero", () => {
+    render(<TechnologyPage />);
+    const line = screen.getByRole("list", { name: /La vie d'une session/ });
+    const items = within(line).getAllByRole("listitem");
+    expect(items).toHaveLength(6);
+    expect(items[0]).toHaveTextContent("Lecture");
+    expect(items[5]).toHaveTextContent("Destruction");
+  });
+
+  it("dissects one finding with its four parts", () => {
     const { container } = render(<TechnologyPage />);
-    const hero = container.querySelector(".tech-hero") as HTMLElement;
-    expect(hero.querySelector(".tour-dash")).not.toBeNull();
-    const steps = within(container.querySelector(".tech-steps") as HTMLElement);
-    for (const title of ["La preuve", "Le correctif", "La validation"])
-      expect(steps.getByText(title)).toBeInTheDocument();
+    const anatomy = within(container.querySelector(".anatomy") as HTMLElement);
+    for (const title of [
+      "Ce qui a été exploité",
+      "La preuve",
+      "Le correctif",
+      "La validation",
+    ])
+      expect(anatomy.getByText(title)).toBeInTheDocument();
+    expect(anatomy.getByText("CVSS 9.8")).toBeInTheDocument();
+    expect(anatomy.getByText("Exemple illustratif")).toBeInTheDocument();
     expect(
       screen.getByRole("link", {
         name: /Voir comment nous protégeons votre production/,
@@ -44,31 +58,34 @@ describe("technology page", () => {
     ).toHaveAttribute("href", "/fr#securite");
   });
 
-  it("explains the architecture with the home diagram and numbered blocks", () => {
+  it("draws its own visuals, not the home page ones", () => {
     const { container } = render(<TechnologyPage />);
-    const map = within(
-      screen.getByRole("img", { name: /Architecture d'Aegis/ }),
-    );
-    for (const label of [/Agent Rust/, /gVisor/, /Temporal/, /mTLS/])
-      expect(map.getAllByText(label).length).toBeGreaterThan(0);
-    const blocks = within(container.querySelector(".tech-arch") as HTMLElement);
-    for (const name of [
-      "Agent Rust",
-      "Isolation gVisor",
-      "Orchestration Temporal",
-      "Zero-trust de bout en bout",
-    ])
-      expect(blocks.getByText(name)).toBeInTheDocument();
+    expect(container.querySelector(".tour-dash, .td, .prism")).toBeNull();
     expect(
       container.querySelectorAll("main .surface, main .chip"),
     ).toHaveLength(0);
   });
 
+  it("stacks the architecture from your side to the clone", () => {
+    render(<TechnologyPage />);
+    const layers = within(
+      screen.getByRole("figure", { name: /Architecture d'Aegis/ }),
+    );
+    for (const label of [
+      "Agent Rust",
+      "Frontière",
+      "Orchestration Temporal",
+      "Isolation gVisor",
+      "Clone isolé",
+    ])
+      expect(layers.getByText(label)).toBeInTheDocument();
+    expect(layers.getByText(/mTLS · Cilium/)).toBeInTheDocument();
+  });
+
   it("states the supported scope honestly", () => {
     const { container } = render(<TechnologyPage />);
     const main = within(container.querySelector("main") as HTMLElement);
-    const today = main.getByText("Pris en charge aujourd'hui")
-      .parentElement as HTMLElement;
+    const today = main.getByText("Aujourd'hui").parentElement as HTMLElement;
     for (const tool of [
       "Kubernetes",
       "Docker",
@@ -80,7 +97,6 @@ describe("technology page", () => {
     expect(today).toHaveTextContent(/jamais le contenu/);
     const planned = main.getByText("Prévu").parentElement as HTMLElement;
     expect(planned).toHaveTextContent("VM et Linux classiques");
-    // La console de démo (données fictives) est la seule exception admise.
     for (const gone of [
       /Hyperviseurs/,
       /GitLab/,
@@ -88,8 +104,7 @@ describe("technology page", () => {
       /50 Mo/,
       /Design Partner/i,
     ])
-      for (const el of main.queryAllByText(gone))
-        expect(el.closest(".tour-dash")).not.toBeNull();
+      expect(main.queryByText(gone)).toBeNull();
   });
 
   it("ends on the pilot offer", () => {
@@ -109,9 +124,9 @@ describe("technology page", () => {
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
       /What you get\.\s*How it's built\./,
     );
-    expect(screen.getAllByText("Supported today").length).toBeGreaterThan(0);
+    expect(screen.getByText("Today")).toBeInTheDocument();
     expect(screen.getByText("Planned")).toBeInTheDocument();
-    expect(screen.queryByText(/Pris en charge/)).toBeNull();
+    expect(screen.queryByText(/Aujourd\x27hui/)).toBeNull();
     expect(screen.queryByText("Chez vous")).toBeNull();
   });
 });

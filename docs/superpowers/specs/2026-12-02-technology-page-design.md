@@ -32,3 +32,13 @@ Retour d'Enzo : la page ne respectait pas le style de l'accueil. Validé : recom
 - Architecture : le schéma de la Transparence (`TransparencyDiagram`, désormais paramétrable par ses libellés) annoté 1 à 4, et la liste numérotée par zones à gauche.
 - Périmètre : deux colonnes à puces (`flow-col`), « Pris en charge aujourd'hui » et « Prévu ».
 - La fenêtre de constat et le schéma à boîtes faits main sont retirés.
+
+## Révision 2 : style commun, visuels propres
+
+Retour d'Enzo : la révision précédente recopiait l'accueil. Validé : même style (typographie, couleurs, espacements, mise en page ouverte, titres à deux tons) mais des visuels propres à la page, rien de réutilisé tel quel depuis l'accueil (ni console, ni schéma de la Transparence).
+
+1. Hero : titre centré et frise « la vie d'une session » (Lecture → Clone → Attaques → Preuve → Correctif → Destruction du clone), qui se remplit à l'entrée dans l'écran.
+2. Anatomie d'un constat : extrait de rapport en mono, sans cadre, relié par des traits fins à quatre légendes (ce qui a été exploité, la preuve, le correctif, la validation).
+3. Architecture en couches : coupe verticale de chez vous jusqu'au clone, avec la frontière (mTLS, Cilium) ; la couche survolée est mise en avant.
+4. Périmètre : deux colonnes, « Aujourd'hui » et « Prévu », noms en grand et détail dessous.
+5. CTA pilote commun.

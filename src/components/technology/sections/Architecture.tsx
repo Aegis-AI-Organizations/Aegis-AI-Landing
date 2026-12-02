@@ -1,62 +1,61 @@
 "use client";
 import { useLanguage } from "../../../i18n/Language";
-import { TransparencyDiagram } from "../../home/TransparencyDiagram";
 import { Reveal, ScrollText } from "../../site/motion";
 
+type Layer = { name: string; tech: string; text: string };
+
+/** L'architecture en couches, de chez vous jusqu'au clone. */
 export function Architecture() {
   const { t } = useLanguage();
-  const zones = [
+  const you: Layer[] = [
     {
-      label: t("Chez vous"),
-      start: 1,
-      steps: [
-        [
-          t("Agent Rust"),
-          t("Un agent en lecture seule chez vous, écrit en Rust."),
-        ],
-      ],
+      name: t("Votre infrastructure"),
+      tech: "Kubernetes · Docker",
+      text: t("Elle n'est jamais attaquée ni modifiée."),
     },
     {
-      label: t("Chez Aegis · France"),
-      start: 2,
-      isAegis: true,
-      steps: [
-        [
-          t("Isolation gVisor"),
-          t(
-            "Chaque attaque tourne dans son propre noyau en espace utilisateur. Rien n'atteint l'hôte.",
-          ),
-        ],
-        [
-          t("Orchestration Temporal"),
-          t(
-            "L'état de chaque analyse est sauvegardé en continu : après une panne, elle reprend là où elle s'est arrêtée.",
-          ),
-        ],
-      ],
-    },
-    {
-      label: t("Entre les deux"),
-      start: 4,
-      steps: [
-        [
-          t("Zero-trust de bout en bout"),
-          t(
-            "mTLS entre composants, politiques réseau Cilium, aucun accès permanent à la production.",
-          ),
-        ],
-      ],
+      name: t("Agent Rust"),
+      tech: t("lecture seule"),
+      text: t("Un agent en lecture seule chez vous, écrit en Rust."),
     },
   ];
+  const aegis: Layer[] = [
+    {
+      name: t("Orchestration Temporal"),
+      tech: "Temporal",
+      text: t(
+        "L'état de chaque analyse est sauvegardé en continu : après une panne, elle reprend là où elle s'est arrêtée.",
+      ),
+    },
+    {
+      name: t("Isolation gVisor"),
+      tech: "gVisor",
+      text: t(
+        "Chaque attaque tourne dans son propre noyau en espace utilisateur. Rien n'atteint l'hôte.",
+      ),
+    },
+    {
+      name: t("Clone isolé"),
+      tech: t("détruit après chaque session"),
+      text: t("La seule cible des attaques."),
+    },
+  ];
+  const row = (l: Layer, i: number) => (
+    <Reveal key={l.name} as="li" className="layer" delay={i * 0.06}>
+      <b>{l.name}</b>
+      <span className="layer-tech">{l.tech}</span>
+      <p>{l.text}</p>
+    </Reveal>
+  );
   return (
-    <section className="sec tech-arch">
+    <section className="sec">
       <div className="wrap">
         <div className="head">
           <ScrollText
             className="h2 two-tone"
             parts={[
-              t("Quatre briques,"),
-              { text: t("une isolation stricte."), tone: "em" },
+              t("De chez vous au clone,"),
+              { text: t("couche par couche."), tone: "em" },
             ]}
           />
           <div className="side">
@@ -68,41 +67,20 @@ export function Architecture() {
             </p>
           </div>
         </div>
-        <div className="td-grid">
-          <TransparencyDiagram
-            ariaLabel={t("Architecture d'Aegis")}
-            labels={{
-              aegis: `${t("Chez Aegis · France")} · 3 · Temporal`,
-              agent: `1 · ${t("Agent Rust")}`,
-              top: `2 · ${t("Clone isolé")} · gVisor`,
-              wire: "4 · mTLS · Cilium",
-            }}
-          />
-          <div className="zones">
-            {zones.map((z, g) => (
-              <Reveal
-                key={g}
-                className={`zone ${z.isAegis ? "aegis" : ""}`}
-                role="group"
-                aria-label={z.label}
-                delay={g * 0.08}
-              >
-                <span className={`label ${z.isAegis ? "acc" : ""}`}>
-                  {z.label}
-                </span>
-                <ol start={z.start}>
-                  {z.steps.map(([title, text], i) => (
-                    <li key={title}>
-                      <span className="n">{z.start + i}</span>
-                      <h3 className="h3">{title}</h3>
-                      <p>{text}</p>
-                    </li>
-                  ))}
-                </ol>
-              </Reveal>
-            ))}
+        <figure className="layers" aria-label={t("Architecture d'Aegis")}>
+          <span className="label layers-zone">{t("Chez vous")}</span>
+          <ol>{you.map(row)}</ol>
+          <div className="layers-edge">
+            <span className="label acc">{t("Frontière")}</span>
+            <span className="layers-edge-tech">
+              {t("Zero-trust de bout en bout")} · mTLS · Cilium
+            </span>
           </div>
-        </div>
+          <span className="label acc layers-zone">
+            {t("Chez Aegis · France")}
+          </span>
+          <ol>{aegis.map((l, i) => row(l, i + you.length))}</ol>
+        </figure>
       </div>
     </section>
   );

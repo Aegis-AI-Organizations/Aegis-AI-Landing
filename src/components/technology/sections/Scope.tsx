@@ -4,6 +4,14 @@ import { Reveal, ScrollText } from "../../site/motion";
 
 export function Scope() {
   const { t } = useLanguage();
+  const today = [
+    ["Kubernetes", t("Pods, services, namespaces et ingress")],
+    ["Docker", t("Conteneurs, ports et volumes")],
+    [
+      "PostgreSQL · MySQL · MariaDB",
+      t("Le schéma en lecture seule, jamais le contenu"),
+    ],
+  ];
   return (
     <section className="sec">
       <div className="wrap">
@@ -22,23 +30,24 @@ export function Scope() {
             </p>
           </div>
         </div>
-        <div className="flow-cols">
-          <Reveal className="flow-col">
-            <h3 className="h3">{t("Pris en charge aujourd'hui")}</h3>
+        <div className="scope">
+          <Reveal className="scope-col">
+            <span className="label acc">{t("Aujourd'hui")}</span>
             <ul>
-              <li>{t("Kubernetes : pods, services, namespaces et ingress")}</li>
-              <li>{t("Docker : conteneurs, ports et volumes")}</li>
-              <li>
-                {t(
-                  "PostgreSQL, MySQL et MariaDB : le schéma en lecture seule, jamais le contenu",
-                )}
-              </li>
+              {today.map(([name, detail]) => (
+                <li key={name}>
+                  <b>{name}</b>
+                  <span>{detail}</span>
+                </li>
+              ))}
             </ul>
           </Reveal>
-          <Reveal className="flow-col" delay={0.06}>
-            <h3 className="h3">{t("Prévu")}</h3>
+          <Reveal className="scope-col next" delay={0.06}>
+            <span className="label">{t("Prévu")}</span>
             <ul>
-              <li>{t("VM et Linux classiques")}</li>
+              <li>
+                <b>{t("VM et Linux classiques")}</b>
+              </li>
             </ul>
           </Reveal>
         </div>
