@@ -7,7 +7,7 @@ const METHODS = [
   {
     id: "k8s",
     name: "Kubernetes",
-    cmd: "helm install aegis-agent ./chart --set token=VOTRE_JETON",
+    cmd: "helm install aegis-agent ./chart --set token=<VOTRE_JETON>",
   },
   {
     id: "docker",
@@ -17,7 +17,7 @@ const METHODS = [
   {
     id: "linux",
     name: "Linux",
-    cmd: "curl -sL https://api.aegis-ai.fr/install.sh?token=VOTRE_JETON | sudo bash",
+    cmd: 'curl -fsSL "https://api.aegis-ai.fr/install.sh?token=<VOTRE_JETON>" | sudo bash',
   },
 ] as const;
 
@@ -89,9 +89,14 @@ export function Install() {
             <span className="install-prompt" aria-hidden="true">
               $
             </span>
-            {m.cmd.replace("VOTRE_JETON", t("VOTRE_JETON"))}
+            {m.cmd.replace("<VOTRE_JETON>", `<${t("VOTRE_JETON")}>`)}
           </code>
           <p>{notes[active]}</p>
+          <p className="install-token">
+            {t(
+              "Votre jeton de déploiement (ag_…) est généré dans la console Aegis, à l'ajout d'un agent. Sans lui, l'installation est refusée.",
+            )}
+          </p>
         </div>
       </div>
     </section>

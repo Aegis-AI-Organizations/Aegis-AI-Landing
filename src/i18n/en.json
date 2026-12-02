@@ -560,5 +560,6 @@
   "Chaque agent a un rôle précis. Temporal enchaîne leurs étapes, gVisor isole chacune d'elles.": "Each agent has a precise role. Temporal chains their steps, gVisor isolates each of them.",
   "Cible": "Target",
   "Le clone isolé, détruit après chaque session. Jamais votre production.": "The isolated clone, destroyed after every session. Never your production.",
-  "La même découverte, hors Kubernetes et Docker.": "The same discovery, beyond Kubernetes and Docker."
+  "La même découverte, hors Kubernetes et Docker.": "The same discovery, beyond Kubernetes and Docker.",
+  "Votre jeton de déploiement (ag_…) est généré dans la console Aegis, à l'ajout d'un agent. Sans lui, l'installation est refusée.": "Your deployment token (ag_…) is generated in the Aegis console when you add an agent. Without it, the installation is refused."
 }

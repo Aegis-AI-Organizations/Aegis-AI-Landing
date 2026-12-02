@@ -326,6 +326,10 @@
 .lp .install-panel p {
   color: var(--muted);
 }
+.lp .install-panel .install-token {
+  font-size: var(--fs-small);
+  color: var(--faint);
+}
 
 /* Masquage : avant / après. */
 .lp .mask {

@@ -123,7 +123,11 @@ describe("technology page", () => {
     expect(tabs[1]).toHaveAttribute("aria-selected", "true");
     expect(screen.getByRole("tabpanel")).toHaveTextContent(/--cap-drop=ALL/);
     fireEvent.keyDown(tabs[1], { key: "ArrowRight" });
-    expect(screen.getByRole("tabpanel")).toHaveTextContent(/install\.sh/);
+    const linux = screen.getByRole("tabpanel");
+    expect(linux).toHaveTextContent(
+      'curl -fsSL "https://api.aegis-ai.fr/install.sh?token=<VOTRE_JETON>" | sudo bash',
+    );
+    expect(linux).toHaveTextContent(/jeton de déploiement \(ag_…\)/);
   });
 
   it("shows what the agent masks before sending", () => {
