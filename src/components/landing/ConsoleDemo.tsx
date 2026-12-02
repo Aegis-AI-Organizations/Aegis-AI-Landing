@@ -18,7 +18,11 @@ import { prefersReducedMotion } from "./motion";
 import "./console.css";
 
 export type ConsoleView =
-  "overview" | "topology" | "pentest" | "findings" | "report";
+  | "overview"
+  | "topology"
+  | "pentest"
+  | "findings"
+  | "report";
 
 export const CONSOLE_VIEWS: ConsoleView[] = [
   "overview",

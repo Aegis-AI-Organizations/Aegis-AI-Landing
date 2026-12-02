@@ -59,7 +59,7 @@ html.lenis body {
   --sec-pad: var(--space-8);
   background: var(--bg);
   color: var(--fg);
-  font: 400 var(--fs-body)/1.6 var(--ui);
+  font: 400 var(--fs-body) / 1.6 var(--ui);
   letter-spacing: -0.006em;
   overflow-x: clip;
   min-height: 100vh;
@@ -134,7 +134,7 @@ html.lenis body {
   color: var(--faint);
 }
 .lp .label {
-  font: 500 var(--fs-label)/1.4 var(--ui);
+  font: 500 var(--fs-label) / 1.4 var(--ui);
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--muted);
@@ -851,7 +851,7 @@ html.lenis body {
 .lp .tech {
   color: var(--faint);
   opacity: 0.75;
-  font: 500 var(--fs-small)/1 var(--display);
+  font: 500 var(--fs-small) / 1 var(--display);
   white-space: nowrap;
   transition: color 0.2s;
 }

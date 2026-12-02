@@ -246,7 +246,9 @@ export function TransparencyDiagram() {
     () => true,
     () => false,
   );
-  const label = `${t("Chez vous")}, ${t("Chez Aegis · France")} : ${t("Il lit")}, ${t("Il clone")}, ${t("Il attaque")}, ${t("Vous recevez")}`;
+  const label = `${t("Chez vous")}, ${t("Chez Aegis · France")} : ${t(
+    "Il lit",
+  )}, ${t("Il clone")}, ${t("Il attaque")}, ${t("Vous recevez")}`;
   return (
     <figure className="td">
       <div

@@ -403,6 +403,7 @@ describe("landing", () => {
       name: /Il lit.*Il clone.*Il attaque/,
     });
     const d = within(diagram);
+    // Deux variantes (paysage / portrait) sont rendues ; le CSS n'en affiche qu'une.
     for (const label of [
       "Frontière",
       "Copie isolée",
@@ -410,7 +411,6 @@ describe("landing", () => {
       "Agent Aegis",
       "noms · versions · connexions",
     ])
-      // Deux variantes (paysage / portrait) sont rendues ; le CSS n'en affiche qu'une.
       expect(d.getAllByText(label)).toHaveLength(2);
     expect(section.querySelectorAll(".td-v")).toHaveLength(2);
     expect(section.querySelectorAll(".td-v.tall .td-tile")).toHaveLength(12);

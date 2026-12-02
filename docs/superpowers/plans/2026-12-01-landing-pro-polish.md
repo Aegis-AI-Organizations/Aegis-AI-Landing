@@ -37,11 +37,13 @@
 ### Task 1: Foundation (type/spacing tokens, trigger lookup in tests, i18n guard)
 
 **Files:**
+
 - Modify: `src/components/landing/landing.css` (`.lp` token block lines 10-44, typography lines 80-125, `.lp .sec` line 320)
 - Modify: `src/components/landing/landing.test.tsx` (ScrollTrigger mock + every `triggers[n]` usage)
 - Create: `src/i18n/landing-i18n.test.ts`
 
 **Interfaces:**
+
 - Produces (CSS): tokens `--fs-display`, `--fs-h1`, `--fs-h2`, `--fs-h3`, `--fs-lead`, `--fs-body`, `--fs-small`, `--fs-label`, `--space-1` … `--space-8`, `--sec-pad`; class `.lp .display` (hero title size). `.h1/.h2/.h3/.lead/.label/.small` read from the tokens.
 - Produces (tests): helper `triggerFor(selector: string): TriggerConfig` in `landing.test.tsx`, which returns the recorded ScrollTrigger config whose `trigger` element matches `selector`. Later tasks look up triggers with it instead of an index.
 
@@ -55,10 +57,12 @@
 ### Task 2: Problem section (replaces Context)
 
 **Files:**
+
 - Modify: `src/components/landing/LandingPage.tsx` (`Context`, ~lines 194-254), `landing.css` (`.stats`, `.stat`, `.mani` rules)
 - Modify: `src/components/landing/landing.test.tsx`, `src/i18n/en.json`
 
 **Interfaces:**
+
 - Produces: `function Problem()` rendered in place of `<Context />`.
 
 - [ ] **Step 1: Write the failing test** `it("states the problem in one sentence with sourced figures")`. Assert that:
@@ -69,21 +73,25 @@
   - `container.querySelector(".stat")` is `null`.
 - [ ] **Step 2: Run it.** Expected: FAIL (`.facts` not found).
 - [ ] **Step 3: Implement `Problem()`.** Use a centered `ScrollText` (`as="p"`, class `manifesto`, font size `var(--fs-h1)`) with the parts `t("Un audit photographie votre infrastructure un jour par an.")` and `{ text: t("Les 364 autres, vous avancez sans filet."), tone: "em" }`. Below it, add `<div className="facts">` with 3 `.fact` items. Each item shows the number (`CountUp`, values 277 / 4.45 / 68 as today), the unit, a single readable line in `--fs-body` / `--fg-2`, and its `.src`. Fact lines:
+
   - « jours en moyenne avant de détecter une intrusion. »
   - « de coût moyen pour une brèche. »
   - « des violations viennent d'une simple erreur. »
 
   There are no cards, no `trackSpot` and no "Pourquoi maintenant" block. Delete the `Context` component and its dead CSS. Add the EN strings.
+
 - [ ] **Step 4: Update the old pointer test.** In `"keeps the prism under attack and reacts to the pointer and scroll"`, remove the `.stat` / `--x` assertions. The magnetic CTA and `.hdr.scrolled` assertions stay. Run all landing tests and the i18n guard. Expected: PASS.
 - [ ] **Step 5: Commit.** `git commit -m "[UPDATE] Turn the context section into a single problem statement"`
 
 ### Task 3: Centered hero with prism showcase
 
 **Files:**
+
 - Modify: `src/components/landing/LandingPage.tsx` (`Hero`, ~lines 41-192), `landing.css` (`.hero*`, `.anno*`, `.hero-kpis`, `.marquee`)
 - Modify: `src/components/landing/landing.test.tsx`, `src/i18n/en.json`
 
 **Interfaces:**
+
 - Consumes: `PrismScene({ ref, attackEvery, states, lift })`, `triggerFor` (Task 1), `.display` (Task 1).
 - Produces: hero root `<section className="hero">` containing `.hero-copy` (centered) and `.hero-stage`. The hero registers one ScrollTrigger with `trigger` = the hero section, but only on wide screens without reduced motion.
 
@@ -105,7 +113,7 @@
   - Add the new lead, then `PilotButton` and a `btn ghost` link `Voir la console` to `/${locale}#console`.
   - Put `PrismScene` in `.hero-stage` below the copy, larger and centered, with a radial accent halo (CSS pseudo-element).
   - Keep the existing 3-phase timer, which now only drives `states`. Delete the annotations, the attack counter and the KPIs.
-  - Add a `useEffect`: if wide and motion is allowed, `ScrollTrigger.create({ trigger: heroEl, start: "top top", end: "bottom top", scrub: true, onUpdate: s => scene.style.setProperty("--lift", \`${150 + s.progress * 90}px\`) })`, and kill it on cleanup.
+  - Add a `useEffect`: if wide and motion is allowed, `ScrollTrigger.create({ trigger: heroEl, start: "top top", end: "bottom top", scrub: true, onUpdate: s => scene.style.setProperty("--lift", \`${150 + s.progress \* 90}px\`) })`, and kill it on cleanup.
   - Keep the tools marquee below, with smaller and fainter text.
   - Add the EN strings for the new lead.
 - [ ] **Step 4: Update `"keeps the prism under attack…"`.** It takes `getAllByRole("link", { name: /Démarrer un pilote/ })[1]`. Point it at the hero CTA via `within(container.querySelector(".hero")!)`. Run all landing tests and the i18n guard. Expected: PASS.
@@ -114,9 +122,11 @@
 ### Task 4: Story in three steps
 
 **Files:**
+
 - Modify: `src/components/landing/LandingPage.tsx` (`Story`, ~lines 256-390), `landing.test.tsx`, `src/i18n/en.json`
 
 **Interfaces:**
+
 - Consumes: `triggerFor(".story")`.
 - Produces: `Story` with 3 `.cap` elements and 3 progress bars, still pinned (`start: "top top", end: "bottom bottom"`). The section height in CSS shrinks in proportion (4 → 3 steps).
 
@@ -142,11 +152,14 @@
 ### Task 5: Shared link helpers (API docs, contact)
 
 **Files:**
+
 - Modify: `src/components/landing/Chrome.tsx:15-20`
 - Modify: `src/components/landing/landing.test.tsx`
 
 **Interfaces:**
+
 - Produces:
+
   - `export function apiDocsUrl(locale: string): string`, which returns `https://aegis-ai-organizations.github.io/Aegis-AI-Documentation${locale === "fr" ? "/fr" : ""}/docs/Swagger-API/aegis-ai-gateway-api/`.
   - `export const CONTACT_EMAIL = "contact@aegis-ai.fr"`.
   - `export function contactHref(subject: string): string`, which returns `` `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}` ``.
@@ -163,9 +176,11 @@
 ### Task 6: Console reveal with pill tabs
 
 **Files:**
+
 - Modify: `src/components/landing/LandingPage.tsx` (`Tour`, ~lines 392-554), `landing.css` (`.tour*` rules), `landing.test.tsx`, `src/i18n/en.json`
 
 **Interfaces:**
+
 - Consumes: `ConsoleDemo({ view, onNavigate })`, `CONSOLE_VIEWS`, `useInView` (from `motion.tsx`).
 - Produces: `<section className="tour" id="console">`, which is no longer pinned. It contains a centered head, `.tour-dash` (the console), a `role="tablist"` named `Vues de la console` with 5 `role="tab"` pills, and a `.tour-caption` that shows the active view's description.
 
@@ -203,9 +218,11 @@
 ### Task 7: Transparency section (replaces Guarantees)
 
 **Files:**
+
 - Modify: `src/components/landing/LandingPage.tsx` (`Guarantees`, ~lines 556-632), `landing.css` (`.guarantees`, `.more` rules), `landing.test.tsx`, `src/i18n/en.json`
 
 **Interfaces:**
+
 - Consumes: `docsUrl`, `apiDocsUrl` (Task 5).
 - Produces: `function Transparency()` rendering `<section className="sec" id="securite">` (the anchor id is kept).
 
@@ -234,13 +251,16 @@
 ### Task 8: Pilot offer merged with the final CTA
 
 **Files:**
+
 - Modify: `src/components/landing/LandingPage.tsx` (`Pilot` ~lines 634-750, default export ~lines 829-847), `landing.css` (`.steps`, `.cta` rules), `landing.test.tsx`, `src/i18n/en.json`
 
 **Interfaces:**
+
 - Consumes: `contactHref` (Task 5), `PilotButton`, `triggerFor(".steps")`.
 - Produces: `Pilot` as a single `.surface.offer` block with an id of `pilote`. `FinalCta` stays exported and unchanged for `PlatformPage.tsx`, but is no longer rendered by `LandingPage`.
 
 - [ ] **Step 1: Write the failing test** `it("ends on one pilot offer with a way to reach the team")`. Assert that:
+
   - the label `Programme pilote · 3 places` is present;
   - the text `90 jours gratuits sur votre infrastructure. Sans engagement, sans carte bancaire. Les rapports restent à vous.` is present;
   - inside `#pilote`, the link `Démarrer un pilote` has href `/fr/candidature/pilot`;
@@ -249,6 +269,7 @@
   - after `triggerFor(".steps").onUpdate({ progress: 1 })`, `.step.on` has length 4.
 
   Add an EN variant: in the English render, `Talk to the team` has href `contactHref("Aegis AI pilot")`.
+
 - [ ] **Step 2: Run it.** Expected: FAIL.
 - [ ] **Step 3: Implement.**
   - The block has the accent halo, the label, `ScrollText` with « Vos premières failles, » and the em part « le jour même. », the text above, then the `PilotButton` and a `btn ghost` `<a href={contactHref(t("Pilote Aegis AI"))}>` labelled « Parler à l'équipe ».
@@ -261,6 +282,7 @@
 ### Task 9: FAQ correction
 
 **Files:**
+
 - Modify: `src/components/landing/LandingPage.tsx` (`Faq` items ~line 745), `landing.test.tsx`, `src/i18n/en.json`
 
 - [ ] **Step 1: Write the failing test** `it("does not claim customers it does not have")`. Assert that:
@@ -274,6 +296,7 @@
 ### Task 10: Rhythm, mobile and visual verification
 
 **Files:**
+
 - Modify: `src/components/landing/landing.css`
 - Create (outside the repo, not committed): `/tmp/aegis-shots/compare.mjs`
 
