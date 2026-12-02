@@ -12,11 +12,11 @@ Rééquilibrer la transition FAQ → appel à l’action → footer sans modifie
 ## Règles
 
 - Desktop : CTA à 120 px en haut et en bas, footer à 64 px en haut.
-- Mobile : CTA à 80 px en haut et en bas, footer à 48 px en haut.
+- Tablette et mobile : CTA à 80 px en haut et en bas, footer à 48 px en haut.
 - Rythme interne du CTA : 24 px entre label, titre et texte, puis 48 px avant le bouton, 32 px avant les conditions et 16 px avant l’adresse.
 - La somme des espacements FAQ → CTA et CTA → footer doit être identique : 184 px sur desktop et 128 px sur mobile.
 - Aucun changement de contenu, de composant, d’animation ou de style hors espacements.
 
 ## Vérification
 
-Mesurer les espacements calculés à 1440 px et 375 px, comparer visuellement la fin de page, puis exécuter les tests, le lint et le build.
+Mesurer les espacements calculés à 1440 px, 768 px et 375 px, comparer visuellement la fin de page, puis exécuter les tests, le lint et le build.

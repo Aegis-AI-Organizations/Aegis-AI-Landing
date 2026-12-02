@@ -48,10 +48,12 @@
   flex-wrap: wrap;
   margin-top: var(--space-8);
 }
-@media (max-width: 760px) {
+@media (max-width: 860px) {
   .lp .foot {
     padding-top: var(--space-7);
   }
+}
+@media (max-width: 760px) {
   .lp .foot-grid {
     grid-template-columns: 1fr 1fr;
   }

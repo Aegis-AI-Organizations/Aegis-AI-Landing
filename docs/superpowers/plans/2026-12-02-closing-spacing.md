@@ -21,6 +21,7 @@
 
 - At 1440 px, FAQ → CTA and CTA → footer content boundaries both measure 184 px.
 - At 375 px, those same boundaries both measure 128 px.
+- At 768 px, the tablet breakpoints also produce two 128 px boundaries.
 - The CTA button remains centered and does not change size.
 - Wrapped mobile conditions remain readable without overlap.
 - Shared-footer pages retain a clear separation between their final content and footer.
@@ -30,11 +31,13 @@
 ### Task 1: Balance the closing rhythm
 
 **Files:**
+
 - Modify: `src/components/home/styles/pilot.css`
 - Modify: `src/components/site/footer.css`
 - Verify: `/private/var/folders/n_/s1s5rqc927s837p4x6n0_g340000gn/T/opencode/measure-spacing.mjs`
 
 **Interfaces:**
+
 - Consumes: `--space-4` through `--space-11` from `src/components/home/styles/base.css`
 - Produces: balanced computed spacing at 1440 px and 375 px
 
@@ -52,7 +55,7 @@ At `max-width: 980px`, set pilot block padding to `var(--space-9)`. At `max-widt
 
 - [ ] **Step 4: Verify computed geometry and responsive layout**
 
-Run the measurement script and capture the homepage at 1440 px and 375 px. Expected: pilot padding 120/80 px, footer top padding 64/48 px, boundary totals 184/128 px, centered CTA, and readable wrapped conditions.
+Run the measurement script at 1440 px, 768 px, and 375 px, then capture the homepage at 1440 px and 375 px. Expected: pilot padding 120/80/80 px, footer top padding 64/48/48 px, boundary totals 184/128/128 px, centered CTA, and readable wrapped conditions.
 
 Check `/fr/plateforme`, `/fr/pricing`, `/fr/blog`, and `/fr/candidature/pilot` at both widths for shared-footer regressions.
 
