@@ -1,7 +1,4 @@
 /* Pilote : appel à l'action final. */
-.lp .pilot-sec {
-  padding-block: var(--space-11);
-}
 .lp .offer {
   --g-lead: var(--space-7);
   --g-terms: var(--space-6);
@@ -74,9 +71,6 @@
   text-underline-offset: 4px;
 }
 @media (max-width: 980px) {
-  .lp .pilot-sec {
-    padding-block: var(--space-9);
-  }
   .lp .pilot-sec .wrap {
     padding-inline: max(24px, 4vw);
   }

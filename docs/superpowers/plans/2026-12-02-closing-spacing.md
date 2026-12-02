@@ -14,14 +14,14 @@
 
 - Do not change content, components, typography, animation, or horizontal layout.
 - Use only the existing `--space-*` tokens.
-- Desktop boundaries must both total 184 px; mobile boundaries must both total 128 px.
+- Desktop boundaries must both total 128 px; tablet and mobile boundaries must both total 96 px.
 - The shared footer must remain visually valid on the homepage, platform, pricing, blog, and application pages.
 
 ## Review Focus
 
-- At 1440 px, FAQ → CTA and CTA → footer content boundaries both measure 184 px.
-- At 375 px, those same boundaries both measure 128 px.
-- At 768 px, the tablet breakpoints also produce two 128 px boundaries.
+- At 1440 px, FAQ → CTA and CTA → footer content boundaries both measure 128 px.
+- At 375 px, those same boundaries both measure 96 px.
+- At 768 px, the tablet breakpoints also produce two 96 px boundaries.
 - The CTA button remains centered and does not change size.
 - Wrapped mobile conditions remain readable without overlap.
 - Shared-footer pages retain a clear separation between their final content and footer.
@@ -47,15 +47,15 @@ Run the browser measurement script at 1440 × 900 and 375 × 812. Assert the cur
 
 - [ ] **Step 2: Update the desktop spacing**
 
-In `pilot.css`, set pilot block padding to `var(--space-11)` and internal gaps to 24 / 24 / 48 / 32 / 16 px using existing tokens. In `footer.css`, set top padding to `var(--space-8)`.
+In `pilot.css`, let `.pilot-sec` inherit the shared `.sec` padding and set internal gaps to 24 / 24 / 48 / 32 / 16 px using existing tokens. In `footer.css`, set top padding to `var(--space-8)`.
 
 - [ ] **Step 3: Update the mobile spacing**
 
-At `max-width: 980px`, set pilot block padding to `var(--space-9)`. At `max-width: 760px`, set footer top padding to `var(--space-7)`.
+Let the pilot inherit the responsive `--sec-pad`. At `max-width: 860px`, set footer top padding to `var(--space-7)`.
 
 - [ ] **Step 4: Verify computed geometry and responsive layout**
 
-Run the measurement script at 1440 px, 768 px, and 375 px, then capture the homepage at 1440 px and 375 px. Expected: pilot padding 120/80/80 px, footer top padding 64/48/48 px, boundary totals 184/128/128 px, centered CTA, and readable wrapped conditions.
+Run the measurement script at 1440 px, 768 px, and 375 px, then capture the homepage at 1440 px and 375 px. Expected: pilot and footer padding 64/48/48 px, boundary totals 128/96/96 px, centered CTA, and readable wrapped conditions.
 
 Check `/fr/plateforme`, `/fr/pricing`, `/fr/blog`, and `/fr/candidature/pilot` at both widths for shared-footer regressions.
 
