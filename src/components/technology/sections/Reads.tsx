@@ -5,14 +5,17 @@ import { Reveal, ScrollText } from "../../site/motion";
 /** Ce que l'agent lit, et ce qu'il masque avant tout envoi. */
 export function Reads() {
   const { t } = useLanguage();
-  const lines: [string, string, string][] = [
-    ["API_TOKEN", "sk_live_8f2c91d4", "[REDACTED]"],
+  // [nom, avant le secret, secret, après le secret, remplaçant]
+  const lines: [string, string, string, string, string | null][] = [
+    ["API_TOKEN", "", "sk_live_8f2c91d4", "", "[REDACTED]"],
     [
       "DATABASE_URL",
-      "postgres://app:S3cr3t@db:5432/shop",
-      "postgres://app:aegis-mock-secret@db:5432/shop",
+      "postgres://app:",
+      "S3cr3t",
+      "@db:5432/shop",
+      "aegis-mock-secret",
     ],
-    ["LOG_LEVEL", "info", "info"],
+    ["LOG_LEVEL", "info", "", "", null],
   ];
   return (
     <section className="sec">
@@ -35,28 +38,43 @@ export function Reads() {
           </div>
         </div>
         <figure className="mask" aria-label={t("Avant et après le masquage")}>
-          <div className="mask-col">
+          <div className="mask-row mask-head">
             <span className="label">{t("Sur votre machine")}</span>
-            {lines.map(([k, v]) => (
-              <code key={k}>
-                <span className="mask-k">{k}=</span>
-                {v}
-              </code>
-            ))}
-          </div>
-          <span className="mask-arrow" aria-hidden="true" />
-          <div className="mask-col sent">
             <span className="label acc">{t("Envoyé à Aegis")}</span>
-            {lines.map(([k, v, out]) => (
-              <code key={k} className={v !== out ? "changed" : ""}>
-                <span className="mask-k">{k}=</span>
-                {out}
-              </code>
-            ))}
           </div>
+          {lines.map(([key, pre, secret, post, out]) => (
+            <Reveal key={key} className="mask-row">
+              <div className="mask-cell">
+                <span className="mask-k">{key}</span>
+                <code>
+                  {pre}
+                  {secret && <mark className="mask-secret">{secret}</mark>}
+                  {post}
+                </code>
+              </div>
+              <span className="mask-arrow" aria-hidden="true" />
+              <div className="mask-cell">
+                <span className="mask-k">{key}</span>
+                <code>
+                  {out === null ? (
+                    <>
+                      {pre}
+                      <span className="mask-same">{t("inchangé")}</span>
+                    </>
+                  ) : (
+                    <>
+                      {pre}
+                      <mark className="mask-out">{out}</mark>
+                      {post}
+                    </>
+                  )}
+                </code>
+              </div>
+            </Reveal>
+          ))}
           <figcaption className="src">{t("Exemple illustratif")}</figcaption>
         </figure>
-        <div className="flow-cols">
+        <div className="flow-cols mask-lists">
           <Reveal className="flow-col">
             <h3 className="h3">{t("Ce que l'agent lit")}</h3>
             <ul>

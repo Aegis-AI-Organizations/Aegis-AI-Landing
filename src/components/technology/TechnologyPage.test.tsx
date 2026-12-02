@@ -136,8 +136,9 @@ describe("technology page", () => {
       screen.getByRole("figure", { name: /Avant et après le masquage/ }),
     );
     expect(mask.getByText("[REDACTED]")).toBeInTheDocument();
-    expect(mask.getByText(/aegis-mock-secret/)).toBeInTheDocument();
-    expect(mask.getByText(/S3cr3t/)).toBeInTheDocument();
+    expect(mask.getByText("S3cr3t")).toHaveClass("mask-secret");
+    expect(mask.getByText("aegis-mock-secret")).toHaveClass("mask-out");
+    expect(mask.getByText("inchangé")).toBeInTheDocument();
   });
 
   it("lists why the agent cannot break anything", () => {

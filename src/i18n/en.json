@@ -561,5 +561,6 @@
   "Cible": "Target",
   "Le clone isolé, détruit après chaque session. Jamais votre production.": "The isolated clone, destroyed after every session. Never your production.",
   "La même découverte, hors Kubernetes et Docker.": "The same discovery, beyond Kubernetes and Docker.",
-  "Votre jeton de déploiement (ag_…) est généré dans la console Aegis, à l'ajout d'un agent. Sans lui, l'installation est refusée.": "Your deployment token (ag_…) is generated in the Aegis console when you add an agent. Without it, the installation is refused."
+  "Votre jeton de déploiement (ag_…) est généré dans la console Aegis, à l'ajout d'un agent. Sans lui, l'installation est refusée.": "Your deployment token (ag_…) is generated in the Aegis console when you add an agent. Without it, the installation is refused.",
+  "inchangé": "unchanged"
 }

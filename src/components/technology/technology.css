@@ -331,39 +331,72 @@
   color: var(--faint);
 }
 
-/* Masquage : avant / après. */
+/* Masquage : avant / après, ligne par ligne, sur la grille de l'en-tête (.head). */
 .lp .mask {
   margin: 0 0 var(--space-8);
   display: grid;
-  grid-template-columns: 1fr 64px 1fr;
-  align-items: center;
-  gap: var(--space-5);
 }
-.lp .mask-col {
+.lp .mask-row {
   display: grid;
-  gap: var(--space-3);
-  padding-top: var(--space-5);
-  border-top: 1px solid var(--line);
+  grid-template-columns: 1.2fr 1fr;
+  column-gap: var(--space-8);
+  position: relative;
+  padding: var(--space-5) 0;
+  border-top: 1px dashed var(--line);
+}
+.lp .mask-row.mask-head {
+  padding: 0 0 var(--space-4);
+  border-top: 0;
+}
+.lp .mask-cell {
+  display: grid;
+  gap: var(--space-1);
   min-width: 0;
 }
-.lp .mask-col code {
-  font: 400 14px / 1.6 var(--mono);
+.lp .mask-k {
+  font: 500 var(--fs-label) / 1.4 var(--mono);
+  letter-spacing: 0.04em;
+  color: var(--faint);
+}
+.lp .mask-cell code {
+  font: 400 15px / 1.6 var(--mono);
   color: var(--fg-2);
   overflow-wrap: anywhere;
 }
-.lp .mask-k {
-  color: var(--muted);
+.lp .mask mark {
+  background: none;
+  padding: 0 2px;
+  border-radius: 4px;
 }
-.lp .mask-col.sent {
-  border-top-color: var(--accent);
+.lp .mask-secret {
+  color: var(--danger-ink);
+  background: color-mix(
+    in oklch,
+    var(--danger-ink) 12%,
+    transparent
+  ) !important;
 }
-.lp .mask-col.sent code.changed {
+.lp .mask-out {
   color: var(--success-ink);
+  background: color-mix(
+    in oklch,
+    var(--success-ink) 12%,
+    transparent
+  ) !important;
 }
+.lp .mask-same {
+  margin-left: var(--space-3);
+  font-size: var(--fs-label);
+  color: var(--faint);
+}
+/* La flèche occupe la gouttière entre les deux colonnes, à hauteur de la valeur. */
 .lp .mask-arrow {
+  position: absolute;
+  top: calc(var(--space-5) + 1.4em + 0.8em);
+  left: calc((100% - var(--space-8)) * 1.2 / 2.2 + var(--space-3));
+  width: calc(var(--space-8) - var(--space-3) * 2);
   height: 1px;
   background: linear-gradient(90deg, var(--line-2), var(--accent));
-  position: relative;
 }
 .lp .mask-arrow::after {
   content: "";
@@ -375,7 +408,12 @@
   border-right: 0;
 }
 .lp .mask figcaption {
-  grid-column: 1 / -1;
+  padding-top: var(--space-3);
+  border-top: 1px dashed var(--line);
+}
+.lp .mask-lists {
+  grid-template-columns: 1.2fr 1fr;
+  gap: var(--space-8);
 }
 
 /* Un agent inoffensif : quatre faits. */
@@ -496,11 +534,23 @@
     flex-direction: column;
     align-items: flex-start;
   }
-  .lp .mask {
+  .lp .mask-row {
     grid-template-columns: 1fr;
+    row-gap: var(--space-3);
+  }
+  .lp .mask-row.mask-head {
+    display: none;
+  }
+  .lp .mask-cell + .mask-arrow + .mask-cell .mask-k::before {
+    content: "→ ";
+    color: var(--accent);
   }
   .lp .mask-arrow {
     display: none;
+  }
+  .lp .mask-lists {
+    grid-template-columns: 1fr;
+    gap: var(--space-6);
   }
   .lp .harmless {
     grid-template-columns: 1fr 1fr;
