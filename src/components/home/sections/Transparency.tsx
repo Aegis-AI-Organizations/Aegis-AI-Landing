@@ -134,8 +134,8 @@ export function Transparency() {
             <a href={apiDocsUrl(locale)} target="_blank" rel="noreferrer">
               {t("API publique")} ↗
             </a>
-            <Link href={`/${locale}/plateforme`}>
-              {t("Découvrir la plateforme")}{" "}
+            <Link href={`/${locale}/technologie`}>
+              {t("Découvrir la technologie")}{" "}
               <ArrowRight className="arr" size={14} />
             </Link>
           </div>

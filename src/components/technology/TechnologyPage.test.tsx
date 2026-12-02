@@ -14,28 +14,34 @@ vi.mock("lenis", async () =>
   (await import("../home/test-utils")).lenisModule(),
 );
 
-import PlatformPage from "./PlatformPage";
+import TechnologyPage from "./TechnologyPage";
 
 setupLandingTestEnv();
 
-describe("platform page", () => {
+describe("technology page", () => {
   it("opens with one h1 and states what the reader gets", () => {
-    render(<PlatformPage />);
+    render(<TechnologyPage />);
     expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
       /Ce que vous recevez\.\s*Comment c'est construit\./,
     );
     expect(
-      screen.getAllByRole("link", { name: "Plateforme" })[0],
+      screen.getAllByRole("link", { name: "Technologie" })[0],
     ).toHaveAttribute("aria-current", "page");
   });
 
   it("shows the proof and the fix as one flow, marked as an example", () => {
-    render(<PlatformPage />);
+    render(<TechnologyPage />);
     advance(6000);
-    expect(screen.getByText("Injection SQL · api-users")).toBeInTheDocument();
+    expect(
+      screen.getByRole("figure", { name: /Injection SQL · api-users/ }),
+    ).toBeInTheDocument();
     expect(screen.getByText("services/users/repo.py")).toBeInTheDocument();
-    expect(screen.getAllByText("Exemple illustratif")).toHaveLength(2);
+    expect(screen.getAllByText("Exemple illustratif")).toHaveLength(1);
+    const win = screen.getByRole("figure", { name: /Constat/ });
+    expect(within(win).getByText("CVSS 9.8")).toBeInTheDocument();
+    expect(within(win).getByText("La preuve")).toBeInTheDocument();
+    expect(within(win).getByText("Le correctif")).toBeInTheDocument();
     expect(
       screen.getByRole("link", {
         name: /Voir comment nous protégeons votre production/,
@@ -44,30 +50,45 @@ describe("platform page", () => {
   });
 
   it("lists the four building blocks without cards", () => {
-    const { container } = render(<PlatformPage />);
+    const { container } = render(<TechnologyPage />);
     for (const name of [
       "Agent Rust",
       "Isolation gVisor",
       "Orchestration Temporal",
       "Zero-trust de bout en bout",
     ])
-      expect(screen.getByText(name)).toBeInTheDocument();
+      expect(screen.getAllByText(name).length).toBeGreaterThan(0);
     expect(container.querySelectorAll(".surface, .chip")).toHaveLength(0);
   });
 
-  it("states the supported scope honestly", () => {
-    const { container } = render(<PlatformPage />);
-    const main = within(container.querySelector("main") as HTMLElement);
-    const today = screen.getByText("Pris en charge aujourd'hui")
-      .parentElement as HTMLElement;
-    for (const tool of [
-      "Kubernetes",
-      "Docker",
-      "PostgreSQL",
-      "MySQL",
-      "MariaDB",
+  it("draws the architecture as a map whose nodes match the legend", () => {
+    render(<TechnologyPage />);
+    const map = within(screen.getByRole("figure", { name: /Architecture/ }));
+    for (const label of [
+      "Chez vous",
+      "Chez Aegis · France",
+      "Frontière",
+      "Clone isolé",
+      "mTLS",
+      "Cilium",
     ])
-      expect(today).toHaveTextContent(tool);
+      expect(map.getAllByText(label).length).toBeGreaterThan(0);
+    for (const n of ["1", "2", "3", "4"])
+      expect(map.getAllByText(n).length).toBeGreaterThan(0);
+  });
+
+  it("states the supported scope honestly", () => {
+    const { container } = render(<TechnologyPage />);
+    const main = within(container.querySelector("main") as HTMLElement);
+    const infra = screen.getByText("Infrastructure découverte")
+      .parentElement as HTMLElement;
+    expect(infra).toHaveTextContent("Kubernetes");
+    expect(infra).toHaveTextContent("Docker");
+    const dbs = screen.getByText("Bases de données, en lecture seule")
+      .parentElement as HTMLElement;
+    for (const tool of ["PostgreSQL", "MySQL", "MariaDB"])
+      expect(dbs).toHaveTextContent(tool);
+    expect(dbs).toHaveTextContent(/jamais le contenu/);
     const planned = screen.getByText("Prévu").parentElement as HTMLElement;
     expect(planned).toHaveTextContent("VM et Linux classiques");
     for (const gone of [
@@ -81,7 +102,7 @@ describe("platform page", () => {
   });
 
   it("ends on the pilot offer", () => {
-    const { container } = render(<PlatformPage />);
+    const { container } = render(<TechnologyPage />);
     const pilot = container.querySelector("#pilote") as HTMLElement;
     expect(
       within(pilot).getByRole("link", { name: /Démarrer un pilote/ }),
@@ -91,14 +112,15 @@ describe("platform page", () => {
   it("has an English version", () => {
     render(
       <LanguageProvider locale="en">
-        <PlatformPage />
+        <TechnologyPage />
       </LanguageProvider>,
     );
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
       /What you get\.\s*How it's built\./,
     );
-    expect(screen.getByText("Supported today")).toBeInTheDocument();
+    expect(screen.getByText("Discovered infrastructure")).toBeInTheDocument();
     expect(screen.getByText("Planned")).toBeInTheDocument();
-    expect(screen.queryByText(/Pris en charge/)).toBeNull();
+    expect(screen.queryByText(/Infrastructure découverte/)).toBeNull();
+    expect(screen.queryByText("Chez vous")).toBeNull();
   });
 });

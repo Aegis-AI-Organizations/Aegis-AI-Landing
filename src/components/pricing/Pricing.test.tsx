@@ -61,7 +61,7 @@ it("closes the navigation when moving back to the product", () => {
   render(<Pricing />);
   fireEvent.click(screen.getByRole("button", { name: "Ouvrir le menu" }));
   const nav = screen.getByRole("navigation", { name: "Navigation principale" });
-  const platform = within(nav).getByRole("link", { name: "Plateforme" });
+  const platform = within(nav).getByRole("link", { name: "Technologie" });
   platform.addEventListener("click", (event) => event.preventDefault(), {
     once: true,
   });

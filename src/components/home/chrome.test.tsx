@@ -44,7 +44,7 @@ describe("chrome", () => {
   );
 
   it("lets the logo navigate normally from another page", () => {
-    route.pathname = "/fr/plateforme";
+    route.pathname = "/fr/technologie";
     render(<LandingPage />);
     lenisScroll.mockClear();
     const notPrevented = fireEvent.click(

@@ -4,17 +4,17 @@ import { SmoothScroll } from "../site/motion";
 import "../home/home.css";
 import { Pilot } from "../home/sections/Pilot";
 import { Architecture } from "./sections/Architecture";
-import { PlatformHero } from "./sections/PlatformHero";
+import { TechHero } from "./sections/TechHero";
 import { ProofFix } from "./sections/ProofFix";
 import { Scope } from "./sections/Scope";
 
-export default function PlatformPage() {
+export default function TechnologyPage() {
   return (
     <SmoothScroll>
       <div className="lp">
-        <SiteNav page="platform" />
+        <SiteNav page="technology" />
         <main>
-          <PlatformHero />
+          <TechHero />
           <ProofFix />
           <Architecture />
           <Scope />

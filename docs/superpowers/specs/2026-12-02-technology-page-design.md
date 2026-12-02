@@ -1,0 +1,24 @@
+# Page Technologie : remplir la page et la renommer
+
+Date : 2026-12-02. Statut : validé par Enzo (remplissage 1, 2, 3 et renommage).
+
+Suite de `2026-12-02-platform-page-design.md`. La page refaite fait vide (un titre et deux lignes par section, de grandes zones noires) et le nom « Plateforme » est vague.
+
+## Décisions
+
+- **Nom** : « Technologie » (EN « Technology »). Choix du rédacteur parmi les options proposées (Technologie, Sous le capot, Architecture), sur sa recommandation.
+- **URL** : `/{lang}/technologie`. `/{lang}/plateforme` redirige en permanence (308) vers la nouvelle URL. Navigation, pied de page, lien de la section Transparence, métadonnées et tests mis à jour. Le dossier `src/components/platform/` devient `src/components/technology/`.
+- **Preuve et correctif** : une seule fenêtre large à deux volets (1 · la preuve à gauche, 2 · le correctif à droite), avec une barre de titre de constat, un texte plus grand, et une seule mention « Exemple illustratif » sous la fenêtre.
+- **Architecture** : un schéma HTML/CSS au lieu d'une simple liste. « Chez vous » : l'agent Rust en lecture seule ; une frontière ; « Chez Aegis · France » : Temporal orchestre des bacs à sable gVisor qui attaquent le clone isolé ; liens annotés mTLS et Cilium. Chaque nœud porte le numéro de sa ligne de légende ; les quatre phrases existantes deviennent la légende. Disposition verticale sur mobile.
+- **Périmètre** : trois lignes. Infrastructure découverte (Kubernetes, Docker : pods, services, namespaces, ingress, conteneurs, ports, volumes) ; bases de données en lecture seule du schéma (PostgreSQL, MySQL, MariaDB : tables et colonnes, jamais le contenu) ; prévu (VM et Linux classiques).
+
+## Approches
+
+| Approche                                    | Compromis                                                 | Décision    |
+| ------------------------------------------- | --------------------------------------------------------- | ----------- |
+| Agrandir textes et espacements seulement    | Rapide, mais la page reste sans visuel fort               | Écartée     |
+| Visuels porteurs (fenêtre, schéma, tableau) | Plus de travail, la page gagne une raison d'être regardée | **Retenue** |
+
+## Contraintes
+
+Celles de la spec précédente : aucune carte ni pastille décorative, tokens d'espacement, FR/EN, mouvement réduit, aucune affirmation non démontrée. Les nœuds du schéma et la fenêtre sont des visuels de produit, pas des cartes de contenu.

@@ -2,12 +2,12 @@
 import { useLanguage } from "../../../i18n/Language";
 import { Reveal, SplitTitle } from "../../site/motion";
 
-export function PlatformHero() {
+export function TechHero() {
   const { t } = useLanguage();
   return (
     <section className="wrap phero">
       <Reveal as="span" className="label acc">
-        {t("La plateforme")}
+        {t("Technologie")}
       </Reveal>
       <SplitTitle
         as="h1"

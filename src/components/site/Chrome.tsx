@@ -87,7 +87,7 @@ export function PilotButton({
 
 const PAGE_PATHS = {
   home: "",
-  platform: "/plateforme",
+  technology: "/technologie",
   pricing: "/pricing",
   blog: "/blog",
 } as const;
@@ -156,11 +156,11 @@ export function SiteNav({
             {t("Fonctionnement")}
           </a>
           <Link
-            href={`${home}/plateforme`}
-            aria-current={current("platform")}
+            href={`${home}/technologie`}
+            aria-current={current("technology")}
             onClick={close}
           >
-            {t("Plateforme")}
+            {t("Technologie")}
           </Link>
           <Link
             href={`${home}/pricing`}
@@ -244,7 +244,7 @@ export function SiteFooter() {
           <div>
             <h4>{t("Produit")}</h4>
             <a href={`${home}#fonctionnement`}>{t("Fonctionnement")}</a>
-            <Link href={`${home}/plateforme`}>{t("Plateforme")}</Link>
+            <Link href={`${home}/technologie`}>{t("Technologie")}</Link>
             <Link href={`${home}/pricing`}>{t("Tarifs")}</Link>
           </div>
           <div>

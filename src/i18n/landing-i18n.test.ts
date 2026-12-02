@@ -5,7 +5,7 @@ import { describe, expect, it } from "vitest";
 import en from "./en.json";
 
 const COMPONENTS_DIR = join(__dirname, "../components");
-const SITE_DIRS = ["home", "site", "platform", "apply"];
+const SITE_DIRS = ["home", "site", "technology", "apply"];
 const T_CALL = /\bt\(\s*"((?:[^"\\]|\\.)*)"\s*,?\s*\)/g;
 
 /** Toutes les chaînes littérales passées à t() dans les composants de la landing. */

@@ -99,8 +99,8 @@ describe("transparency", () => {
       apiDocsUrl("fr"),
     );
     expect(
-      s.getByRole("link", { name: /Découvrir la plateforme/ }),
-    ).toHaveAttribute("href", "/fr/plateforme");
+      s.getByRole("link", { name: /Découvrir la technologie/ }),
+    ).toHaveAttribute("href", "/fr/technologie");
     expect(screen.queryByText(/Ce qui sort de chez vous/)).toBeNull();
   });
 });

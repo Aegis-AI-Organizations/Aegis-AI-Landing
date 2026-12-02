@@ -321,7 +321,6 @@
   "La console Aegis": "The Aegis console",
   "Offensif sur la copie.": "Offensive on the copy.",
   "Sécurité": "Security",
-  "Découvrir la plateforme": "Explore the platform",
   "Vos premières failles,": "Your first vulnerabilities,",
   "le jour même.": "the same day.",
   "Programme pilote · 3 places": "Pilot program · 3 spots",
@@ -468,8 +467,17 @@
   "une isolation stricte.": "strict isolation.",
   "Ce qui est couvert": "What is covered",
   "aujourd'hui.": "today.",
-  "Pris en charge aujourd'hui": "Supported today",
-  "Découverte de l'infrastructure et lecture seule du schéma des bases.": "Infrastructure discovery and read-only database schema.",
   "Prévu": "Planned",
-  "Attaque rejouée : échec": "Attack replayed: it fails"
+  "Attaque rejouée : échec": "Attack replayed: it fails",
+  "Technologie": "Technology",
+  "Découvrir la technologie": "Explore the technology",
+  "Constat": "Finding",
+  "lecture seule": "read-only",
+  "orchestration": "orchestration",
+  "Clone isolé": "Isolated clone",
+  "aucun accès à la production": "no access to production",
+  "Infrastructure découverte": "Discovered infrastructure",
+  "Pods, services, namespaces et ingress ; conteneurs, ports et volumes.": "Pods, services, namespaces and ingress; containers, ports and volumes.",
+  "Bases de données, en lecture seule": "Databases, read-only",
+  "Le schéma : tables et colonnes, jamais le contenu.": "The schema: tables and columns, never the data."
 }

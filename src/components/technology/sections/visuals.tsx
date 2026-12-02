@@ -31,17 +31,7 @@ export function ReplayVisual() {
   const { t } = useLanguage();
   const { ref, step } = useLoop(3, 900, 2800);
   return (
-    <div ref={ref} style={{ display: "grid", gap: 16 }}>
-      <div
-        style={{
-          display: "flex",
-          justifyContent: "space-between",
-          alignItems: "center",
-        }}
-      >
-        <b style={{ fontWeight: 500 }}>{t("Injection SQL · api-users")}</b>
-        <span className="sev crit">CVSS 9.8</span>
-      </div>
+    <div ref={ref}>
       <div className="replay">
         <div className={`row ${step >= 1 ? "on" : ""}`}>
           <span>{t("requête")}</span>
