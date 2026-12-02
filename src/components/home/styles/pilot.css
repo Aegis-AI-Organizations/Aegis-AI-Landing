@@ -1,0 +1,97 @@
+/* Pilote : appel à l'action final. */
+.lp .pilot-sec {
+  /* Un nouveau chapitre : 2 × --sec-pad avant le libellé (en plus du bas de la FAQ) et avant le pied de page. */
+  padding-top: calc(var(--sec-pad) * 2.5);
+  padding-bottom: calc(var(--sec-pad) * 2.5);
+}
+.lp .offer {
+  /* Rythme vertical du bloc : l'appel à l'action est une unité, la frise une autre. */
+  --g-lead: calc(var(--space-6) + var(--space-5));
+  --g-terms: var(--space-6);
+  --g-mail: calc(var(--space-4) + var(--space-1));
+  display: grid;
+}
+.lp .offer-copy {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+}
+.lp .offer-copy .h2 {
+  margin-top: var(--space-5);
+}
+.lp .offer-copy .lead {
+  margin-top: var(--space-5);
+}
+.lp .offer-copy .pilot-cta {
+  margin-top: var(--g-lead);
+}
+.lp .offer-copy .terms {
+  margin-top: var(--g-terms);
+}
+.lp .offer-copy .mailto {
+  margin-top: var(--g-mail);
+}
+.lp .btn.xl {
+  height: 56px;
+  padding: 0 calc(var(--space-6) + var(--space-2));
+  border-radius: 14px;
+  font-size: 17px;
+  box-shadow:
+    inset 0 1px 0 oklch(100% 0 0 / 0.2),
+    0 18px 40px -10px color-mix(in oklch, var(--accent) 65%, transparent),
+    0 4px 14px -4px color-mix(in oklch, var(--accent) 45%, transparent);
+  transition:
+    background 0.2s var(--snap),
+    box-shadow 0.3s var(--out),
+    transform 0.3s var(--out);
+}
+.lp .btn.xl:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    inset 0 1px 0 oklch(100% 0 0 / 0.24),
+    0 24px 50px -10px color-mix(in oklch, var(--accent) 75%, transparent),
+    0 6px 18px -4px color-mix(in oklch, var(--accent) 55%, transparent);
+}
+.lp .terms {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  font-size: var(--fs-small);
+  color: var(--muted);
+}
+.lp .terms li:not(:last-child)::after {
+  content: "·" / "";
+  margin: 0 var(--space-2);
+  color: var(--faint);
+}
+.lp .mailto {
+  font-size: var(--fs-small);
+  color: var(--muted);
+}
+.lp .mailto a {
+  color: var(--fg);
+  text-decoration: none;
+}
+.lp .mailto a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+@media (max-width: 980px) {
+  /* Environ 30 % plus serré sur petit écran. */
+  .lp .offer {
+    --g-lead: calc(var(--space-5) + var(--space-4));
+    --g-terms: var(--space-5);
+    --g-mail: var(--space-4);
+  }
+  .lp .pilot-sec .wrap {
+    padding-inline: max(24px, 4vw);
+  }
+  .lp .offer-copy .pilot-cta {
+    width: 100%;
+    max-width: 360px;
+  }
+  .lp .btn.xl {
+    width: 100%;
+    justify-content: center;
+  }
+}

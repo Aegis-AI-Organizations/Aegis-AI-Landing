@@ -1,0 +1,244 @@
+/* Page Plateforme */
+.lp .phero {
+  padding: 168px 0 40px;
+  display: grid;
+  gap: 24px;
+  justify-items: start;
+  max-width: 760px;
+}
+.lp .feature {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  gap: 72px;
+  align-items: center;
+  padding: 72px 0;
+}
+.lp .feature.rev .feature-copy {
+  order: 2;
+}
+.lp .feature-copy {
+  display: grid;
+  gap: 18px;
+  justify-items: start;
+}
+.lp .feature-copy p {
+  color: var(--muted);
+  max-width: 44ch;
+}
+.lp .feature-copy ul {
+  list-style: none;
+  padding: 0;
+  margin: 6px 0 0;
+  display: grid;
+  gap: 10px;
+}
+.lp .feature-copy li {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  color: var(--fg-2);
+  font-size: 14.5px;
+}
+.lp .feature-copy li::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--fg-2);
+  flex: none;
+}
+.lp .feature-visual {
+  padding: 28px;
+  min-height: 340px;
+  display: grid;
+  align-content: center;
+}
+.lp .replay {
+  display: grid;
+  gap: 10px;
+}
+.lp .replay .row {
+  display: grid;
+  grid-template-columns: 90px 1fr;
+  gap: 14px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: var(--bg);
+  font: 12.5px/1.6 var(--mono);
+  color: var(--faint);
+  opacity: 0.4;
+  transition:
+    opacity 0.5s,
+    color 0.5s;
+}
+.lp .replay .row.on {
+  opacity: 1;
+  color: var(--fg-2);
+}
+.lp .replay .w {
+  color: var(--warn);
+}
+.lp .replay .c {
+  color: var(--danger-ink);
+}
+.lp .diff {
+  font: 13px/1.8 var(--mono);
+  border-radius: 14px;
+  overflow: hidden;
+  background: oklch(5.5% 0.02 255);
+}
+.lp .diff-h {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 14px;
+  color: var(--faint);
+  font-size: 11.5px;
+  background: oklch(94% 0.008 250 / 0.03);
+}
+.lp .diff .ln {
+  padding: 0 14px;
+  white-space: pre;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  opacity: 0;
+  transform: translateX(-6px);
+  transition:
+    opacity 0.4s,
+    transform 0.5s var(--out);
+}
+.lp .diff .ln.in {
+  opacity: 1;
+  transform: none;
+}
+.lp .diff .del {
+  background: oklch(58% 0.18 25 / 0.1);
+  color: oklch(80% 0.07 25);
+}
+.lp .diff .add {
+  background: oklch(58% 0.15 142 / 0.1);
+  color: oklch(84% 0.09 142);
+}
+.lp .term {
+  font: 13px/1.9 var(--mono);
+  color: var(--muted);
+  min-height: 280px;
+  padding: 22px;
+  border-radius: 14px;
+  background: oklch(5.5% 0.02 255);
+}
+.lp .term .p {
+  color: var(--fg);
+}
+.lp .term .ok {
+  color: var(--success-ink);
+}
+.lp .term .w {
+  color: var(--warn);
+}
+.lp .term .c {
+  color: var(--danger-ink);
+}
+.lp .caret {
+  display: inline-block;
+  width: 7px;
+  height: 14px;
+  background: var(--fg);
+  vertical-align: -2px;
+  animation: lp-blink 1s steps(1) infinite;
+}
+@keyframes lp-blink {
+  50% {
+    opacity: 0;
+  }
+}
+.lp .chart svg {
+  width: 100%;
+  height: 230px;
+  overflow: visible;
+}
+.lp .chart .ln {
+  stroke-dasharray: 900;
+  stroke-dashoffset: 900;
+  transition: stroke-dashoffset 2.4s var(--out);
+}
+.lp .chart.in .ln {
+  stroke-dashoffset: 0;
+}
+.lp .chart rect {
+  transform-box: fill-box;
+  transform-origin: bottom;
+  transform: scaleY(0);
+  transition: transform 0.9s var(--out);
+}
+.lp .chart.in rect {
+  transform: scaleY(1);
+}
+.lp .arch {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+.lp .arch .surface {
+  padding: 30px 28px;
+  display: grid;
+  gap: 12px;
+  align-content: start;
+  min-height: 250px;
+}
+.lp .arch .surface p {
+  color: var(--muted);
+  font-size: 14.5px;
+}
+.lp .phases {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+.lp .phases .surface {
+  padding: 30px 28px;
+  display: grid;
+  gap: 12px;
+  align-content: start;
+}
+.lp .phases .surface p {
+  color: var(--muted);
+  font-size: 14.5px;
+}
+@media (max-width: 980px) {
+  .lp .feature {
+    grid-template-columns: 1fr;
+    gap: 32px;
+    padding: 48px 0;
+  }
+  .lp .feature.rev .feature-copy {
+    order: 0;
+  }
+  .lp .arch {
+    grid-template-columns: 1fr 1fr;
+  }
+  .lp .phases {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 600px) {
+  .lp .arch {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lp *,
+  .lp *::before,
+  .lp *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+  }
+  .lp .split .w,
+  .lp .fade {
+    opacity: 1;
+    filter: none;
+    transform: none;
+  }
+}

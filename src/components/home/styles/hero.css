@@ -1,0 +1,335 @@
+/* Hero */
+.lp .hero {
+  padding: 156px 0 var(--space-6);
+  position: relative;
+  overflow: hidden;
+}
+.lp .hero-copy {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-5);
+  text-align: center;
+  position: relative;
+  z-index: 2;
+}
+.lp .hero-copy .h1 {
+  max-width: 16ch;
+}
+.lp .hero-copy .h1 .em {
+  color: var(--muted);
+}
+.lp .hero-copy .lead {
+  max-width: 46ch;
+}
+.lp .badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  height: 32px;
+  padding: 0 14px;
+  border-radius: 999px;
+  background: oklch(94% 0.008 250 / 0.05);
+  font: 500 13px/1 var(--ui);
+  color: var(--fg-2);
+}
+.lp .actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.lp .hero-stage {
+  position: relative;
+  height: 660px;
+  max-width: 900px;
+  margin: 0 auto;
+  /* Les particules d'attaque ne doivent jamais déborder sur le texte au-dessus. */
+  overflow: clip;
+}
+/* Halo d'accent derrière le prisme. */
+.lp .hero-stage::before {
+  content: "";
+  position: absolute;
+  inset: 8% 10%;
+  background: radial-gradient(
+    closest-side,
+    color-mix(in oklch, var(--accent) 22%, transparent),
+    transparent
+  );
+  filter: blur(20px);
+  pointer-events: none;
+}
+.lp .hero-stage .scene {
+  padding-top: 120px;
+}
+.lp .hero-stage .iso {
+  scale: 1.3;
+}
+.lp .hero-tools {
+  padding-top: var(--space-5);
+}
+.lp .hero-tools p {
+  font-size: var(--fs-label);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+@media (max-width: 980px) {
+  .lp .hero {
+    padding-top: 128px;
+  }
+  .lp .hero-stage {
+    height: 480px;
+  }
+  .lp .hero-stage .scene {
+    padding-top: 90px;
+  }
+  .lp .hero-stage .iso {
+    scale: 1;
+  }
+}
+@media (max-width: 560px) {
+  .lp .hero-stage {
+    height: 420px;
+  }
+  .lp .hero-stage .iso {
+    scale: 0.8;
+  }
+}
+
+/* Scène isométrique */
+.lp .scene {
+  position: relative;
+  perspective: 2200px;
+  display: grid;
+  place-items: center;
+  --lift: 150px;
+  --rz: -42deg;
+  height: 100%;
+}
+.lp .iso {
+  position: relative;
+  width: 290px;
+  height: 290px;
+  transform-style: preserve-3d;
+  transform: rotateX(57deg) rotateZ(var(--rz));
+  transition: transform 1s var(--out);
+}
+.lp .plate {
+  position: absolute;
+  inset: 0;
+  border-radius: 26px;
+  transform-style: preserve-3d;
+}
+.lp .plate.prod {
+  background: oklch(11% 0.028 257);
+  box-shadow:
+    0 0 0 1px var(--line-2),
+    0 60px 80px -20px oklch(0% 0 0 / 0.9);
+}
+.lp .plate.clone {
+  transform: translateZ(var(--lift));
+  background: oklch(13% 0.03 258 / 0.55);
+  outline: 1px dashed oklch(94% 0.008 250 / 0.28);
+  transition: opacity 0.8s;
+}
+.lp .plate .plbl {
+  position: absolute;
+  left: 22px;
+  bottom: -30px;
+  font: 500 11px var(--ui);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--faint);
+  white-space: nowrap;
+}
+.lp .plate.clone .plbl {
+  bottom: auto;
+  top: -28px;
+  color: var(--fg-2);
+}
+.lp .tiles {
+  position: absolute;
+  inset: 26px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  transform-style: preserve-3d;
+}
+.lp .tile {
+  position: relative;
+  border-radius: 12px;
+  transform-style: preserve-3d;
+  transform: translateZ(16px);
+  background: var(--surface-2);
+  box-shadow: 0 0 0 1px var(--line-2);
+  transition:
+    box-shadow 0.5s,
+    transform 0.6s var(--spring);
+}
+.lp .tile::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  transform: translateZ(-16px);
+  background: oklch(0% 0 0 / 0.55);
+}
+.lp .tile i {
+  position: absolute;
+  left: 11px;
+  top: 11px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--success);
+  transition: background 0.4s;
+}
+.lp .plate.clone .tile {
+  background: oklch(16.5% 0.03 258 / 0.8);
+}
+.lp .tile.hit {
+  box-shadow:
+    0 0 0 1px oklch(72% 0.17 65 / 0.8),
+    0 0 30px -4px oklch(72% 0.17 65 / 0.5);
+}
+.lp .tile.hit i {
+  background: var(--warn);
+}
+.lp .tile.crit {
+  box-shadow:
+    0 0 0 1px oklch(58% 0.18 25 / 0.9),
+    0 0 36px -2px oklch(58% 0.18 25 / 0.55);
+  transform: translateZ(28px);
+}
+.lp .tile.crit i {
+  background: var(--danger);
+}
+.lp .tile.fixed {
+  box-shadow:
+    0 0 0 1px oklch(58% 0.15 142 / 0.8),
+    0 0 30px -4px oklch(58% 0.15 142 / 0.45);
+}
+.lp .pillar {
+  position: absolute;
+  width: 1px;
+  height: var(--lift);
+  background: linear-gradient(
+    oklch(94% 0.008 250 / 0.3),
+    oklch(94% 0.008 250 / 0.03)
+  );
+  transform-origin: top;
+  transform: rotateX(-90deg);
+}
+.lp .pillar.a {
+  left: 0;
+  top: 0;
+}
+.lp .pillar.b {
+  right: 0;
+  top: 0;
+}
+.lp .pillar.c {
+  left: 0;
+  bottom: 0;
+  transform-origin: bottom;
+  transform: rotateX(90deg);
+}
+.lp .pillar.d {
+  right: 0;
+  bottom: 0;
+  transform-origin: bottom;
+  transform: rotateX(90deg);
+}
+.lp .scan {
+  position: absolute;
+  top: 8px;
+  bottom: 8px;
+  width: 2px;
+  left: 8px;
+  border-radius: 2px;
+  background: var(--fg);
+  box-shadow: 0 0 18px 2px oklch(94% 0.008 250 / 0.5);
+  transform: translateZ(34px);
+  opacity: 0.7;
+  animation: lp-scan 4.2s var(--snap) infinite;
+}
+@keyframes lp-scan {
+  0% {
+    left: 8px;
+    opacity: 0;
+  }
+  10%,
+  90% {
+    opacity: 0.7;
+  }
+  100% {
+    left: calc(100% - 10px);
+    opacity: 0;
+  }
+}
+.lp .drop {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  margin: -3px 0 0 -3px;
+  border-radius: 50%;
+  background: var(--fg);
+  box-shadow: 0 0 12px 2px oklch(94% 0.008 250 / 0.7);
+  pointer-events: none;
+}
+@media (max-width: 560px) {
+  .lp .iso {
+    width: 250px;
+    height: 250px;
+  }
+  .lp .tiles {
+    inset: 18px;
+    gap: 10px;
+  }
+}
+
+/* Bandeau technos */
+.lp .stack {
+  padding: 72px 0 0;
+  display: grid;
+  gap: 26px;
+}
+.lp .stack p {
+  text-align: center;
+}
+.lp .marquee {
+  overflow: hidden;
+  -webkit-mask: linear-gradient(
+    90deg,
+    transparent,
+    #000 14%,
+    #000 86%,
+    transparent
+  );
+  mask: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent);
+}
+.lp .marquee-track {
+  display: flex;
+  gap: 64px;
+  width: max-content;
+  animation: lp-mq 40s linear infinite;
+}
+.lp .marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+@keyframes lp-mq {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.lp .tech {
+  color: var(--faint);
+  opacity: 0.75;
+  font: 500 var(--fs-small) / 1 var(--display);
+  white-space: nowrap;
+  transition: color 0.2s;
+}
+.lp .tech:hover {
+  color: var(--fg-2);
+}

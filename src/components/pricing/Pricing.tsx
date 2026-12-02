@@ -6,7 +6,7 @@ import { useLanguage } from "../../i18n/Language";
 import { PilotButton, SiteFooter, SiteNav } from "../site/Chrome";
 import { Reveal, trackSpot } from "../site/motion";
 import { plans, pricingContent } from "./pricingContent";
-import "../home/landing.css";
+import "../home/home.css";
 import styles from "./Pricing.module.css";
 
 /** Nombre de barres allumées sur 20 pour illustrer le volume de chaque offre. */

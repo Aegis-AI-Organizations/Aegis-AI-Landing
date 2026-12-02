@@ -8,7 +8,7 @@ import { Problem } from "./sections/Problem";
 import { Story } from "./sections/Story";
 import { Tour } from "./sections/Tour";
 import { Transparency } from "./sections/Transparency";
-import "./landing.css";
+import "./home.css";
 
 export default function LandingPage() {
   return (

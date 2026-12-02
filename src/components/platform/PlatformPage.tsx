@@ -13,7 +13,7 @@ import {
   trackSpot,
   useInView,
 } from "../site/motion";
-import "../home/landing.css";
+import "../home/home.css";
 
 /** Rejoue une séquence d'étapes en boucle tant que le bloc est visible. */
 function useLoop(count: number, stepMs: number, pauseMs: number) {
