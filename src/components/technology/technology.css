@@ -422,13 +422,7 @@
   font-size: var(--fs-label);
   color: var(--faint);
 }
-/* Mise en page en miroir : les valeurs d'origine s'alignent à droite contre l'axe,
-   les valeurs envoyées à gauche, et une flèche de longueur fixe occupe l'axe. */
-.lp .mask-row > .mask-cell:first-child,
-.lp .mask-head > .label:first-child {
-  justify-items: end;
-  text-align: right;
-}
+/* Une flèche de longueur fixe dans la gouttière, à la hauteur de la valeur. */
 .lp .mask-val code {
   display: block;
 }
@@ -653,10 +647,6 @@
   }
   .lp .mask-cell.sent .mask-k {
     display: none;
-  }
-  .lp .mask-row > .mask-cell:first-child {
-    justify-items: start;
-    text-align: left;
   }
   .lp .mask-cell {
     grid-template-columns: 1fr;
