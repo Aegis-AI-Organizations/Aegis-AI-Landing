@@ -387,20 +387,34 @@ describe("landing", () => {
     expect(
       aegisGroup.getAllByRole("heading").map((h) => h.textContent),
     ).toEqual(["Il clone", "Il attaque"]);
-    expect(s.getAllByText("Chez vous")).toHaveLength(2);
-    expect(s.getAllByText("Chez Aegis · France")).toHaveLength(1);
+    const zones = within(section.querySelector(".zones") as HTMLElement);
+    expect(zones.getAllByText("Chez vous")).toHaveLength(2);
+    expect(zones.getAllByText("Chez Aegis · France")).toHaveLength(1);
     expect(
       Array.from(section.querySelectorAll(".zone .n")).map(
         (n) => n.textContent,
       ),
     ).toEqual(["1", "2", "3", "4"]);
+    const diagram = s.getByRole("img", {
+      name: /Il lit.*Il clone.*Il attaque/,
+    });
+    const d = within(diagram);
+    for (const label of [
+      "Frontière",
+      "Copie isolée",
+      "Votre production",
+      "Agent Aegis",
+      "noms · versions · connexions",
+    ])
+      expect(d.getByText(label)).toBeInTheDocument();
+    for (const gone of ["Votre équipe", "preuve · correction", "Agents IA"])
+      expect(s.queryByText(gone)).toBeNull();
     expect(section.querySelector(".rail, .step, .k")).toBeNull();
     expect(
       triggers.find(
         (c) => c.trigger instanceof Element && c.trigger.closest("#securite"),
       ),
     ).toBeUndefined();
-    expect(s.queryByText("Agent Aegis")).toBeNull();
     expect(s.queryByText("Clone isolé")).toBeNull();
     expect(s.queryByText("Métadonnées · reconstruit")).toBeNull();
     expect(s.getByText("Ce qu'Aegis reçoit")).toBeInTheDocument();

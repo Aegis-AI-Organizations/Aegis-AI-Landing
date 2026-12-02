@@ -26,6 +26,7 @@ import {
   useInView,
 } from "./motion";
 import { PrismScene, type TileState } from "./PrismScene";
+import { TransparencyDiagram } from "./TransparencyDiagram";
 import "./landing.css";
 
 const TECHS = [
@@ -555,29 +556,32 @@ function Transparency() {
             </p>
           </div>
         </div>
-        <div className="zones">
-          {zones.map((z, g) => (
-            <Reveal
-              key={g}
-              className={`zone ${z.isAegis ? "aegis" : ""}`}
-              role="group"
-              aria-label={z.label}
-              delay={g * 0.08}
-            >
-              <span className={`label ${z.isAegis ? "acc" : ""}`}>
-                {z.label}
-              </span>
-              <ol start={z.start}>
-                {z.steps.map(([title, text], i) => (
-                  <li key={title}>
-                    <span className="n">{z.start + i}</span>
-                    <h3 className="h3">{title}</h3>
-                    <p>{text}</p>
-                  </li>
-                ))}
-              </ol>
-            </Reveal>
-          ))}
+        <div className="td-grid">
+          <TransparencyDiagram />
+          <div className="zones">
+            {zones.map((z, g) => (
+              <Reveal
+                key={g}
+                className={`zone ${z.isAegis ? "aegis" : ""}`}
+                role="group"
+                aria-label={z.label}
+                delay={g * 0.08}
+              >
+                <span className={`label ${z.isAegis ? "acc" : ""}`}>
+                  {z.label}
+                </span>
+                <ol start={z.start}>
+                  {z.steps.map(([title, text], i) => (
+                    <li key={title}>
+                      <span className="n">{z.start + i}</span>
+                      <h3 className="h3">{title}</h3>
+                      <p>{text}</p>
+                    </li>
+                  ))}
+                </ol>
+              </Reveal>
+            ))}
+          </div>
         </div>
         <div className="flow-cols">
           <Reveal className="flow-col">
