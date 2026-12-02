@@ -479,5 +479,19 @@
   "Infrastructure découverte": "Discovered infrastructure",
   "Pods, services, namespaces et ingress ; conteneurs, ports et volumes.": "Pods, services, namespaces and ingress; containers, ports and volumes.",
   "Bases de données, en lecture seule": "Databases, read-only",
-  "Le schéma : tables et colonnes, jamais le contenu.": "The schema: tables and columns, never the data."
+  "Le schéma : tables et colonnes, jamais le contenu.": "The schema: tables and columns, never the data.",
+  "Données de démonstration : une faille, sa preuve, son correctif.": "Demo data: a finding, its proof, its fix.",
+  "La validation": "The validation",
+  "La ligne de code ou de configuration à changer, prête à relire.": "The line of code or configuration to change, ready to review.",
+  "L'attaque est rejouée sur le clone avec le correctif : elle doit échouer avant de vous être livrée.": "The attack is replayed on the clone with the fix applied: it must fail before the fix reaches you.",
+  "Chaque constat": "Every finding",
+  "Seulement les failles réellement exploitables, preuve à l'appui.": "Only findings that are actually exploitable, with proof.",
+  "Entre les deux": "In between",
+  "Une empreinte minimale chez vous, tout le travail offensif chez Aegis.": "A minimal footprint on your side, all the offensive work at Aegis.",
+  "Architecture d'Aegis": "Aegis architecture",
+  "Ce qu'Aegis prend en charge aujourd'hui, et ce qui arrive.": "What Aegis supports today, and what comes next.",
+  "Pris en charge aujourd'hui": "Supported today",
+  "Kubernetes : pods, services, namespaces et ingress": "Kubernetes: pods, services, namespaces and ingress",
+  "Docker : conteneurs, ports et volumes": "Docker: containers, ports and volumes",
+  "PostgreSQL, MySQL et MariaDB : le schéma en lecture seule, jamais le contenu": "PostgreSQL, MySQL and MariaDB: the schema, read-only, never the data"
 }

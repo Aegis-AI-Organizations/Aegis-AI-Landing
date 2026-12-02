@@ -22,3 +22,13 @@ Suite de `2026-12-02-platform-page-design.md`. La page refaite fait vide (un tit
 ## Contraintes
 
 Celles de la spec précédente : aucune carte ni pastille décorative, tokens d'espacement, FR/EN, mouvement réduit, aucune affirmation non démontrée. Les nœuds du schéma et la fenêtre sont des visuels de produit, pas des cartes de contenu.
+
+## Révision : même langage visuel que l'accueil
+
+Retour d'Enzo : la page ne respectait pas le style de l'accueil. Validé : recomposer la page uniquement avec les briques de l'accueil.
+
+- Hero comme l'accueil (titre centré à deux tons, bouton pilote) avec la vraie console (`ConsoleDemo`, vue « Les failles trouvées ») comme visuel.
+- Chaque constat : en-tête « titre à gauche, label et phrase à droite », puis les trois temps numérotés (preuve, correctif, validation) dans le style des étapes de la Transparence.
+- Architecture : le schéma de la Transparence (`TransparencyDiagram`, désormais paramétrable par ses libellés) annoté 1 à 4, et la liste numérotée par zones à gauche.
+- Périmètre : deux colonnes à puces (`flow-col`), « Pris en charge aujourd'hui » et « Prévu ».
+- La fenêtre de constat et le schéma à boîtes faits main sont retirés.

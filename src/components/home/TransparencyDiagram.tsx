@@ -72,9 +72,19 @@ const TALL: Geo = {
 
 const noSubscribe = () => () => {};
 
+/** Libellés du schéma ; par défaut ceux de la section Transparence de l'accueil. */
+export type DiagramLabels = {
+  aegis: string;
+  you: string;
+  top: string;
+  bottom: string;
+  agent: string;
+  wire: string;
+  boundary: string;
+};
+
 /** Un schéma (une géométrie) : formes en SVG, libellés en HTML à taille de texte fixe. */
-function Variant({ g }: { g: Geo }) {
-  const { t } = useLanguage();
+function Variant({ g, l }: { g: Geo; l: DiagramLabels }) {
   const pct = (v: number, total: number) => `${(v / total) * 100}%`;
   const at = (x: number, y: number): CSSProperties => ({
     left: pct(x, g.W),
@@ -180,7 +190,7 @@ function Variant({ g }: { g: Geo }) {
             : endAt(g.W, g.boundary)
         }
       >
-        {t("Frontière")}
+        {l.boundary}
       </span>
       <span
         className="td-zone label acc s-c"
@@ -190,31 +200,31 @@ function Variant({ g }: { g: Geo }) {
             : { ...at(0, g.boundary - 8), transform: "translateY(-100%)" }
         }
       >
-        {t("Chez Aegis · France")}
+        {l.aegis}
       </span>
       <span
         className="td-zone label s-a"
         style={at(0, g.boundary + (tall ? 12 : 8))}
       >
-        {t("Chez vous")}
+        {l.you}
       </span>
       <span
         className="td-t acc s-c"
         style={at(tall ? 22 : 60, g.topY + g.slabH - (tall ? 24 : 26))}
       >
-        {t("Copie isolée")}
+        {l.top}
       </span>
       <span
         className="td-t s-a"
         style={at(tall ? 22 : 60, g.bottomY + g.slabH - (tall ? 24 : 26))}
       >
-        {t("Votre production")}
+        {l.bottom}
       </span>
       <span
         className="td-t mid end s-a"
         style={endAt(g.wireX - g.chipW / 2 - 10, chipTop + g.chipH / 2)}
       >
-        {t("Agent Aegis")}
+        {l.agent}
       </span>
       <span
         className="td-t wire end s-b"
@@ -224,7 +234,7 @@ function Variant({ g }: { g: Geo }) {
             : { ...at(g.wireX + 14, 158), textAlign: "left" }
         }
       >
-        {t("noms · versions · connexions")}
+        {l.wire}
       </span>
     </div>
   );
@@ -236,8 +246,24 @@ function Variant({ g }: { g: Geo }) {
  * affiche qu'une. L'apparition suit l'ordre des étapes (CSS seul, une fois à l'entrée
  * dans l'écran) ; sans animation, tout est affiché dans son état final.
  */
-export function TransparencyDiagram() {
+export function TransparencyDiagram({
+  labels,
+  ariaLabel,
+}: {
+  labels?: Partial<DiagramLabels>;
+  ariaLabel?: string;
+} = {}) {
   const { t } = useLanguage();
+  const l: DiagramLabels = {
+    aegis: t("Chez Aegis · France"),
+    you: t("Chez vous"),
+    top: t("Copie isolée"),
+    bottom: t("Votre production"),
+    agent: t("Agent Aegis"),
+    wire: t("noms · versions · connexions"),
+    boundary: t("Frontière"),
+    ...labels,
+  };
   const box = useRef<HTMLDivElement>(null);
   const seen = useInView(box, 0.2);
   // Faux avant l'hydratation : sans JavaScript, les animations tournent d'elles-mêmes.
@@ -246,9 +272,11 @@ export function TransparencyDiagram() {
     () => true,
     () => false,
   );
-  const label = `${t("Chez vous")}, ${t("Chez Aegis · France")} : ${t(
-    "Il lit",
-  )}, ${t("Il clone")}, ${t("Il attaque")}, ${t("Vous recevez")}`;
+  const label =
+    ariaLabel ??
+    `${l.you}, ${l.aegis} : ${t("Il lit")}, ${t("Il clone")}, ${t(
+      "Il attaque",
+    )}, ${t("Vous recevez")}`;
   return (
     <figure className="td">
       <div
@@ -257,8 +285,8 @@ export function TransparencyDiagram() {
         role="img"
         aria-label={label}
       >
-        <Variant g={WIDE} />
-        <Variant g={TALL} />
+        <Variant g={WIDE} l={l} />
+        <Variant g={TALL} l={l} />
       </div>
     </figure>
   );

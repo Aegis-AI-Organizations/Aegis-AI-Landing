@@ -5,7 +5,7 @@ import "../home/home.css";
 import { Pilot } from "../home/sections/Pilot";
 import { Architecture } from "./sections/Architecture";
 import { TechHero } from "./sections/TechHero";
-import { ProofFix } from "./sections/ProofFix";
+import { Finding } from "./sections/Finding";
 import { Scope } from "./sections/Scope";
 
 export default function TechnologyPage() {
@@ -15,7 +15,7 @@ export default function TechnologyPage() {
         <SiteNav page="technology" />
         <main>
           <TechHero />
-          <ProofFix />
+          <Finding />
           <Architecture />
           <Scope />
           <Pilot />

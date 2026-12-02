@@ -1,7 +1,7 @@
 import { render, screen, within } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import { LanguageProvider } from "../../i18n/Language";
-import { advance, setupLandingTestEnv } from "../home/test-utils";
+import { setupLandingTestEnv } from "../home/test-utils";
 
 vi.mock("gsap", async () => (await import("../home/test-utils")).gsapModule());
 vi.mock("gsap/ScrollTrigger", async () =>
@@ -30,18 +30,13 @@ describe("technology page", () => {
     ).toHaveAttribute("aria-current", "page");
   });
 
-  it("shows the proof and the fix as one flow, marked as an example", () => {
-    render(<TechnologyPage />);
-    advance(6000);
-    expect(
-      screen.getByRole("figure", { name: /Injection SQL · api-users/ }),
-    ).toBeInTheDocument();
-    expect(screen.getByText("services/users/repo.py")).toBeInTheDocument();
-    expect(screen.getAllByText("Exemple illustratif")).toHaveLength(1);
-    const win = screen.getByRole("figure", { name: /Constat/ });
-    expect(within(win).getByText("CVSS 9.8")).toBeInTheDocument();
-    expect(within(win).getByText("La preuve")).toBeInTheDocument();
-    expect(within(win).getByText("Le correctif")).toBeInTheDocument();
+  it("shows the real console in the hero, then what each finding contains", () => {
+    const { container } = render(<TechnologyPage />);
+    const hero = container.querySelector(".tech-hero") as HTMLElement;
+    expect(hero.querySelector(".tour-dash")).not.toBeNull();
+    const steps = within(container.querySelector(".tech-steps") as HTMLElement);
+    for (const title of ["La preuve", "Le correctif", "La validation"])
+      expect(steps.getByText(title)).toBeInTheDocument();
     expect(
       screen.getByRole("link", {
         name: /Voir comment nous protégeons votre production/,
@@ -49,48 +44,43 @@ describe("technology page", () => {
     ).toHaveAttribute("href", "/fr#securite");
   });
 
-  it("lists the four building blocks without cards", () => {
+  it("explains the architecture with the home diagram and numbered blocks", () => {
     const { container } = render(<TechnologyPage />);
+    const map = within(
+      screen.getByRole("img", { name: /Architecture d'Aegis/ }),
+    );
+    for (const label of [/Agent Rust/, /gVisor/, /Temporal/, /mTLS/])
+      expect(map.getAllByText(label).length).toBeGreaterThan(0);
+    const blocks = within(container.querySelector(".tech-arch") as HTMLElement);
     for (const name of [
       "Agent Rust",
       "Isolation gVisor",
       "Orchestration Temporal",
       "Zero-trust de bout en bout",
     ])
-      expect(screen.getAllByText(name).length).toBeGreaterThan(0);
-    expect(container.querySelectorAll(".surface, .chip")).toHaveLength(0);
-  });
-
-  it("draws the architecture as a map whose nodes match the legend", () => {
-    render(<TechnologyPage />);
-    const map = within(screen.getByRole("figure", { name: /Architecture/ }));
-    for (const label of [
-      "Chez vous",
-      "Chez Aegis · France",
-      "Frontière",
-      "Clone isolé",
-      "mTLS",
-      "Cilium",
-    ])
-      expect(map.getAllByText(label).length).toBeGreaterThan(0);
-    for (const n of ["1", "2", "3", "4"])
-      expect(map.getAllByText(n).length).toBeGreaterThan(0);
+      expect(blocks.getByText(name)).toBeInTheDocument();
+    expect(
+      container.querySelectorAll("main .surface, main .chip"),
+    ).toHaveLength(0);
   });
 
   it("states the supported scope honestly", () => {
     const { container } = render(<TechnologyPage />);
     const main = within(container.querySelector("main") as HTMLElement);
-    const infra = screen.getByText("Infrastructure découverte")
+    const today = main.getByText("Pris en charge aujourd'hui")
       .parentElement as HTMLElement;
-    expect(infra).toHaveTextContent("Kubernetes");
-    expect(infra).toHaveTextContent("Docker");
-    const dbs = screen.getByText("Bases de données, en lecture seule")
-      .parentElement as HTMLElement;
-    for (const tool of ["PostgreSQL", "MySQL", "MariaDB"])
-      expect(dbs).toHaveTextContent(tool);
-    expect(dbs).toHaveTextContent(/jamais le contenu/);
-    const planned = screen.getByText("Prévu").parentElement as HTMLElement;
+    for (const tool of [
+      "Kubernetes",
+      "Docker",
+      "PostgreSQL",
+      "MySQL",
+      "MariaDB",
+    ])
+      expect(today).toHaveTextContent(tool);
+    expect(today).toHaveTextContent(/jamais le contenu/);
+    const planned = main.getByText("Prévu").parentElement as HTMLElement;
     expect(planned).toHaveTextContent("VM et Linux classiques");
+    // La console de démo (données fictives) est la seule exception admise.
     for (const gone of [
       /Hyperviseurs/,
       /GitLab/,
@@ -98,7 +88,8 @@ describe("technology page", () => {
       /50 Mo/,
       /Design Partner/i,
     ])
-      expect(main.queryByText(gone)).toBeNull();
+      for (const el of main.queryAllByText(gone))
+        expect(el.closest(".tour-dash")).not.toBeNull();
   });
 
   it("ends on the pilot offer", () => {
@@ -118,9 +109,9 @@ describe("technology page", () => {
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
       /What you get\.\s*How it's built\./,
     );
-    expect(screen.getByText("Discovered infrastructure")).toBeInTheDocument();
+    expect(screen.getAllByText("Supported today").length).toBeGreaterThan(0);
     expect(screen.getByText("Planned")).toBeInTheDocument();
-    expect(screen.queryByText(/Infrastructure découverte/)).toBeNull();
+    expect(screen.queryByText(/Pris en charge/)).toBeNull();
     expect(screen.queryByText("Chez vous")).toBeNull();
   });
 });

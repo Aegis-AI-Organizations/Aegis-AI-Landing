@@ -1,31 +1,13 @@
 "use client";
 import { useLanguage } from "../../../i18n/Language";
-import { ScrollText } from "../../site/motion";
+import { Reveal, ScrollText } from "../../site/motion";
 
 export function Scope() {
   const { t } = useLanguage();
-  const rows: [string, string, string | null, boolean][] = [
-    [
-      t("Infrastructure découverte"),
-      "Kubernetes · Docker",
-      t(
-        "Pods, services, namespaces et ingress ; conteneurs, ports et volumes.",
-      ),
-      true,
-    ],
-    [
-      t("Bases de données, en lecture seule"),
-      "PostgreSQL · MySQL · MariaDB",
-      t("Le schéma : tables et colonnes, jamais le contenu."),
-      true,
-    ],
-    [t("Prévu"), t("VM et Linux classiques"), null, false],
-  ];
   return (
     <section className="sec">
       <div className="wrap">
-        <div className="phead">
-          <span className="label">{t("Périmètre")}</span>
+        <div className="head">
           <ScrollText
             className="h2 two-tone"
             parts={[
@@ -33,18 +15,33 @@ export function Scope() {
               { text: t("aujourd'hui."), tone: "em" },
             ]}
           />
+          <div className="side">
+            <span className="label">{t("Périmètre")}</span>
+            <p>
+              {t("Ce qu'Aegis prend en charge aujourd'hui, et ce qui arrive.")}
+            </p>
+          </div>
         </div>
-        <dl className="scope">
-          {rows.map(([label, value, note, live]) => (
-            <div key={label} className={live ? "live" : "next"}>
-              <dt>{label}</dt>
-              <dd>
-                <b>{value}</b>
-                {note && <span>{note}</span>}
-              </dd>
-            </div>
-          ))}
-        </dl>
+        <div className="flow-cols">
+          <Reveal className="flow-col">
+            <h3 className="h3">{t("Pris en charge aujourd'hui")}</h3>
+            <ul>
+              <li>{t("Kubernetes : pods, services, namespaces et ingress")}</li>
+              <li>{t("Docker : conteneurs, ports et volumes")}</li>
+              <li>
+                {t(
+                  "PostgreSQL, MySQL et MariaDB : le schéma en lecture seule, jamais le contenu",
+                )}
+              </li>
+            </ul>
+          </Reveal>
+          <Reveal className="flow-col" delay={0.06}>
+            <h3 className="h3">{t("Prévu")}</h3>
+            <ul>
+              <li>{t("VM et Linux classiques")}</li>
+            </ul>
+          </Reveal>
+        </div>
       </div>
     </section>
   );
