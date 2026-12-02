@@ -76,8 +76,10 @@ export function Anatomy() {
         <figure className="anatomy">
           {rows.map((r, i) => (
             <Reveal key={r.title} className="anat-row" delay={i * 0.08}>
-              <div className="anat-code">{r.code}</div>
-              <span className="anat-lead" aria-hidden="true" />
+              <div className="anat-left">
+                <div className="anat-code">{r.code}</div>
+                <span className="anat-lead" aria-hidden="true" />
+              </div>
               <div className="anat-note">
                 <span className="anat-n">{String(i + 1).padStart(2, "0")}</span>
                 <h3 className="h3">{r.title}</h3>
