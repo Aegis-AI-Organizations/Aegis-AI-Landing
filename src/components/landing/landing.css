@@ -1545,33 +1545,74 @@ html.lenis body {
   }
 }
 
-/* Pilote : offre unique, halo d'accent, puis la frise des 4 étapes. */
+/* Pilote : appel à l'action final, puis la frise des 4 étapes. */
+.lp .pilot-sec {
+  /* Le bas de la FAQ fournit déjà un --sec-pad : un seul espace entre les deux. */
+  padding-top: 0;
+  padding-bottom: calc(var(--sec-pad) + var(--space-6));
+}
 .lp .offer {
-  position: relative;
   display: grid;
   gap: var(--space-7);
-  padding: var(--space-8) 0 var(--space-6);
-}
-.lp .offer::before {
-  content: "";
-  position: absolute;
-  inset: 0 0 auto;
-  height: 65%;
-  background: radial-gradient(
-    ellipse 50% 50% at 50% 50%,
-    color-mix(in oklch, var(--accent) 28%, transparent),
-    transparent
-  );
-  pointer-events: none;
-}
-.lp .offer > * {
-  position: relative;
 }
 .lp .offer-copy {
   display: grid;
   gap: var(--space-4);
   justify-items: center;
   text-align: center;
+}
+.lp .offer-copy .pilot-cta {
+  margin-top: var(--space-4);
+  padding-bottom: var(--space-4);
+}
+.lp .btn.xl {
+  height: 56px;
+  padding: 0 var(--space-6);
+  border-radius: 14px;
+  font-size: 17px;
+  box-shadow:
+    inset 0 1px 0 oklch(100% 0 0 / 0.2),
+    0 18px 40px -10px color-mix(in oklch, var(--accent) 65%, transparent),
+    0 4px 14px -4px color-mix(in oklch, var(--accent) 45%, transparent);
+  transition:
+    background 0.2s var(--snap),
+    box-shadow 0.3s var(--out),
+    transform 0.3s var(--out);
+}
+.lp .btn.xl:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    inset 0 1px 0 oklch(100% 0 0 / 0.24),
+    0 24px 50px -10px color-mix(in oklch, var(--accent) 75%, transparent),
+    0 6px 18px -4px color-mix(in oklch, var(--accent) 55%, transparent);
+}
+.lp .terms {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  font-size: var(--fs-small);
+  color: var(--muted);
+}
+.lp .terms li:not(:last-child)::after {
+  content: "·" / "";
+  margin: 0 var(--space-2);
+  color: var(--faint);
+}
+.lp .mailto {
+  font-size: var(--fs-small);
+  color: var(--muted);
+}
+.lp .mailto a {
+  color: var(--fg);
+  text-decoration: none;
+}
+.lp .mailto a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.lp .offer .how {
+  text-align: center;
+  margin-top: var(--space-5);
 }
 .lp .steps {
   display: grid;
@@ -1615,8 +1656,13 @@ html.lenis body {
   font-size: 14.5px;
 }
 @media (max-width: 980px) {
-  .lp .offer {
-    padding: var(--space-6) 0 var(--space-4);
+  .lp .offer-copy .pilot-cta {
+    width: 100%;
+    max-width: 360px;
+  }
+  .lp .btn.xl {
+    width: 100%;
+    justify-content: center;
   }
   .lp .steps {
     grid-template-columns: 1fr;

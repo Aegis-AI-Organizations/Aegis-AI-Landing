@@ -5,6 +5,7 @@ import { ArrowRight } from "lucide-react";
 import { useLanguage } from "../../i18n/Language";
 import { ConsoleDemo, CONSOLE_VIEWS, type ConsoleView } from "./ConsoleDemo";
 import {
+  CONTACT_EMAIL,
   DASHBOARD_URL,
   Mark,
   apiDocsUrl,
@@ -670,7 +671,7 @@ function Pilot() {
     ],
   ];
   return (
-    <section className="sec">
+    <section className="sec pilot-sec">
       <div className="wrap">
         <div className="offer" id="pilote">
           <div className="offer-copy">
@@ -684,21 +685,25 @@ function Pilot() {
                 { text: t("le jour même."), tone: "em" },
               ]}
             />
-            <p className="lead">
-              {t(
-                "90 jours gratuits sur votre infrastructure. Sans engagement, sans carte bancaire. Les rapports restent à vous.",
-              )}
-            </p>
-            <div className="actions">
+            <p className="lead">{t("Vos rapports restent à vous.")}</p>
+            <div className="pilot-cta">
               <PilotButton
+                className="btn primary xl"
                 label={t("Démarrer un pilote")}
                 href={`/${locale}/candidature/pilot`}
               />
-              <a className="btn ghost" href={contactHref(t("Pilote Aegis AI"))}>
-                {t("Parler à l'équipe")}
-              </a>
             </div>
+            <ul className="terms">
+              <li>{t("90 jours gratuits")}</li>
+              <li>{t("Sans engagement")}</li>
+              <li>{t("Sans carte bancaire")}</li>
+            </ul>
+            <p className="mailto">
+              {t("ou écrivez-nous à")}{" "}
+              <a href={contactHref(t("Pilote Aegis AI"))}>{CONTACT_EMAIL}</a>
+            </p>
           </div>
+          <p className="label how">{t("Comment se passe le pilote")}</p>
           <Timeline items={items} />
         </div>
       </div>
@@ -823,8 +828,8 @@ export default function LandingPage() {
           <Story />
           <Tour />
           <Transparency />
-          <Pilot />
           <Faq />
+          <Pilot />
         </main>
         <SiteFooter />
       </div>
