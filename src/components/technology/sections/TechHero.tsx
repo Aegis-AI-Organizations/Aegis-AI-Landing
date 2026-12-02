@@ -35,8 +35,9 @@ function SessionLine() {
         {steps.map(([name, detail], i) => (
           <li key={name} style={{ "--i": i } as React.CSSProperties}>
             <span className="session-dot" aria-hidden="true" />
+            <span className="session-n">{String(i + 1).padStart(2, "0")}</span>
             <b>{name}</b>
-            <span>{detail}</span>
+            <span className="session-detail">{detail}</span>
           </li>
         ))}
       </ol>
