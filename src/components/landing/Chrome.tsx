@@ -205,7 +205,7 @@ export function SiteFooter() {
     <footer className="foot">
       <div className="wrap">
         <div className="foot-grid">
-          <div style={{ display: "grid", gap: 14, alignContent: "start" }}>
+          <div className="foot-brand">
             <Link className="brand" href={home}>
               <Mark />
               AEGIS AI
