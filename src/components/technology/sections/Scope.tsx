@@ -1,14 +1,28 @@
 "use client";
 import { useLanguage } from "../../../i18n/Language";
+import { Term } from "../Term";
 import { Reveal, ScrollText } from "../../site/motion";
 
 export function Scope() {
   const { t } = useLanguage();
   const today = [
-    ["Kubernetes", t("Pods, services, namespaces et ingress")],
-    ["Docker", t("Conteneurs, ports et volumes")],
     [
-      "PostgreSQL · MySQL · MariaDB",
+      <Term key="k" id="kubernetes">
+        Kubernetes
+      </Term>,
+      t("Pods, services, namespaces et ingress"),
+    ],
+    [
+      <Term key="d" id="docker">
+        Docker
+      </Term>,
+      t("Conteneurs, ports et volumes"),
+    ],
+    [
+      <>
+        <Term id="postgresql">PostgreSQL</Term> · <Term id="mysql">MySQL</Term>{" "}
+        · <Term id="mariadb">MariaDB</Term>
+      </>,
       t("Le schéma en lecture seule, jamais le contenu"),
     ],
   ];
@@ -34,10 +48,10 @@ export function Scope() {
           <Reveal className="scope-col">
             <span className="label acc">{t("Aujourd'hui")}</span>
             <ul>
-              {today.map(([name, detail]) => (
-                <li key={name}>
+              {today.map(([name, detail], i) => (
+                <li key={i}>
                   <b>{name}</b>
-                  <span>{detail}</span>
+                  <span className="scope-detail">{detail}</span>
                 </li>
               ))}
             </ul>
@@ -47,7 +61,7 @@ export function Scope() {
             <ul>
               <li>
                 <b>{t("VM et Linux classiques")}</b>
-                <span>
+                <span className="scope-detail">
                   {t("La même découverte, hors Kubernetes et Docker.")}
                 </span>
               </li>

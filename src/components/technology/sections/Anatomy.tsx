@@ -1,5 +1,6 @@
 "use client";
 import { useLanguage } from "../../../i18n/Language";
+import { Term } from "../Term";
 import { Reveal, ScrollText } from "../../site/motion";
 
 /** L'anatomie d'un constat : un extrait de rapport et ses légendes. */
@@ -9,8 +10,12 @@ export function Anatomy() {
     {
       code: (
         <>
-          <span className="hl">{t("Injection SQL · api-users")}</span>
-          <span className="crit">CVSS 9.8</span>
+          <span className="hl">
+            <Term id="sqli">{t("Injection SQL")}</Term> · api-users
+          </span>
+          <span className="crit">
+            <Term id="cvss">CVSS</Term> 9.8
+          </span>
         </>
       ),
       title: t("Ce qui a été exploité"),
@@ -78,7 +83,6 @@ export function Anatomy() {
             <Reveal key={r.title} className="anat-row" delay={i * 0.08}>
               <div className="anat-left">
                 <div className="anat-code">{r.code}</div>
-                <span className="anat-lead" aria-hidden="true" />
               </div>
               <div className="anat-note">
                 <span className="anat-n">{String(i + 1).padStart(2, "0")}</span>

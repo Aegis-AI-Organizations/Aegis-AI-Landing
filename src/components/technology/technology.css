@@ -120,6 +120,60 @@
   max-width: 18ch;
 }
 
+/* Terme technique : souligné en pointillés, définition dans une bulle. */
+.lp .term {
+  position: relative;
+  display: inline;
+}
+.lp .term-word {
+  display: inline;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  letter-spacing: inherit;
+  cursor: help;
+  text-decoration: underline dotted;
+  text-decoration-color: color-mix(in oklch, currentColor 55%, transparent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+}
+.lp .term-word:focus-visible {
+  outline: 2px solid var(--accent-ink);
+  outline-offset: 2px;
+  border-radius: 3px;
+}
+.lp .term-tip {
+  position: absolute;
+  z-index: 30;
+  left: 50%;
+  bottom: calc(100% + 10px);
+  width: max-content;
+  max-width: min(300px, calc(100vw - 24px));
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--line-2);
+  border-radius: 10px;
+  background: var(--bg-2);
+  box-shadow: 0 16px 40px -12px oklch(0% 0 0 / 0.6);
+  font: 400 var(--fs-small) / 1.5 var(--ui);
+  letter-spacing: 0;
+  text-transform: none;
+  text-align: left;
+  white-space: normal;
+  color: var(--fg-2);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    opacity 0.15s,
+    visibility 0.15s;
+}
+.lp .term.open .term-tip {
+  opacity: 1;
+  visibility: visible;
+}
+
 /* L'anatomie d'un constat : l'extrait à gauche, les légendes à droite. */
 .lp .anatomy {
   margin: 0;
@@ -142,9 +196,12 @@
 .lp .anat-row + .anat-row {
   border-top: 1px dashed var(--line);
 }
+/* Un filet bleu devant chaque extrait, comme une citation de code dans un rapport. */
 .lp .anat-code {
   flex: none;
-  max-width: 75%;
+  max-width: 100%;
+  padding-left: var(--space-4);
+  border-left: 2px solid color-mix(in oklch, var(--accent) 70%, transparent);
   display: grid;
   gap: var(--space-1);
   font: 400 14px / 1.7 var(--mono);
@@ -170,14 +227,6 @@
 .lp .anat-code .ok {
   color: var(--success-ink);
 }
-/* Le trait part de la fin de l'extrait et rejoint la légende, à hauteur de la première ligne. */
-.lp .anat-lead {
-  flex: 1;
-  height: 1px;
-  margin-top: 0.75em;
-  margin-right: calc(-1 * var(--space-8) + var(--space-3));
-  background: linear-gradient(90deg, var(--line), var(--accent));
-}
 .lp .anat-note {
   display: grid;
   grid-template-columns: 28px 1fr;
@@ -189,7 +238,7 @@
 }
 .lp .anat-n {
   font: 500 var(--fs-label) / 1 var(--mono);
-  color: var(--accent);
+  color: var(--accent-ink);
 }
 .lp .anat-note p {
   grid-column: 2;
@@ -313,7 +362,7 @@
   font: 500 clamp(22px, 2.2vw, 30px) / 1.2 var(--display);
   letter-spacing: -0.02em;
 }
-.lp .scope-col span {
+.lp .scope-col .scope-detail {
   color: var(--muted);
 }
 .lp .scope-col.next b {
@@ -634,9 +683,6 @@
   }
   .lp .anat-code {
     max-width: none;
-  }
-  .lp .anat-lead {
-    display: none;
   }
   .lp .layer {
     grid-template-columns: 1fr;

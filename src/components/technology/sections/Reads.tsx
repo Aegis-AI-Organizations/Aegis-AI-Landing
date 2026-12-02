@@ -1,5 +1,6 @@
 "use client";
 import { useLanguage } from "../../../i18n/Language";
+import { Term } from "../Term";
 import { Reveal, ScrollText } from "../../site/motion";
 
 /** Ce que l'agent lit, et ce qu'il masque avant tout envoi. */
@@ -34,7 +35,10 @@ export function Reads() {
               {t(
                 "Les secrets sont masqués sur votre machine, avant de partir vers Aegis par un",
               )}{" "}
-              <strong>{t("canal mTLS sortant")}</strong>.
+              <strong>
+                {t("canal")} <Term id="mtls">mTLS</Term> {t("sortant")}
+              </strong>
+              .
             </p>
           </div>
         </div>
@@ -83,7 +87,13 @@ export function Reads() {
           <Reveal className="flow-col">
             <h3 className="h3">{t("Ce que l'agent lit")}</h3>
             <ul>
-              <li>{t("Pods, services, namespaces et ingress")}</li>
+              <li>
+                <>
+                  <Term id="pods">Pods</Term>, services,{" "}
+                  <Term id="namespaces">namespaces</Term> {t("et")}{" "}
+                  <Term id="ingress">ingress</Term>
+                </>
+              </li>
               <li>{t("Conteneurs, ports et volumes")}</li>
               <li>{t("Le schéma de vos bases : tables et colonnes")}</li>
             </ul>

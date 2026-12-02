@@ -1,6 +1,7 @@
 "use client";
 import { useState, type KeyboardEvent } from "react";
 import { useLanguage } from "../../../i18n/Language";
+import { Term } from "../Term";
 import { ScrollText } from "../../site/motion";
 
 const METHODS = [
@@ -25,9 +26,19 @@ export function Install() {
   const { t } = useLanguage();
   const [active, setActive] = useState(0);
   const notes = [
-    t("Un DaemonSet sur chaque nœud, installé par Helm."),
-    t("Un conteneur sans privilèges, au système de fichiers en lecture seule."),
-    t("Un service systemd isolé, sur une machine Linux."),
+    <>
+      {t("Un")} <Term id="daemonset">DaemonSet</Term>{" "}
+      {t("sur chaque nœud, installé par")} <Term id="helm">Helm</Term>.
+    </>,
+    <>
+      {t(
+        "Un conteneur sans privilèges, au système de fichiers en lecture seule.",
+      )}
+    </>,
+    <>
+      {t("Un service")} <Term id="systemd">systemd</Term>{" "}
+      {t("isolé, sur une machine Linux.")}
+    </>,
   ];
   const onKey = (e: KeyboardEvent, i: number) => {
     const d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;

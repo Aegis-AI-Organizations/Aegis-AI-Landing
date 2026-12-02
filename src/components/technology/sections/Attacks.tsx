@@ -1,5 +1,6 @@
 "use client";
 import { useLanguage } from "../../../i18n/Language";
+import { Term } from "../Term";
 import { Reveal, ScrollText } from "../../site/motion";
 
 /** Comment les attaques sont menées : trois rôles d'agents IA. */
@@ -39,9 +40,9 @@ export function Attacks() {
           <div className="side">
             <span className="label">{t("Les attaques")}</span>
             <p>
-              {t(
-                "Chaque agent a un rôle précis. Temporal enchaîne leurs étapes, gVisor isole chacune d'elles.",
-              )}
+              {t("Chaque agent a un rôle précis.")}{" "}
+              <Term id="temporal">Temporal</Term> {t("enchaîne leurs étapes,")}{" "}
+              <Term id="gvisor">gVisor</Term> {t("isole chacune d'elles.")}
             </p>
           </div>
         </div>

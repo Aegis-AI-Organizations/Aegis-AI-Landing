@@ -14,6 +14,8 @@ vi.mock("lenis", async () =>
   (await import("../home/test-utils")).lenisModule(),
 );
 
+import en from "../../i18n/en.json";
+import { DEFINITIONS } from "./Term";
 import TechnologyPage from "./TechnologyPage";
 
 setupLandingTestEnv();
@@ -49,7 +51,9 @@ describe("technology page", () => {
       "La validation",
     ])
       expect(anatomy.getByText(title)).toBeInTheDocument();
-    expect(anatomy.getByText("CVSS 9.8")).toBeInTheDocument();
+    expect(container.querySelector(".anat-code .crit")).toHaveTextContent(
+      /CVSS.*9\.8/,
+    );
     expect(anatomy.getByText("Exemple illustratif")).toBeInTheDocument();
     expect(
       screen.getByRole("link", {
@@ -79,7 +83,9 @@ describe("technology page", () => {
       "Clone isolé",
     ])
       expect(layers.getByText(label)).toBeInTheDocument();
-    expect(layers.getByText(/mTLS · Cilium/)).toBeInTheDocument();
+    expect(document.querySelector(".layers-edge")).toHaveTextContent(
+      /mTLS.*Cilium/,
+    );
   });
 
   it("states the supported scope honestly", () => {
@@ -154,6 +160,41 @@ describe("technology page", () => {
     expect(crew).toHaveLength(3);
     expect(crew[0]).toHaveTextContent("L'orchestrateur");
     expect(screen.getByText(/Jamais votre production\./)).toBeInTheDocument();
+  });
+
+  it("defines technical terms on demand", () => {
+    render(<TechnologyPage />);
+    const term = screen.getAllByRole("button", { name: "mTLS" })[0];
+    const tip = document.getElementById(
+      term.getAttribute("aria-describedby") as string,
+    ) as HTMLElement;
+    expect(tip).toHaveTextContent(/prouvent leur identité par certificat/);
+    expect(term).toHaveAttribute("aria-expanded", "false");
+    fireEvent.click(term);
+    expect(term).toHaveAttribute("aria-expanded", "true");
+    fireEvent.keyDown(term, { key: "Escape" });
+    expect(term).toHaveAttribute("aria-expanded", "false");
+    for (const id of [
+      "gvisor",
+      "temporal",
+      "cilium",
+      "helm",
+      "daemonset",
+      "systemd",
+      "cvss",
+      "sqli",
+    ])
+      expect(Object.keys(DEFINITIONS)).toContain(id);
+    expect(
+      document.querySelectorAll(".term-word").length,
+    ).toBeGreaterThanOrEqual(15);
+  });
+
+  it("translates every term definition", () => {
+    const missing = Object.values(DEFINITIONS).filter(
+      (fr) => !Object.hasOwn(en, fr),
+    );
+    expect(missing).toEqual([]);
   });
 
   it("ends on the pilot offer", () => {

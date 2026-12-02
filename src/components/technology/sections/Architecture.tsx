@@ -1,8 +1,10 @@
 "use client";
+import type { ReactNode } from "react";
 import { useLanguage } from "../../../i18n/Language";
+import { Term } from "../Term";
 import { Reveal, ScrollText } from "../../site/motion";
 
-type Layer = { name: string; tech: string; text: string };
+type Layer = { name: string; tech: ReactNode; text: string };
 
 /** L'architecture en couches, de chez vous jusqu'au clone. */
 export function Architecture() {
@@ -10,7 +12,12 @@ export function Architecture() {
   const you: Layer[] = [
     {
       name: t("Votre infrastructure"),
-      tech: "Kubernetes · Docker",
+      tech: (
+        <>
+          <Term id="kubernetes">Kubernetes</Term> ·{" "}
+          <Term id="docker">Docker</Term>
+        </>
+      ),
       text: t("Elle n'est jamais attaquée ni modifiée."),
     },
     {
@@ -22,14 +29,14 @@ export function Architecture() {
   const aegis: Layer[] = [
     {
       name: t("Orchestration Temporal"),
-      tech: "",
+      tech: <Term id="temporal">Temporal</Term>,
       text: t(
         "L'état de chaque analyse est sauvegardé en continu : après une panne, elle reprend là où elle s'est arrêtée.",
       ),
     },
     {
       name: t("Isolation gVisor"),
-      tech: "",
+      tech: <Term id="gvisor">gVisor</Term>,
       text: t(
         "Chaque attaque tourne dans son propre noyau en espace utilisateur. Rien n'atteint l'hôte.",
       ),
@@ -75,7 +82,8 @@ export function Architecture() {
           <div className="layers-edge">
             <span className="label acc">{t("Frontière")}</span>
             <span className="layers-edge-tech">
-              {t("Zero-trust de bout en bout")} · mTLS · Cilium
+              <Term id="zerotrust">{t("Zero-trust de bout en bout")}</Term> ·{" "}
+              <Term id="mtls">mTLS</Term> · <Term id="cilium">Cilium</Term>
             </span>
           </div>
           <span className="label acc layers-zone">
