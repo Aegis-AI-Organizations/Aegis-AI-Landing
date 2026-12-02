@@ -30,12 +30,14 @@
 ### Task 1: Correct and smooth the marquee
 
 **Files:**
+
 - Modify: `src/components/home/sections/Hero.tsx`
 - Modify: `src/components/home/styles/hero.css`
 - Modify: `src/components/home/hero.test.tsx`
 - Modify: `src/i18n/en.json`
 
 **Interfaces:**
+
 - Consumes: the CSS animation on `.marquee-track`
 - Produces: `useMarqueeSlowdown(section: RefObject<HTMLElement | null>): void`
 
