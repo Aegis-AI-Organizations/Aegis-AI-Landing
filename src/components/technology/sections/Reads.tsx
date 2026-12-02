@@ -12,7 +12,7 @@ export function Reads() {
       "DATABASE_URL",
       "postgres://app:",
       "S3cr3t",
-      "@db:5432/shop",
+      "@db/shop",
       "aegis-mock-secret",
     ],
     ["LOG_LEVEL", "info", "", "", null],
@@ -47,6 +47,7 @@ export function Reads() {
             <Reveal key={key} className="mask-row">
               <div className="mask-cell">
                 <span className="mask-k">{key}</span>
+                <span className="mask-tag">{t("Sur votre machine")}</span>
                 <div className="mask-val">
                   <code>
                     {pre}
@@ -56,8 +57,9 @@ export function Reads() {
                   <span className="mask-arrow" aria-hidden="true" />
                 </div>
               </div>
-              <div className="mask-cell">
+              <div className="mask-cell sent">
                 <span className="mask-k">{key}</span>
+                <span className="mask-tag acc">{t("Envoyé à Aegis")}</span>
                 <code>
                   {out === null ? (
                     <>

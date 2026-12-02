@@ -388,6 +388,9 @@
   letter-spacing: 0.04em;
   color: var(--faint);
 }
+.lp .mask-tag {
+  display: none;
+}
 .lp .mask-cell code {
   font: 400 15px / 1.6 var(--mono);
   color: var(--fg-2);
@@ -419,23 +422,24 @@
   font-size: var(--fs-label);
   color: var(--faint);
 }
-/* Le trait part de la fin de la valeur et rejoint la valeur envoyée, à la même hauteur. */
-.lp .mask-val {
-  display: flex;
-  align-items: center;
-  gap: var(--space-4);
+/* Mise en page en miroir : les valeurs d'origine s'alignent à droite contre l'axe,
+   les valeurs envoyées à gauche, et une flèche de longueur fixe occupe l'axe. */
+.lp .mask-row > .mask-cell:first-child,
+.lp .mask-head > .label:first-child {
+  justify-items: end;
+  text-align: right;
 }
 .lp .mask-val code {
-  flex: none;
-  max-width: 80%;
+  display: block;
 }
 .lp .mask-arrow {
-  flex: 1;
-  min-width: var(--space-6);
+  position: absolute;
+  /* rembourrage + nom de variable (12px × 1,4) + écart + demi-ligne de valeur (15px × 1,6 / 2) */
+  top: calc(var(--space-5) + 12px * 1.4 + var(--space-1) + 12px);
+  left: calc((100% - var(--space-8)) * 1.2 / 2.2 + var(--space-3));
+  width: calc(var(--space-8) - var(--space-3) * 2);
   height: 1px;
-  margin-right: calc(-1 * var(--space-8) + var(--space-3));
-  background: linear-gradient(90deg, var(--line), var(--accent));
-  position: relative;
+  background: linear-gradient(90deg, var(--line-2), var(--accent));
 }
 .lp .mask-arrow::after {
   content: "";
@@ -503,10 +507,12 @@
   border-top: 1px solid var(--line);
 }
 .lp .harmless b {
-  font: 500 clamp(20px, 1.9vw, 28px) / 1.2 var(--mono);
-  color: var(--fg);
+  font: 500 clamp(24px, 2.2vw, 32px) / 1.15 var(--mono);
+  letter-spacing: -0.02em;
+  color: var(--accent-ink);
 }
 .lp .harmless p {
+  font-size: var(--fs-small);
   color: var(--muted);
 }
 
@@ -592,6 +598,25 @@
   .lp .session.in::after {
     transform: scaleY(1);
   }
+  /* Sur mobile, le trait relie chaque point au suivant, sans dépasser. */
+  .lp .session::before,
+  .lp .session::after {
+    display: none;
+  }
+  .lp .session li:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    left: calc(-1 * var(--space-6) + 6px);
+    top: 14px;
+    width: 1px;
+    height: calc(100% + var(--space-5));
+    background: var(--line-2);
+    transition: background 0.4s;
+    transition-delay: calc(var(--i) * 0.4s);
+  }
+  .lp .session.in li:not(:last-child)::after {
+    background: var(--accent);
+  }
   .lp .session-dot {
     position: absolute;
     left: calc(-1 * var(--space-6));
@@ -623,9 +648,32 @@
   .lp .mask-row.mask-head {
     display: none;
   }
-  .lp .mask-cell + .mask-cell .mask-k::before {
-    content: "→ ";
-    color: var(--accent);
+  .lp .mask-row {
+    row-gap: var(--space-2);
+  }
+  .lp .mask-cell.sent .mask-k {
+    display: none;
+  }
+  .lp .mask-row > .mask-cell:first-child {
+    justify-items: start;
+    text-align: left;
+  }
+  .lp .mask-cell {
+    grid-template-columns: 1fr;
+  }
+  .lp .mask-tag {
+    display: block;
+    font: 500 var(--fs-label) / 1.4 var(--ui);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--faint);
+    margin-top: var(--space-2);
+  }
+  .lp .mask-tag.acc {
+    color: var(--accent-ink);
+  }
+  .lp .mask-cell code {
+    font-size: 13px;
   }
   .lp .mask-arrow {
     display: none;
