@@ -7,7 +7,8 @@ export function Scope() {
   return (
     <section className="sec">
       <div className="wrap">
-        <div className="head">
+        <div className="phead">
+          <span className="label">{t("Périmètre")}</span>
           <ScrollText
             className="h2 two-tone"
             parts={[
@@ -15,9 +16,6 @@ export function Scope() {
               { text: t("aujourd'hui."), tone: "em" },
             ]}
           />
-          <div className="side">
-            <span className="label">{t("Périmètre")}</span>
-          </div>
         </div>
         <dl className="scope">
           <div>

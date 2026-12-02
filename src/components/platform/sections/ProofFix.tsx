@@ -8,7 +8,8 @@ export function ProofFix() {
   return (
     <section className="sec proof">
       <div className="wrap">
-        <div className="head">
+        <div className="phead">
+          <span className="label">{t("La preuve et le correctif")}</span>
           <ScrollText
             className="h2 two-tone"
             parts={[
@@ -16,9 +17,6 @@ export function ProofFix() {
               { text: t("son correctif déjà testé."), tone: "em" },
             ]}
           />
-          <div className="side">
-            <span className="label">{t("La preuve et le correctif")}</span>
-          </div>
         </div>
         <div className="proof-steps">
           <Reveal as="figure" className="proof-step">

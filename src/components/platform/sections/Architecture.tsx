@@ -28,7 +28,8 @@ export function Architecture() {
   return (
     <section className="sec arch-sec">
       <div className="wrap">
-        <div className="head">
+        <div className="phead">
+          <span className="label">{t("Architecture")}</span>
           <ScrollText
             className="h2 two-tone"
             parts={[
@@ -36,9 +37,6 @@ export function Architecture() {
               { text: t("une isolation stricte."), tone: "em" },
             ]}
           />
-          <div className="side">
-            <span className="label">{t("Architecture")}</span>
-          </div>
         </div>
         <ol className="blocks">
           {blocks.map(([title, text], i) => (
