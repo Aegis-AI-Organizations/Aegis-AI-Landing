@@ -1316,7 +1316,7 @@ html.lenis body {
   }
   .lp .td-grid {
     grid-template-columns: minmax(0, 1fr);
-    gap: var(--space-5);
+    gap: var(--space-7);
   }
   .lp .td-grid .zones,
   .lp .td {
@@ -1331,14 +1331,17 @@ html.lenis body {
 }
 
 /* Schéma de la frontière de confiance */
-.lp .td-box {
+.lp .td-v {
   position: relative;
   width: 100%;
   max-width: 640px;
   margin: 0 auto;
-  aspect-ratio: 560 / 430;
 }
-.lp .td-box svg {
+.lp .td-v.tall {
+  display: none;
+  max-width: none;
+}
+.lp .td-v svg {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -1383,8 +1386,9 @@ html.lenis body {
   stroke: var(--line-3);
 }
 .lp .td-glint {
+  --fall: 48px;
   fill: var(--warn);
-  transform: translateY(48px);
+  transform: translateY(var(--fall));
 }
 .lp .td-up {
   fill: var(--accent-ink);
@@ -1411,6 +1415,31 @@ html.lenis body {
   white-space: normal;
   max-width: 38%;
   color: var(--muted);
+}
+/* Version portrait (écrans étroits) : formes plus grosses, textes ≥ 13px. */
+.lp .td-v.tall .td-up {
+  offset-path: path("M300 396 V240");
+}
+.lp .td-v.tall .td-t {
+  font-size: 12.5px;
+}
+.lp .td-v.tall .td-zone,
+.lp .td-v.tall .td-bword {
+  font-size: 13px;
+}
+.lp .td-v.tall .td-bword {
+  padding: 0 var(--space-2);
+}
+.lp .td-v.tall .td-t.wire {
+  max-width: 62%;
+}
+@media (max-width: 980px) {
+  .lp .td-v.wide {
+    display: none;
+  }
+  .lp .td-v.tall {
+    display: block;
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   .lp .td-up {
@@ -1490,12 +1519,12 @@ html.lenis body {
     opacity: 1;
   }
   30% {
-    transform: translateY(48px);
+    transform: translateY(var(--fall));
     opacity: 1;
   }
   38%,
   100% {
-    transform: translateY(48px);
+    transform: translateY(var(--fall));
     opacity: 0;
   }
 }

@@ -406,7 +406,10 @@ describe("landing", () => {
       "Agent Aegis",
       "noms · versions · connexions",
     ])
-      expect(d.getByText(label)).toBeInTheDocument();
+      // Deux variantes (paysage / portrait) sont rendues ; le CSS n'en affiche qu'une.
+      expect(d.getAllByText(label)).toHaveLength(2);
+    expect(section.querySelectorAll(".td-v")).toHaveLength(2);
+    expect(section.querySelectorAll(".td-v.tall .td-tile")).toHaveLength(12);
     for (const gone of ["Votre équipe", "preuve · correction", "Agents IA"])
       expect(s.queryByText(gone)).toBeNull();
     expect(section.querySelector(".rail, .step, .k")).toBeNull();
