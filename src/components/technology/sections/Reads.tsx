@@ -32,8 +32,9 @@ export function Reads() {
             <span className="label">{t("Ce que l'agent voit")}</span>
             <p>
               {t(
-                "Les secrets sont masqués sur votre machine, avant de partir vers Aegis par un canal mTLS sortant.",
-              )}
+                "Les secrets sont masqués sur votre machine, avant de partir vers Aegis par un",
+              )}{" "}
+              <strong>{t("canal mTLS sortant")}</strong>.
             </p>
           </div>
         </div>
@@ -46,13 +47,15 @@ export function Reads() {
             <Reveal key={key} className="mask-row">
               <div className="mask-cell">
                 <span className="mask-k">{key}</span>
-                <code>
-                  {pre}
-                  {secret && <mark className="mask-secret">{secret}</mark>}
-                  {post}
-                </code>
+                <div className="mask-val">
+                  <code>
+                    {pre}
+                    {secret && <mark className="mask-secret">{secret}</mark>}
+                    {post}
+                  </code>
+                  <span className="mask-arrow" aria-hidden="true" />
+                </div>
               </div>
-              <span className="mask-arrow" aria-hidden="true" />
               <div className="mask-cell">
                 <span className="mask-k">{key}</span>
                 <code>
@@ -86,11 +89,7 @@ export function Reads() {
           <Reveal className="flow-col" delay={0.06}>
             <h3 className="h3">{t("Ce qu'il masque avant l'envoi")}</h3>
             <ul>
-              <li>
-                {t(
-                  "Les variables dont le nom contient PASS, SECRET, TOKEN, KEY ou AUTH",
-                )}
-              </li>
+              <li>{t("Variables nommées PASS, SECRET, TOKEN, KEY ou AUTH")}</li>
               <li>{t("Les mots de passe dans les URL de connexion")}</li>
               <li>{t("Les secrets repérés dans les lignes de commande")}</li>
             </ul>

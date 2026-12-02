@@ -15,7 +15,7 @@ import { Scope } from "./sections/Scope";
 export default function TechnologyPage() {
   return (
     <SmoothScroll>
-      <div className="lp">
+      <div className="lp tech">
         <SiteNav page="technology" />
         <main>
           <TechHero />

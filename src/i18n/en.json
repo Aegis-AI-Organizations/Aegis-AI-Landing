@@ -531,14 +531,12 @@
   "Il lit la structure.": "It reads the structure.",
   "Il masque les secrets.": "It masks the secrets.",
   "Ce que l'agent voit": "What the agent sees",
-  "Les secrets sont masqués sur votre machine, avant de partir vers Aegis par un canal mTLS sortant.": "Secrets are masked on your machine, before leaving for Aegis over an outbound mTLS channel.",
   "Avant et après le masquage": "Before and after masking",
   "Sur votre machine": "On your machine",
   "Envoyé à Aegis": "Sent to Aegis",
   "Ce que l'agent lit": "What the agent reads",
   "Le schéma de vos bases : tables et colonnes": "Your database schema: tables and columns",
   "Ce qu'il masque avant l'envoi": "What it masks before sending",
-  "Les variables dont le nom contient PASS, SECRET, TOKEN, KEY ou AUTH": "Variables whose name contains PASS, SECRET, TOKEN, KEY or AUTH",
   "Les mots de passe dans les URL de connexion": "Passwords inside connection URLs",
   "Les secrets repérés dans les lignes de commande": "Secrets detected in command lines",
   "Il tourne sous un utilisateur sans droits d'administration.": "It runs as a user without administrator rights.",
@@ -562,5 +560,9 @@
   "Le clone isolé, détruit après chaque session. Jamais votre production.": "The isolated clone, destroyed after every session. Never your production.",
   "La même découverte, hors Kubernetes et Docker.": "The same discovery, beyond Kubernetes and Docker.",
   "Votre jeton de déploiement (ag_…) est généré dans la console Aegis, à l'ajout d'un agent. Sans lui, l'installation est refusée.": "Your deployment token (ag_…) is generated in the Aegis console when you add an agent. Without it, the installation is refused.",
-  "inchangé": "unchanged"
+  "inchangé": "unchanged",
+  "Les secrets sont masqués sur votre machine, avant de partir vers Aegis par un": "Secrets are masked on your machine, before leaving for Aegis over an",
+  "canal mTLS sortant": "outbound mTLS channel",
+  "Variables nommées PASS, SECRET, TOKEN, KEY ou AUTH": "Variables named PASS, SECRET, TOKEN, KEY or AUTH",
+  "Six étapes, de la lecture de votre infrastructure à la destruction du clone.": "Six steps, from reading your infrastructure to destroying the clone."
 }

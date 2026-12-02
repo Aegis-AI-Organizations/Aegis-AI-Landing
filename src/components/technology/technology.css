@@ -1,4 +1,15 @@
 /* Page Technologie : style de l'accueil, visuels propres. */
+/* Le texte d'en-tête à droite porte le message de la section : taille de chapeau, plus clair. */
+.lp.tech .head .side p {
+  font-size: var(--fs-lead);
+  line-height: 1.5;
+  color: var(--fg-2);
+  max-width: 40ch;
+}
+.lp.tech .head .side strong {
+  color: var(--fg);
+  font-weight: 500;
+}
 .lp .tech-hero {
   padding: 156px 0 var(--space-6);
 }
@@ -18,10 +29,28 @@
   max-width: 52ch;
 }
 
-/* La vie d'une session : une frise qui se remplit à l'entrée dans l'écran. */
+/* La vie d'une session : un titre centré, puis une frise centrée qui se remplit. */
+.lp .session-block {
+  margin-top: calc(var(--space-9) + var(--space-5));
+  padding-top: var(--space-8);
+  border-top: 1px solid var(--line);
+}
+.lp .session-head {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-3);
+  text-align: center;
+  margin-bottom: var(--space-8);
+}
+.lp .session-title {
+  max-width: 30ch;
+  font: 500 clamp(22px, 2.2vw, 30px) / 1.25 var(--display);
+  letter-spacing: -0.015em;
+  color: var(--fg);
+}
 .lp .session {
   list-style: none;
-  margin: calc(var(--space-9) + var(--space-5)) 0 var(--space-6);
+  margin: 0 0 var(--space-6);
   padding: 0;
   display: grid;
   grid-template-columns: repeat(6, 1fr);
@@ -31,8 +60,8 @@
 .lp .session::after {
   content: "";
   position: absolute;
-  left: 6px;
-  right: calc(100% / 6 - 6px);
+  left: calc(100% / 12);
+  right: calc(100% / 12);
   top: 6px;
   height: 1px;
   background: var(--line-2);
@@ -51,8 +80,9 @@
   display: grid;
   align-content: start;
   gap: var(--space-2);
-  justify-items: start;
-  padding-right: var(--space-4);
+  justify-items: center;
+  text-align: center;
+  padding: 0 var(--space-2);
 }
 .lp .session-dot {
   width: 13px;
@@ -389,14 +419,23 @@
   font-size: var(--fs-label);
   color: var(--faint);
 }
-/* La flèche occupe la gouttière entre les deux colonnes, à hauteur de la valeur. */
+/* Le trait part de la fin de la valeur et rejoint la valeur envoyée, à la même hauteur. */
+.lp .mask-val {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+.lp .mask-val code {
+  flex: none;
+  max-width: 80%;
+}
 .lp .mask-arrow {
-  position: absolute;
-  top: calc(var(--space-5) + 1.4em + 0.8em);
-  left: calc((100% - var(--space-8)) * 1.2 / 2.2 + var(--space-3));
-  width: calc(var(--space-8) - var(--space-3) * 2);
+  flex: 1;
+  min-width: var(--space-6);
   height: 1px;
-  background: linear-gradient(90deg, var(--line-2), var(--accent));
+  margin-right: calc(-1 * var(--space-8) + var(--space-3));
+  background: linear-gradient(90deg, var(--line), var(--accent));
+  position: relative;
 }
 .lp .mask-arrow::after {
   content: "";
@@ -411,9 +450,40 @@
   padding-top: var(--space-3);
   border-top: 1px dashed var(--line);
 }
+/* Les deux listes partagent les mêmes lignes : chaque puce s'aligne avec sa voisine. */
 .lp .mask-lists {
   grid-template-columns: 1.2fr 1fr;
-  gap: var(--space-8);
+  grid-template-rows: repeat(4, auto);
+  column-gap: var(--space-8);
+  row-gap: 0;
+}
+.lp .mask-lists .flow-col {
+  grid-row: span 4;
+  display: grid;
+  grid-template-rows: subgrid;
+  gap: 0;
+}
+.lp .mask-lists .flow-col h3 {
+  margin-bottom: var(--space-4);
+}
+.lp .mask-lists ul {
+  display: contents;
+}
+.lp .mask-lists li {
+  display: block;
+  position: relative;
+  padding: 0 0 var(--space-2) var(--space-5);
+  color: var(--muted);
+}
+.lp .mask-lists li::before {
+  content: "";
+  position: absolute;
+  left: 4px;
+  top: 0.7em;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--faint);
 }
 
 /* Un agent inoffensif : quatre faits. */
@@ -487,10 +557,22 @@
   .lp .tech-hero {
     padding-top: 128px;
   }
+  .lp .session-block {
+    margin-top: var(--space-8);
+    padding-top: var(--space-7);
+  }
+  .lp .session-head {
+    margin-bottom: var(--space-6);
+  }
+  .lp .session li {
+    justify-items: start;
+    text-align: left;
+    padding: 0;
+  }
   .lp .session {
     grid-template-columns: 1fr;
     gap: var(--space-5);
-    margin-top: var(--space-8);
+    margin-top: 0;
     margin-bottom: 0;
     padding-left: var(--space-6);
   }
@@ -541,7 +623,7 @@
   .lp .mask-row.mask-head {
     display: none;
   }
-  .lp .mask-cell + .mask-arrow + .mask-cell .mask-k::before {
+  .lp .mask-cell + .mask-cell .mask-k::before {
     content: "→ ";
     color: var(--accent);
   }
@@ -550,7 +632,12 @@
   }
   .lp .mask-lists {
     grid-template-columns: 1fr;
-    gap: var(--space-6);
+    grid-template-rows: none;
+    row-gap: var(--space-6);
+  }
+  .lp .mask-lists .flow-col {
+    grid-row: auto;
+    grid-template-rows: none;
   }
   .lp .harmless {
     grid-template-columns: 1fr 1fr;

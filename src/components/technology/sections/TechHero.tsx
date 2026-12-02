@@ -18,19 +18,29 @@ function SessionLine() {
     [t("Destruction"), t("après chaque session")],
   ];
   return (
-    <ol
-      ref={ref}
-      className={`session ${seen ? "in" : ""}`}
-      aria-label={t("La vie d'une session")}
-    >
-      {steps.map(([name, detail], i) => (
-        <li key={name} style={{ "--i": i } as React.CSSProperties}>
-          <span className="session-dot" aria-hidden="true" />
-          <b>{name}</b>
-          <span>{detail}</span>
-        </li>
-      ))}
-    </ol>
+    <div className="session-block">
+      <div className="session-head">
+        <span className="label acc">{t("La vie d'une session")}</span>
+        <h2 className="h3 session-title">
+          {t(
+            "Six étapes, de la lecture de votre infrastructure à la destruction du clone.",
+          )}
+        </h2>
+      </div>
+      <ol
+        ref={ref}
+        className={`session ${seen ? "in" : ""}`}
+        aria-label={t("La vie d'une session")}
+      >
+        {steps.map(([name, detail], i) => (
+          <li key={name} style={{ "--i": i } as React.CSSProperties}>
+            <span className="session-dot" aria-hidden="true" />
+            <b>{name}</b>
+            <span>{detail}</span>
+          </li>
+        ))}
+      </ol>
+    </div>
   );
 }
 
