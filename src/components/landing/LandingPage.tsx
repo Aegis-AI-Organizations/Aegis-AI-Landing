@@ -629,47 +629,8 @@ function Transparency() {
 }
 
 /* ---------- Pilote + FAQ + CTA ---------- */
-/** Frise numérotée : chaque étape apparaît une seule fois à l'entrée dans l'écran. */
-function Timeline({ items }: { items: string[][] }) {
-  return (
-    <div className="steps">
-      <span className="rail" aria-hidden="true" />
-      {items.map(([k, title, text], i) => (
-        <Reveal key={title} className="step quick" delay={i * 0.08}>
-          <span className="k">{i + 1}</span>
-          <span className="src">{k}</span>
-          <h3 className="h3">{title}</h3>
-          <p>{text}</p>
-        </Reveal>
-      ))}
-    </div>
-  );
-}
-
 function Pilot() {
   const { locale, t } = useLanguage();
-  const items = [
-    [
-      t("Jour 1 · 2 h"),
-      t("Vous installez Aegis"),
-      t("Une installation guidée, sans rien changer à votre production."),
-    ],
-    [
-      t("Jour 1 · 30 min"),
-      t("La copie est prête"),
-      t("Aegis reproduit votre infrastructure et lance les premiers tests."),
-    ],
-    [
-      t("Jour 1"),
-      t("Vos premières failles"),
-      t("Avec la preuve et la correction, dans votre console."),
-    ],
-    [
-      t("Jours 2 à 90"),
-      t("Vous gardez tout"),
-      t("Le pilote est gratuit. Les rapports restent à vous."),
-    ],
-  ];
   return (
     <section className="sec pilot-sec">
       <div className="wrap">
@@ -703,8 +664,6 @@ function Pilot() {
               <a href={contactHref(t("Pilote Aegis AI"))}>{CONTACT_EMAIL}</a>
             </p>
           </div>
-          <p className="label how">{t("Comment se passe le pilote")}</p>
-          <Timeline items={items} />
         </div>
       </div>
     </section>

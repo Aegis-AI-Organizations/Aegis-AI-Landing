@@ -322,18 +322,6 @@
   "Offensif sur la copie.": "Offensive on the copy.",
   "Sécurité": "Security",
   "Découvrir la plateforme": "Explore the platform",
-  "Jour 1 · 2 h": "Day 1 · 2 h",
-  "Vous installez Aegis": "You install Aegis",
-  "Une installation guidée, sans rien changer à votre production.": "A guided setup, without changing anything in production.",
-  "Jour 1 · 30 min": "Day 1 · 30 min",
-  "La copie est prête": "The copy is ready",
-  "Aegis reproduit votre infrastructure et lance les premiers tests.": "Aegis reproduces your infrastructure and runs the first tests.",
-  "Jour 1": "Day 1",
-  "Vos premières failles": "Your first vulnerabilities",
-  "Avec la preuve et la correction, dans votre console.": "With proof and the fix, in your console.",
-  "Jours 2 à 90": "Days 2 to 90",
-  "Vous gardez tout": "You keep everything",
-  "Le pilote est gratuit. Les rapports restent à vous.": "The pilot is free. The reports are yours to keep.",
   "Vos premières failles,": "Your first vulnerabilities,",
   "le jour même.": "the same day.",
   "Programme pilote · 3 places": "Pilot program · 3 spots",
@@ -463,6 +451,5 @@
   "90 jours gratuits": "90 free days",
   "Sans engagement": "No commitment",
   "Sans carte bancaire": "No credit card",
-  "ou écrivez-nous à": "or write to us at",
-  "Comment se passe le pilote": "How the pilot works"
+  "ou écrivez-nous à": "or write to us at"
 }

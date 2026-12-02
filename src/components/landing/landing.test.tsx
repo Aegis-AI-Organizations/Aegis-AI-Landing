@@ -517,7 +517,9 @@ describe("landing", () => {
     const offer = within(pilot);
     expect(offer.getByText("Programme pilote · 3 places")).toBeInTheDocument();
     expect(offer.getByText("Vos rapports restent à vous.")).toBeInTheDocument();
-    expect(offer.getByText("Comment se passe le pilote")).toBeInTheDocument();
+    expect(offer.queryByText("Comment se passe le pilote")).toBeNull();
+    expect(offer.queryByText("Vous installez Aegis")).toBeNull();
+    expect(pilot.querySelector(".steps, .step, .rail")).toBeNull();
     for (const item of [
       "90 jours gratuits",
       "Sans engagement",
@@ -549,27 +551,6 @@ describe("landing", () => {
     expect(
       faq.compareDocumentPosition(pilot) & Node.DOCUMENT_POSITION_FOLLOWING,
     ).toBeTruthy();
-  });
-
-  it("shows every pilot step without scroll-linked motion", () => {
-    const { container } = render(<LandingPage />);
-    expect(container.querySelectorAll("#pilote .step")).toHaveLength(4);
-    expect(
-      triggers.find(
-        (c) => c.trigger instanceof Element && c.trigger.closest("#pilote"),
-      ),
-    ).toBeUndefined();
-  });
-
-  it("never leaves a timeline hidden with reduced motion", () => {
-    window.matchMedia = ((query: string) => ({
-      matches:
-        query.includes("min-width") ||
-        query.includes("prefers-reduced-motion: reduce"),
-    })) as never;
-    const { container } = render(<LandingPage />);
-    expect(container.querySelectorAll("#securite .zone li")).toHaveLength(4);
-    expect(container.querySelectorAll("#pilote .step")).toHaveLength(4);
   });
 
   it("lets English visitors write to the team about a pilot", () => {
