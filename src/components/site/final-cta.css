@@ -1,0 +1,76 @@
+/* Appel à l'action */
+.lp .cta {
+  display: grid;
+  grid-template-columns: 1.3fr 0.7fr;
+  gap: 48px;
+  align-items: center;
+  padding: 72px 64px;
+}
+.lp .cta-copy {
+  display: grid;
+  gap: 20px;
+  justify-items: start;
+}
+.lp .orb {
+  justify-self: center;
+  width: 220px;
+  height: 220px;
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+.lp .orb::before {
+  content: "";
+  position: absolute;
+  inset: -80px;
+  border-radius: 50%;
+  background: radial-gradient(
+    closest-side,
+    oklch(94% 0.008 250 / 0.06),
+    transparent
+  );
+}
+.lp .orb svg {
+  position: relative;
+  z-index: 2;
+  filter: drop-shadow(0 0 24px oklch(56% 0.22 265 / 0.55));
+}
+.lp .orb .ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1px dashed var(--line-3);
+  animation: lp-rot 40s linear infinite;
+}
+.lp .orb .ring.r2 {
+  inset: 24px;
+  border-style: solid;
+  border-color: var(--line-2);
+  animation-duration: 26s;
+  animation-direction: reverse;
+}
+.lp .orb .ring.r2::after {
+  content: "";
+  position: absolute;
+  top: -3px;
+  left: 50%;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--fg);
+  box-shadow: 0 0 10px 2px oklch(94% 0.008 250 / 0.6);
+}
+@keyframes lp-rot {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (max-width: 860px) {
+  .lp .cta {
+    grid-template-columns: 1fr;
+    padding: 48px 24px;
+  }
+  .lp .orb {
+    display: none;
+  }
+}

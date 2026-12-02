@@ -1,0 +1,81 @@
+/* FAQ */
+.lp .faq-wrap {
+  display: grid;
+  grid-template-columns: 0.8fr 1.2fr;
+  gap: 72px;
+}
+.lp .faq-side {
+  display: grid;
+  gap: 16px;
+  align-content: start;
+  position: sticky;
+  top: 120px;
+}
+.lp .qa {
+  border-bottom: 1px solid var(--line);
+}
+.lp .qa button {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  padding: 24px 0;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  text-align: left;
+  color: var(--fg);
+  font: 500 16.5px/1.4 var(--ui);
+  letter-spacing: -0.012em;
+}
+.lp .qa .ic {
+  width: 20px;
+  height: 20px;
+  position: relative;
+  flex: none;
+  color: var(--muted);
+}
+.lp .qa .ic::before,
+.lp .qa .ic::after {
+  content: "";
+  position: absolute;
+  left: 4px;
+  right: 4px;
+  top: 9.25px;
+  height: 1.5px;
+  background: currentColor;
+  border-radius: 2px;
+  transition: transform 0.4s var(--out);
+}
+.lp .qa .ic::after {
+  transform: rotate(90deg);
+}
+.lp .qa.open .ic::after {
+  transform: rotate(0);
+}
+.lp .qa .ans {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.5s var(--out);
+}
+.lp .qa.open .ans {
+  grid-template-rows: 1fr;
+}
+.lp .qa .ans > div {
+  overflow: hidden;
+}
+.lp .qa .ans p {
+  padding: 0 0 24px;
+  color: var(--muted);
+  max-width: 62ch;
+}
+@media (max-width: 860px) {
+  .lp .faq-wrap {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+  .lp .faq-side {
+    position: static;
+  }
+}

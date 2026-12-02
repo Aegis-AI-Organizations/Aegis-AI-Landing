@@ -16,7 +16,7 @@ Open http://localhost:3001/fr or http://localhost:3001/en. The root redirects to
 ## Structure
 
 - `src/app/[lang]`: localized routes, document language and metadata.
-- `src/components`: landing content and interactive dashboard preview.
+- `src/components`: UI grouped by responsibility (`site` shared chrome and motion, `home`, `platform`, `apply`, `blog`, `pricing`, `cms`, `analytics`).
 - `src/hooks/useLandingMotion.ts`: scoped GSAP timelines and cleanup.
 - `src/i18n`: language context and English translations of French source strings.
 - `src/app/globals.css`: responsive styles and reduced-motion alternatives.
