@@ -1,0 +1,153 @@
+import {
+  act,
+  cleanup,
+  fireEvent,
+  render,
+  screen,
+  within,
+} from "@testing-library/react";
+import { describe, expect, it, vi } from "vitest";
+import { LanguageProvider } from "../../i18n/Language";
+import {
+  advance,
+  triggerFor,
+  triggers,
+  setupLandingTestEnv,
+} from "./test-utils";
+
+vi.mock("gsap", async () => (await import("./test-utils")).gsapModule());
+vi.mock("gsap/ScrollTrigger", async () =>
+  (await import("./test-utils")).scrollTriggerModule(),
+);
+vi.mock("next/navigation", async () =>
+  (await import("./test-utils")).navigationModule(),
+);
+vi.mock("lenis", async () => (await import("./test-utils")).lenisModule());
+
+import LandingPage from "./LandingPage";
+
+setupLandingTestEnv();
+
+describe("hero", () => {
+  it("sells the product in plain language and links to the pilot", () => {
+    render(<LandingPage />);
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
+      /Attaquez le clone\.\s*Jamais la production\./,
+    );
+    expect(
+      screen.getAllByRole("link", { name: /Démarrer un pilote/ })[0],
+    ).toHaveAttribute("href", "/fr/candidature/pilot");
+    expect(
+      screen.getAllByRole("link", { name: "Plateforme" })[0],
+    ).toHaveAttribute("href", "/fr/plateforme");
+    expect(screen.getByRole("link", { name: "English" })).toHaveAttribute(
+      "href",
+      "/en",
+    );
+    expect(screen.queryByText(/CVSS/)).not.toBeInTheDocument();
+  });
+
+  it("presents a centered hero with one primary action", () => {
+    const { container } = render(<LandingPage />);
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
+      /Attaquez le clone\.\s*Jamais la production\./,
+    );
+    expect(
+      screen.getByText(
+        "Des agents IA testent en continu une copie isolée de votre infrastructure, et vous livrent la correction.",
+      ),
+    ).toBeInTheDocument();
+    const hero = within(container.querySelector(".hero") as HTMLElement);
+    const pilots = hero.getAllByRole("link", { name: /Démarrer un pilote/ });
+    expect(pilots).toHaveLength(1);
+    expect(pilots[0]).toHaveAttribute("href", "/fr/candidature/pilot");
+    expect(hero.getByRole("link", { name: "Voir la console" })).toHaveAttribute(
+      "href",
+      "/fr#console",
+    );
+    expect(container.querySelector(".hero .anno")).toBeNull();
+    expect(container.querySelector(".hero-kpis")).toBeNull();
+  });
+
+  it("animates the hero prism through search, finding and fix", () => {
+    const { container } = render(<LandingPage />);
+    advance(3300);
+    expect(
+      container.querySelector(".hero .plate.clone .tile.crit"),
+    ).toBeInTheDocument();
+    advance(2500);
+    expect(
+      container.querySelector(".hero .plate.clone .tile.fixed"),
+    ).toBeInTheDocument();
+  });
+
+  it("starts splitting the prism as the hero scrolls away", () => {
+    const { container } = render(<LandingPage />);
+    act(() => triggerFor(".hero").onUpdate?.({ progress: 1 }));
+    const scene = container.querySelector(".hero .scene") as HTMLElement;
+    expect(scene.style.getPropertyValue("--lift")).toBe("240px");
+  });
+
+  it("keeps the hero still on small screens and with reduced motion", () => {
+    const heroTrigger = () =>
+      triggers.find(
+        (c) => c.trigger instanceof Element && c.trigger.matches(".hero"),
+      );
+    window.matchMedia = ((query: string) => ({
+      matches: query.includes("pointer: fine"),
+    })) as never;
+    render(<LandingPage />);
+    expect(heroTrigger()).toBeUndefined();
+    cleanup();
+    triggers.length = 0;
+    window.matchMedia = ((query: string) => ({
+      matches:
+        query.includes("min-width") ||
+        query.includes("prefers-reduced-motion: reduce"),
+    })) as never;
+    render(<LandingPage />);
+    expect(heroTrigger()).toBeUndefined();
+  });
+
+  it("keeps the prism under attack and reacts to the pointer and scroll", () => {
+    const { container } = render(<LandingPage />);
+    advance(2000);
+    expect(container.querySelectorAll(".hero .plate.clone .tile").length).toBe(
+      9,
+    );
+    const cta = within(
+      container.querySelector(".hero") as HTMLElement,
+    ).getByRole("link", { name: /Démarrer un pilote/ });
+    const move = (el: Element, x: number, y: number) =>
+      el.dispatchEvent(
+        new MouseEvent("pointermove", {
+          clientX: x,
+          clientY: y,
+          bubbles: true,
+        }),
+      );
+    move(cta, 10, 10);
+    expect(cta.style.transform).toContain("translate");
+    fireEvent.pointerLeave(cta);
+    act(() => {
+      window.scrollY = 400;
+      window.dispatchEvent(new Event("scroll"));
+    });
+    advance(200);
+    expect(container.querySelector(".hdr.scrolled")).toBeInTheDocument();
+  });
+
+  it("renders the English landing", () => {
+    render(
+      <LanguageProvider locale="en">
+        <LandingPage />
+      </LanguageProvider>,
+    );
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
+      /Attack the clone\.\s*Never production\./,
+    );
+    expect(
+      screen.getAllByRole("link", { name: "Platform" })[0],
+    ).toHaveAttribute("href", "/en/plateforme");
+  });
+});
