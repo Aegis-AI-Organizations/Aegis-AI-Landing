@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type RefObject } from "react";
 import { useLanguage } from "../../../i18n/Language";
 import { PilotButton } from "../../site/Chrome";
 import {
@@ -10,24 +10,51 @@ import {
 } from "../../site/motion";
 import { PrismScene, type TileState } from "../PrismScene";
 
-const TECHS = [
-  "Kubernetes",
-  "Helm",
-  "Terraform",
-  "GitHub Actions",
-  "GitLab CI",
-  "Argo CD",
-  "PostgreSQL",
-  "AWS",
-  "Google Cloud",
-  "Azure",
-];
+const TECHS = ["Kubernetes", "Docker", "PostgreSQL", "MySQL", "MariaDB"];
+
+const SLOW_RATE = 0.2;
+const EASE_MS = 500;
+
+/* Ralentit le bandeau au survol (jamais jusqu'à l'arrêt) et le relance en douceur. */
+function useMarqueeSlowdown(section: RefObject<HTMLElement | null>) {
+  useEffect(() => {
+    const root = section.current;
+    const marquee = root?.querySelector<HTMLElement>(".marquee");
+    const track = marquee?.querySelector<HTMLElement>(".marquee-track");
+    if (!marquee || !track || prefersReducedMotion()) return;
+    const anim = track.getAnimations?.()[0];
+    if (!anim || typeof anim.updatePlaybackRate !== "function") return;
+    let frame = 0;
+    const ease = (to: number) => {
+      cancelAnimationFrame(frame);
+      const from = anim.playbackRate;
+      const start = performance.now();
+      const step = (now: number) => {
+        const p = Math.min(1, (now - start) / EASE_MS);
+        const eased = 1 - Math.pow(1 - p, 3);
+        anim.updatePlaybackRate(from + (to - from) * eased);
+        if (p < 1) frame = requestAnimationFrame(step);
+      };
+      frame = requestAnimationFrame(step);
+    };
+    const enter = () => ease(SLOW_RATE);
+    const leave = () => ease(1);
+    marquee.addEventListener("pointerenter", enter);
+    marquee.addEventListener("pointerleave", leave);
+    return () => {
+      cancelAnimationFrame(frame);
+      marquee.removeEventListener("pointerenter", enter);
+      marquee.removeEventListener("pointerleave", leave);
+    };
+  }, [section]);
+}
 
 export function Hero() {
   const { locale, t } = useLanguage();
   const section = useRef<HTMLElement>(null);
   const scene = useRef<HTMLDivElement>(null);
   const [phase, setPhase] = useState<0 | 1 | 2>(0);
+  useMarqueeSlowdown(section);
   useEffect(() => {
     if (prefersReducedMotion()) return;
     const durations = [3200, 2400, 2600];
@@ -95,16 +122,16 @@ export function Hero() {
         <PrismScene ref={scene} attackEvery={520} states={states} />
       </Reveal>
       <div className="wrap stack hero-tools">
-        <p className="small">
-          {t("Fonctionne avec les outils que vous utilisez déjà")}
-        </p>
+        <p className="small">{t("Périmètre pris en charge aujourd’hui")}</p>
         <div className="marquee" aria-hidden="true">
           <div className="marquee-track">
-            {[...TECHS, ...TECHS].map((name, i) => (
-              <span className="tech" key={`${name}-${i}`}>
-                {name}
-              </span>
-            ))}
+            {Array.from({ length: 8 }, () => TECHS)
+              .flat()
+              .map((name, i) => (
+                <span className="tech" key={`${name}-${i}`}>
+                  {name}
+                </span>
+              ))}
           </div>
         </div>
       </div>

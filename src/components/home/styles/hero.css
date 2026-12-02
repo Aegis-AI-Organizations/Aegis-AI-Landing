@@ -311,16 +311,17 @@
 }
 .lp .marquee-track {
   display: flex;
-  gap: 64px;
   width: max-content;
-  animation: lp-mq 40s linear infinite;
+  animation: lp-mq 20s linear infinite;
 }
-.lp .marquee:hover .marquee-track {
-  animation-play-state: paused;
+@media (prefers-reduced-motion: reduce) {
+  .lp .marquee-track {
+    animation: none;
+  }
 }
 @keyframes lp-mq {
   to {
-    transform: translateX(-50%);
+    transform: translateX(-12.5%);
   }
 }
 .lp .tech {
@@ -328,6 +329,7 @@
   opacity: 0.75;
   font: 500 var(--fs-small) / 1 var(--display);
   white-space: nowrap;
+  padding-right: 64px;
   transition: color 0.2s;
 }
 .lp .tech:hover {

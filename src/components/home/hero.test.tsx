@@ -29,6 +29,45 @@ import LandingPage from "./LandingPage";
 setupLandingTestEnv();
 
 describe("hero", () => {
+  it("lists only the stack Aegis supports today", () => {
+    const { container } = render(<LandingPage />);
+    expect(
+      screen.getByText("Périmètre pris en charge aujourd’hui"),
+    ).toBeTruthy();
+    const names = Array.from(container.querySelectorAll(".marquee .tech")).map(
+      (n) => n.textContent,
+    );
+    for (const n of ["Kubernetes", "Docker", "PostgreSQL", "MySQL", "MariaDB"])
+      expect(names.filter((x) => x === n)).toHaveLength(8);
+    expect(names).toHaveLength(40);
+    expect(names).not.toContain("Terraform");
+  });
+
+  it("slows the marquee on hover without stopping it", () => {
+    const rates: number[] = [];
+    const anim = {
+      playbackRate: 1,
+      updatePlaybackRate: (r: number) => {
+        anim.playbackRate = r;
+        rates.push(r);
+      },
+    };
+    HTMLElement.prototype.getAnimations = (() => [anim]) as never;
+    const { container } = render(<LandingPage />);
+    const marquee = container.querySelector(".marquee")!;
+    fireEvent.pointerEnter(marquee);
+    act(() => void vi.advanceTimersByTime(250));
+    expect(anim.playbackRate).toBeGreaterThan(0.2);
+    expect(anim.playbackRate).toBeLessThan(1);
+    act(() => void vi.advanceTimersByTime(400));
+    expect(anim.playbackRate).toBeCloseTo(0.2);
+    expect(Math.min(...rates)).toBeGreaterThan(0);
+    fireEvent.pointerLeave(marquee);
+    act(() => void vi.advanceTimersByTime(600));
+    expect(anim.playbackRate).toBeCloseTo(1);
+    delete (HTMLElement.prototype as { getAnimations?: unknown }).getAnimations;
+  });
+
   it("sells the product in plain language and links to the pilot", () => {
     render(<LandingPage />);
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
