@@ -18,6 +18,7 @@ const triggers = vi.hoisted(() => [] as TriggerConfig[]);
 const triggerFor = (sel: string) =>
   triggers.find((c) => c.trigger instanceof Element && c.trigger.matches(sel))!;
 const lenisScroll = vi.hoisted(() => vi.fn());
+const route = vi.hoisted(() => ({ pathname: "/fr" }));
 
 vi.mock("gsap", () => ({
   default: {
@@ -35,6 +36,7 @@ vi.mock("gsap/ScrollTrigger", () => ({
     }),
   },
 }));
+vi.mock("next/navigation", () => ({ usePathname: () => route.pathname }));
 vi.mock("lenis", () => ({
   default: class {
     on = vi.fn();
@@ -57,6 +59,8 @@ const advance = (ms: number) => {
 
 beforeEach(() => {
   triggers.length = 0;
+  route.pathname = "/fr";
+  window.history.replaceState(null, "", "/fr");
   // Contexte 2D factice : chaque méthode est un no-op, chaque propriété est mémorisée.
   const ctx = new Proxy({} as Record<string | symbol, unknown>, {
     get: (target, key) => (key in target ? target[key] : () => undefined),
@@ -436,6 +440,43 @@ describe("landing", () => {
       s.getByRole("link", { name: /Découvrir la plateforme/ }),
     ).toHaveAttribute("href", "/fr/plateforme");
     expect(screen.queryByText(/Ce qui sort de chez vous/)).toBeNull();
+  });
+
+  it.each([
+    ["header", () => screen.getByRole("link", { name: "Aegis AI — accueil" })],
+    [
+      "footer",
+      () =>
+        within(document.querySelector(".foot") as HTMLElement).getByRole(
+          "link",
+          { name: /AEGIS AI/ },
+        ),
+    ],
+  ])(
+    "takes the %s logo back to the top of the home page without a hash",
+    (_name, getLogo) => {
+      window.history.replaceState(null, "", "/fr#fonctionnement");
+      render(<LandingPage />);
+      lenisScroll.mockClear();
+      const notPrevented = fireEvent.click(getLogo());
+      expect(notPrevented).toBe(false);
+      expect(lenisScroll).toHaveBeenCalledWith(
+        0,
+        expect.objectContaining({ offset: 0 }),
+      );
+      expect(window.location.hash).toBe("");
+    },
+  );
+
+  it("lets the logo navigate normally from another page", () => {
+    route.pathname = "/fr/plateforme";
+    render(<LandingPage />);
+    lenisScroll.mockClear();
+    const notPrevented = fireEvent.click(
+      screen.getByRole("link", { name: "Aegis AI — accueil" }),
+    );
+    expect(notPrevented).toBe(true);
+    expect(lenisScroll).not.toHaveBeenCalled();
   });
 
   it("opens one FAQ answer at a time", () => {

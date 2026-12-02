@@ -53,10 +53,11 @@ export function SmoothScroll({ children }: { children: ReactNode }) {
 /** Fait défiler jusqu'à une position, avec Lenis s'il est actif. */
 export function useScrollTo() {
   const lenis = useContext(LenisContext);
-  return (target: number | string, onComplete?: () => void) => {
+  // `offset` : -68 laisse la place à l'en-tête fixe ; 0 pour remonter tout en haut.
+  return (target: number | string, onComplete?: () => void, offset = -68) => {
     const instance = lenis?.current;
     if (instance) {
-      instance.scrollTo(target, { offset: -68, onComplete });
+      instance.scrollTo(target, { offset, onComplete });
       return;
     }
     if (typeof target === "number") window.scrollTo({ top: target });

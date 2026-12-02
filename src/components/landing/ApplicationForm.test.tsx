@@ -9,7 +9,11 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { LanguageProvider } from "../../i18n/Language";
 import ApplicationForm from "./ApplicationForm";
 
-vi.mock("./motion", () => ({ useMagnetic: () => ({ current: null }) }));
+vi.mock("./motion", () => ({
+  useMagnetic: () => ({ current: null }),
+  useScrollTo: () => () => {},
+}));
+vi.mock("next/navigation", () => ({ usePathname: () => "/fr/candidature" }));
 vi.mock("@/lib/attribution", async (original) => ({
   ...(await original<Record<string, unknown>>()),
   attributionFieldsForSubmission: () => ({ utm_source: "linkedin" }),

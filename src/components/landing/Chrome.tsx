@@ -1,9 +1,10 @@
 "use client";
-import { useEffect, useId, useState } from "react";
+import { useEffect, useId, useState, type MouseEvent } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { ArrowRight, Menu, X } from "lucide-react";
 import { useLanguage } from "../../i18n/Language";
-import { useMagnetic } from "./motion";
+import { useMagnetic, useScrollTo } from "./motion";
 import {
   appendAttributionToUrl,
   captureSessionAttribution,
@@ -93,6 +94,27 @@ const PAGE_PATHS = {
 
 export type SitePage = keyof typeof PAGE_PATHS;
 
+/**
+ * Clic sur le logo : depuis une autre page, la navigation normale s'applique. Sur
+ * l'accueil, Next ne fait rien (même URL) et Lenis bloque le défilement natif : on
+ * retire le hash et on remonte nous-mêmes tout en haut.
+ */
+function useHomeClick(onNavigate?: () => void) {
+  const { locale } = useLanguage();
+  const pathname = usePathname();
+  const scrollTo = useScrollTo();
+  const home = `/${locale}`;
+  return (e: MouseEvent<HTMLAnchorElement>) => {
+    onNavigate?.();
+    if (pathname !== home) return;
+    if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey)
+      return;
+    e.preventDefault();
+    if (window.location.hash) window.history.replaceState(null, "", home);
+    scrollTo(0, undefined, 0);
+  };
+}
+
 export function SiteNav({
   page,
   pathOverride,
@@ -111,6 +133,7 @@ export function SiteNav({
   }, []);
   const home = `/${locale}`;
   const close = () => setOpen(false);
+  const onLogo = useHomeClick(close);
   const path = pathOverride ?? PAGE_PATHS[page];
   const current = (p: SitePage) => (page === p ? "page" : undefined);
   return (
@@ -120,6 +143,7 @@ export function SiteNav({
           className="brand"
           href={home}
           aria-label={t("Aegis AI — accueil")}
+          onClick={onLogo}
         >
           <Mark />
           AEGIS AI
@@ -201,12 +225,13 @@ export function SiteNav({
 export function SiteFooter() {
   const { locale, t } = useLanguage();
   const home = `/${locale}`;
+  const onLogo = useHomeClick();
   return (
     <footer className="foot">
       <div className="wrap">
         <div className="foot-grid">
           <div className="foot-brand">
-            <Link className="brand" href={home}>
+            <Link className="brand" href={home} onClick={onLogo}>
               <Mark />
               AEGIS AI
             </Link>
