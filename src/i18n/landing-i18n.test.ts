@@ -4,18 +4,27 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import en from "./en.json";
 
-const LANDING_DIR = join(__dirname, "../components/landing");
+const COMPONENTS_DIR = join(__dirname, "../components");
+const SITE_DIRS = ["home", "site", "platform", "apply"];
 const T_CALL = /\bt\(\s*"((?:[^"\\]|\\.)*)"\s*,?\s*\)/g;
 
 /** Toutes les chaînes littérales passées à t() dans les composants de la landing. */
+const sourceFiles = (dir: string): string[] =>
+  readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
+    const path = join(dir, entry.name);
+    if (entry.isDirectory()) return sourceFiles(path);
+    return entry.name.endsWith(".tsx") && !entry.name.includes(".test.")
+      ? [path]
+      : [];
+  });
+
 const landingKeys = () =>
-  readdirSync(LANDING_DIR)
-    .filter((file) => file.endsWith(".tsx") && !file.includes(".test."))
-    .flatMap((file) =>
-      [...readFileSync(join(LANDING_DIR, file), "utf8").matchAll(T_CALL)].map(
+  SITE_DIRS.flatMap((dir) => sourceFiles(join(COMPONENTS_DIR, dir))).flatMap(
+    (file) =>
+      [...readFileSync(file, "utf8").matchAll(T_CALL)].map(
         (match) => JSON.parse(`"${match[1]}"`) as string,
       ),
-    );
+  );
 
 describe("landing i18n", () => {
   it("translates every French string passed to t()", () => {

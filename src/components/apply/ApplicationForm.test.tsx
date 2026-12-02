@@ -9,7 +9,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { LanguageProvider } from "../../i18n/Language";
 import ApplicationForm from "./ApplicationForm";
 
-vi.mock("./motion", () => ({
+vi.mock("../site/motion", () => ({
   useMagnetic: () => ({ current: null }),
   useScrollTo: () => () => {},
 }));

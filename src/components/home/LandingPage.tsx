@@ -14,7 +14,7 @@ import {
   PilotButton,
   SiteFooter,
   SiteNav,
-} from "./Chrome";
+} from "../site/Chrome";
 import {
   CountUp,
   Reveal,
@@ -25,7 +25,7 @@ import {
   gsap,
   prefersReducedMotion,
   useInView,
-} from "./motion";
+} from "../site/motion";
 import { PrismScene, type TileState } from "./PrismScene";
 import { TransparencyDiagram } from "./TransparencyDiagram";
 import "./landing.css";

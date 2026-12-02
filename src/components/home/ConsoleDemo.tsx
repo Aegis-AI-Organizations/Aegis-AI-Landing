@@ -13,8 +13,8 @@ import {
   CircleCheck,
 } from "lucide-react";
 import { useLanguage } from "../../i18n/Language";
-import { Mark } from "./Chrome";
-import { prefersReducedMotion } from "./motion";
+import { Mark } from "../site/Chrome";
+import { prefersReducedMotion } from "../site/motion";
 import "./console.css";
 
 export type ConsoleView =

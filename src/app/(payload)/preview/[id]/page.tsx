@@ -2,9 +2,9 @@ import { headers } from "next/headers";
 import { notFound, redirect } from "next/navigation";
 import { getPayload } from "payload";
 import config from "@payload-config";
-import "@/components/landing/landing.css";
-import styles from "@/components/Blog.module.css";
-import { BlogArticle } from "@/components/BlogArticle";
+import "@/components/home/landing.css";
+import styles from "@/components/blog/Blog.module.css";
+import { BlogArticle } from "@/components/blog/BlogArticle";
 export const metadata = {
   title: "Prévisualisation — Aegis AI",
   robots: { index: false, follow: false },

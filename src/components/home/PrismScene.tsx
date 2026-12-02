@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useRef, type Ref } from "react";
 import { useLanguage } from "../../i18n/Language";
-import { prefersReducedMotion } from "./motion";
+import { prefersReducedMotion } from "../site/motion";
 
 export type TileState = "crit" | "fixed";
 

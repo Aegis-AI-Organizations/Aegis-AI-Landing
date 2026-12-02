@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Pricing from "../../../components/Pricing";
+import Pricing from "../../../components/pricing/Pricing";
 
 export async function generateMetadata({
   params,

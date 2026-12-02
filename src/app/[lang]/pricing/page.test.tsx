@@ -1,6 +1,6 @@
 import { expect, it, vi } from "vitest";
 import { generateMetadata } from "./page";
-vi.mock("../../../components/Pricing", () => ({ default: () => null }));
+vi.mock("../../../components/pricing/Pricing", () => ({ default: () => null }));
 
 it.each(["fr", "en"])(
   "keeps %s pricing metadata on pricing routes",

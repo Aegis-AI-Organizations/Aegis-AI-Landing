@@ -6,8 +6,8 @@ import { CheckCircle2 } from "lucide-react";
 import { useLanguage } from "../../i18n/Language";
 import { attributionFieldsForSubmission } from "@/lib/attribution";
 import type { ApplicationType } from "@/lib/application-forms";
-import { Mark, SiteFooter, SiteNav } from "./Chrome";
-import "./landing.css";
+import { Mark, SiteFooter, SiteNav } from "../site/Chrome";
+import "../home/landing.css";
 import "./application-form.css";
 
 const COPY = {

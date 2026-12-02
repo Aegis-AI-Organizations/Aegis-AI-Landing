@@ -1,4 +1,4 @@
-import type { Locale } from "../i18n/Language";
+import type { Locale } from "../../i18n/Language";
 
 export const plans = [
   { name: "Starter", price: 99, tokens: 200 },

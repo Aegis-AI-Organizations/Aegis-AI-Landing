@@ -1,5 +1,5 @@
-import { SiteFooter, SiteNav } from "./landing/Chrome";
-import "./landing/landing.css";
+import { SiteFooter, SiteNav } from "../site/Chrome";
+import "../home/landing.css";
 import styles from "./Blog.module.css";
 
 /** Cadre commun du journal : même header et même footer que la landing. */

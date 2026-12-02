@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import PlatformPage from "../../../components/landing/PlatformPage";
+import PlatformPage from "../../../components/platform/PlatformPage";
 
 export async function generateMetadata({
   params,

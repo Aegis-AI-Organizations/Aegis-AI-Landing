@@ -2,8 +2,8 @@
 import { useEffect, useRef, useState } from "react";
 import { Boxes, Cpu, Network, RotateCcw } from "lucide-react";
 import { useLanguage } from "../../i18n/Language";
-import { SiteFooter, SiteNav } from "./Chrome";
-import { FinalCta } from "./LandingPage";
+import { SiteFooter, SiteNav } from "../site/Chrome";
+import { FinalCta } from "../home/LandingPage";
 import {
   Reveal,
   ScrollText,
@@ -12,8 +12,8 @@ import {
   prefersReducedMotion,
   trackSpot,
   useInView,
-} from "./motion";
-import "./landing.css";
+} from "../site/motion";
+import "../home/landing.css";
 
 /** Rejoue une séquence d'étapes en boucle tant que le bloc est visible. */
 function useLoop(count: number, stepMs: number, pauseMs: number) {

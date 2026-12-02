@@ -26,8 +26,8 @@ import ArticlePage, {
 } from "@/app/[lang]/blog/[slug]/page";
 import PreviewPage from "@/app/(payload)/preview/[id]/page";
 import { BlogArticle } from "./BlogArticle";
-import { Brand, Icon, LoginIntro } from "./cms/Brand";
-import { EditorialHome } from "./cms/EditorialHome";
+import { Brand, Icon, LoginIntro } from "../cms/Brand";
+import { EditorialHome } from "../cms/EditorialHome";
 const post = {
   id: 1,
   createdAt: "2026-09-30T12:00:00Z",

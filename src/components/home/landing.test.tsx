@@ -48,9 +48,9 @@ vi.mock("lenis", () => ({
 
 import gsap from "gsap";
 import LandingPage from "./LandingPage";
-import PlatformPage from "./PlatformPage";
+import PlatformPage from "../platform/PlatformPage";
 import { ConsoleDemo, CONSOLE_VIEWS } from "./ConsoleDemo";
-import { apiDocsUrl, contactHref, docsUrl } from "./Chrome";
+import { apiDocsUrl, contactHref, docsUrl } from "../site/Chrome";
 
 /** Avance le temps par petits pas pour laisser React planifier les minuteries suivantes. */
 const advance = (ms: number) => {

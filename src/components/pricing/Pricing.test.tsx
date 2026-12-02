@@ -7,7 +7,7 @@ import {
 } from "@testing-library/react";
 import { afterEach, expect, it } from "vitest";
 import Pricing from "./Pricing";
-import { LanguageProvider } from "../i18n/Language";
+import { LanguageProvider } from "../../i18n/Language";
 
 afterEach(cleanup);
 

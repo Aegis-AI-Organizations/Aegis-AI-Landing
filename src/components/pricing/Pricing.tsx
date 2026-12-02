@@ -2,11 +2,11 @@
 
 import { useState } from "react";
 import { ArrowDown, ArrowUpRight, Check } from "lucide-react";
-import { useLanguage } from "../i18n/Language";
-import { PilotButton, SiteFooter, SiteNav } from "./landing/Chrome";
-import { Reveal, trackSpot } from "./landing/motion";
+import { useLanguage } from "../../i18n/Language";
+import { PilotButton, SiteFooter, SiteNav } from "../site/Chrome";
+import { Reveal, trackSpot } from "../site/motion";
 import { plans, pricingContent } from "./pricingContent";
-import "./landing/landing.css";
+import "../home/landing.css";
 import styles from "./Pricing.module.css";
 
 /** Nombre de barres allumées sur 20 pour illustrer le volume de chaque offre. */

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import ApplicationForm from "@/components/landing/ApplicationForm";
+import ApplicationForm from "@/components/apply/ApplicationForm";
 import {
   APPLICATION_TYPES,
   type ApplicationType,

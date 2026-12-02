@@ -1,7 +1,7 @@
 "use client";
 import { useRef, useSyncExternalStore, type CSSProperties } from "react";
 import { useLanguage } from "../../i18n/Language";
-import { useInView } from "./motion";
+import { useInView } from "../site/motion";
 
 type Geo = {
   kind: "wide" | "tall";
