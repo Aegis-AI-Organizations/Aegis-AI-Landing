@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { Boxes, Cpu, Network, RotateCcw } from "lucide-react";
 import { useLanguage } from "../../i18n/Language";
 import { SiteFooter, SiteNav } from "../site/Chrome";
-import { FinalCta } from "../home/LandingPage";
+import { FinalCta } from "../site/FinalCta";
 import {
   Reveal,
   ScrollText,
