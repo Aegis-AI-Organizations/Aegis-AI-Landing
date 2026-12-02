@@ -22,14 +22,14 @@ export function Architecture() {
   const aegis: Layer[] = [
     {
       name: t("Orchestration Temporal"),
-      tech: "Temporal",
+      tech: "",
       text: t(
         "L'état de chaque analyse est sauvegardé en continu : après une panne, elle reprend là où elle s'est arrêtée.",
       ),
     },
     {
       name: t("Isolation gVisor"),
-      tech: "gVisor",
+      tech: "",
       text: t(
         "Chaque attaque tourne dans son propre noyau en espace utilisateur. Rien n'atteint l'hôte.",
       ),
@@ -42,8 +42,10 @@ export function Architecture() {
   ];
   const row = (l: Layer, i: number) => (
     <Reveal key={l.name} as="li" className="layer" delay={i * 0.06}>
-      <b>{l.name}</b>
-      <span className="layer-tech">{l.tech}</span>
+      <div className="layer-name">
+        <b>{l.name}</b>
+        {l.tech && <span className="layer-tech">{l.tech}</span>}
+      </div>
       <p>{l.text}</p>
     </Reveal>
   );

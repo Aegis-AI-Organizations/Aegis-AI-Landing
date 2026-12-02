@@ -47,6 +47,9 @@ export function Scope() {
             <ul>
               <li>
                 <b>{t("VM et Linux classiques")}</b>
+                <span>
+                  {t("La même découverte, hors Kubernetes et Docker.")}
+                </span>
               </li>
             </ul>
           </Reveal>

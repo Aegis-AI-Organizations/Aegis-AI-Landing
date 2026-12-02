@@ -6,6 +6,10 @@ import { Pilot } from "../home/sections/Pilot";
 import { Architecture } from "./sections/Architecture";
 import { TechHero } from "./sections/TechHero";
 import { Anatomy } from "./sections/Anatomy";
+import { Attacks } from "./sections/Attacks";
+import { Harmless } from "./sections/Harmless";
+import { Install } from "./sections/Install";
+import { Reads } from "./sections/Reads";
 import { Scope } from "./sections/Scope";
 
 export default function TechnologyPage() {
@@ -15,7 +19,11 @@ export default function TechnologyPage() {
         <SiteNav page="technology" />
         <main>
           <TechHero />
+          <Install />
+          <Reads />
+          <Harmless />
           <Anatomy />
+          <Attacks />
           <Architecture />
           <Scope />
           <Pilot />

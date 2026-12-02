@@ -1,4 +1,4 @@
-import { render, screen, within } from "@testing-library/react";
+import { fireEvent, render, screen, within } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import { LanguageProvider } from "../../i18n/Language";
 import { setupLandingTestEnv } from "../home/test-utils";
@@ -105,6 +105,50 @@ describe("technology page", () => {
       /Design Partner/i,
     ])
       expect(main.queryByText(gone)).toBeNull();
+  });
+
+  it("shows how to install the agent, one tab per method", () => {
+    render(<TechnologyPage />);
+    const tabs = within(
+      screen.getByRole("tablist", { name: "Méthode d'installation" }),
+    ).getAllByRole("tab");
+    expect(tabs.map((tab) => tab.textContent)).toEqual([
+      "Kubernetes",
+      "Docker",
+      "Linux",
+    ]);
+    const panel = screen.getByRole("tabpanel");
+    expect(panel).toHaveTextContent(/helm install aegis-agent/);
+    fireEvent.click(tabs[1]);
+    expect(tabs[1]).toHaveAttribute("aria-selected", "true");
+    expect(screen.getByRole("tabpanel")).toHaveTextContent(/--cap-drop=ALL/);
+    fireEvent.keyDown(tabs[1], { key: "ArrowRight" });
+    expect(screen.getByRole("tabpanel")).toHaveTextContent(/install\.sh/);
+  });
+
+  it("shows what the agent masks before sending", () => {
+    render(<TechnologyPage />);
+    const mask = within(
+      screen.getByRole("figure", { name: /Avant et après le masquage/ }),
+    );
+    expect(mask.getByText("[REDACTED]")).toBeInTheDocument();
+    expect(mask.getByText(/aegis-mock-secret/)).toBeInTheDocument();
+    expect(mask.getByText(/S3cr3t/)).toBeInTheDocument();
+  });
+
+  it("lists why the agent cannot break anything", () => {
+    const { container } = render(<TechnologyPage />);
+    const facts = container.querySelectorAll(".harmless li");
+    expect(facts).toHaveLength(4);
+    expect(facts[2]).toHaveTextContent("cap-drop=ALL");
+  });
+
+  it("explains the three AI agents and their only target", () => {
+    const { container } = render(<TechnologyPage />);
+    const crew = container.querySelectorAll(".crew li");
+    expect(crew).toHaveLength(3);
+    expect(crew[0]).toHaveTextContent("L'orchestrateur");
+    expect(screen.getByText(/Jamais votre production\./)).toBeInTheDocument();
   });
 
   it("ends on the pilot offer", () => {

@@ -42,3 +42,14 @@ Retour d'Enzo : la révision précédente recopiait l'accueil. Validé : même s
 3. Architecture en couches : coupe verticale de chez vous jusqu'au clone, avec la frontière (mTLS, Cilium) ; la couche survolée est mise en avant.
 4. Périmètre : deux colonnes, « Aujourd'hui » et « Prévu », noms en grand et détail dessous.
 5. CTA pilote commun.
+
+## Révision 3 : expliquer le fonctionnement
+
+Validé par Enzo. Quatre sections ajoutées, toutes appuyées sur le code des dépôts :
+
+- Installation : Helm (DaemonSet), Docker sans privilèges, service systemd ; commandes reprises du README de l'agent. L'agent se connecte vers Aegis (canal sortant).
+- Ce que l'agent lit et masque : exemple avant / après conforme à `redact_environment_value_with_redactor` (clés contenant PASS, SECRET, TOKEN, KEY, AUTH → `[REDACTED]` ; mot de passe des URL de connexion remplacé).
+- Un agent inoffensif : non-root, lecture seule, `cap-drop=ALL`, binaire statique unique.
+- Les attaques : les trois rôles d'Agent-Crew (orchestrateur, expert, exécutant en lecture seule), Temporal et gVisor, cible unique le clone.
+
+Corrections : frise du hero plus lisible et alignée, architecture en deux colonnes avec une frontière plus visible, colonne « Prévu » complétée.

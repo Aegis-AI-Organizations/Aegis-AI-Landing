@@ -21,7 +21,7 @@
 /* La vie d'une session : une frise qui se remplit à l'entrée dans l'écran. */
 .lp .session {
   list-style: none;
-  margin: var(--space-9) 0 0;
+  margin: calc(var(--space-9) + var(--space-5)) 0 var(--space-6);
   padding: 0;
   display: grid;
   grid-template-columns: repeat(6, 1fr);
@@ -31,9 +31,9 @@
 .lp .session::after {
   content: "";
   position: absolute;
-  left: 0;
-  right: calc(100% / 12);
-  top: 5px;
+  left: 6px;
+  right: calc(100% / 6 - 6px);
+  top: 6px;
   height: 1px;
   background: var(--line-2);
 }
@@ -49,13 +49,14 @@
 .lp .session li {
   position: relative;
   display: grid;
+  align-content: start;
   gap: var(--space-2);
   justify-items: start;
   padding-right: var(--space-4);
 }
 .lp .session-dot {
-  width: 11px;
-  height: 11px;
+  width: 13px;
+  height: 13px;
   border-radius: 50%;
   background: var(--bg);
   border: 1px solid var(--line-2);
@@ -72,11 +73,13 @@
   border-color: var(--accent);
 }
 .lp .session b {
-  font: 500 var(--fs-h3) / 1.2 var(--display);
+  font: 500 clamp(20px, 1.8vw, 26px) / 1.2 var(--display);
+  letter-spacing: -0.01em;
 }
 .lp .session span:last-child {
-  font: 400 var(--fs-small) / 1.5 var(--mono);
+  font: 400 var(--fs-body) / 1.5 var(--ui);
   color: var(--muted);
+  max-width: 18ch;
 }
 
 /* L'anatomie d'un constat : l'extrait à gauche, les légendes à droite. */
@@ -184,7 +187,7 @@
 }
 .lp .layer {
   display: grid;
-  grid-template-columns: 1fr 0.8fr 1.4fr;
+  grid-template-columns: 1.2fr 1fr;
   gap: var(--space-5);
   align-items: baseline;
   padding: var(--space-5) 0 var(--space-5) var(--space-5);
@@ -208,8 +211,13 @@
 .lp .layer:hover {
   background: oklch(94% 0.008 250 / 0.02);
 }
+.lp .layer-name {
+  display: grid;
+  gap: var(--space-1);
+}
 .lp .layer b {
-  font: 500 var(--fs-h3) / 1.3 var(--display);
+  font: 500 clamp(20px, 1.8vw, 26px) / 1.25 var(--display);
+  letter-spacing: -0.01em;
 }
 .lp .layer-tech {
   font: 400 var(--fs-small) / 1.5 var(--mono);
@@ -222,11 +230,17 @@
 .lp .layers-edge {
   display: flex;
   align-items: center;
+  justify-content: space-between;
   gap: var(--space-4);
-  margin: var(--space-5) 0 var(--space-3);
-  padding: var(--space-3) 0;
+  margin: var(--space-6) 0 var(--space-4);
+  padding: var(--space-4) var(--space-5);
   border-top: 1px solid var(--accent);
   border-bottom: 1px solid var(--accent);
+  background: linear-gradient(
+    90deg,
+    color-mix(in oklch, var(--accent) 14%, transparent),
+    transparent
+  );
 }
 .lp .layers-edge-tech {
   font: 400 var(--fs-small) / 1.5 var(--mono);
@@ -236,7 +250,7 @@
 /* Périmètre : deux colonnes, noms en grand. */
 .lp .scope {
   display: grid;
-  grid-template-columns: 1.4fr 1fr;
+  grid-template-columns: 1fr 1fr;
   gap: var(--space-8);
 }
 .lp .scope-col {
@@ -268,6 +282,165 @@
   color: var(--muted);
 }
 
+/* Installation : onglets soulignés et une commande en grand. */
+.lp .install-tabs {
+  display: flex;
+  gap: var(--space-6);
+  border-bottom: 1px solid var(--line);
+}
+.lp .install-tabs button {
+  padding: var(--space-3) 0;
+  margin-bottom: -1px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: none;
+  color: var(--muted);
+  font: 500 var(--fs-body) / 1.2 var(--ui);
+  cursor: pointer;
+  transition:
+    color 0.25s,
+    border-color 0.25s;
+}
+.lp .install-tabs button:hover {
+  color: var(--fg);
+}
+.lp .install-tabs button.on {
+  color: var(--fg);
+  border-bottom-color: var(--accent);
+}
+.lp .install-panel {
+  display: grid;
+  gap: var(--space-4);
+  padding-top: var(--space-7);
+}
+.lp .install-cmd {
+  display: block;
+  font: 400 clamp(15px, 1.5vw, 20px) / 1.6 var(--mono);
+  color: var(--fg);
+  overflow-wrap: anywhere;
+}
+.lp .install-prompt {
+  color: var(--accent);
+  margin-right: var(--space-3);
+}
+.lp .install-panel p {
+  color: var(--muted);
+}
+
+/* Masquage : avant / après. */
+.lp .mask {
+  margin: 0 0 var(--space-8);
+  display: grid;
+  grid-template-columns: 1fr 64px 1fr;
+  align-items: center;
+  gap: var(--space-5);
+}
+.lp .mask-col {
+  display: grid;
+  gap: var(--space-3);
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--line);
+  min-width: 0;
+}
+.lp .mask-col code {
+  font: 400 14px / 1.6 var(--mono);
+  color: var(--fg-2);
+  overflow-wrap: anywhere;
+}
+.lp .mask-k {
+  color: var(--muted);
+}
+.lp .mask-col.sent {
+  border-top-color: var(--accent);
+}
+.lp .mask-col.sent code.changed {
+  color: var(--success-ink);
+}
+.lp .mask-arrow {
+  height: 1px;
+  background: linear-gradient(90deg, var(--line-2), var(--accent));
+  position: relative;
+}
+.lp .mask-arrow::after {
+  content: "";
+  position: absolute;
+  right: -1px;
+  top: -4px;
+  border: 4.5px solid transparent;
+  border-left: 7px solid var(--accent);
+  border-right: 0;
+}
+.lp .mask figcaption {
+  grid-column: 1 / -1;
+}
+
+/* Un agent inoffensif : quatre faits. */
+.lp .harmless {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-6);
+}
+.lp .harmless li {
+  display: grid;
+  gap: var(--space-3);
+  align-content: start;
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--line);
+}
+.lp .harmless b {
+  font: 500 clamp(20px, 1.9vw, 28px) / 1.2 var(--mono);
+  color: var(--fg);
+}
+.lp .harmless p {
+  color: var(--muted);
+}
+
+/* Les attaques : trois rôles reliés. */
+.lp .crew {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-7);
+  position: relative;
+}
+.lp .crew li {
+  display: grid;
+  gap: var(--space-3);
+  align-content: start;
+  padding-top: var(--space-6);
+  border-top: 1px solid var(--accent);
+  position: relative;
+}
+.lp .crew li::before {
+  content: "";
+  position: absolute;
+  top: -5px;
+  left: 0;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+.lp .crew-n {
+  font: 500 var(--fs-label) / 1 var(--mono);
+  color: var(--accent);
+}
+.lp .crew p {
+  color: var(--muted);
+}
+.lp .crew-target {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-4);
+  margin-top: var(--space-7);
+  font: 500 var(--fs-h3) / 1.4 var(--display);
+}
+
 @media (max-width: 980px) {
   .lp .tech-hero {
     padding-top: 128px;
@@ -276,6 +449,7 @@
     grid-template-columns: 1fr;
     gap: var(--space-5);
     margin-top: var(--space-8);
+    margin-bottom: 0;
     padding-left: var(--space-6);
   }
   .lp .session::before,
@@ -297,7 +471,7 @@
   .lp .session-dot {
     position: absolute;
     left: calc(-1 * var(--space-6));
-    top: 6px;
+    top: 8px;
     margin: 0;
   }
   .lp .anat-row {
@@ -312,7 +486,28 @@
   }
   .lp .layer {
     grid-template-columns: 1fr;
-    gap: var(--space-1);
+    gap: var(--space-2);
+  }
+  .lp .layers-edge {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .lp .mask {
+    grid-template-columns: 1fr;
+  }
+  .lp .mask-arrow {
+    display: none;
+  }
+  .lp .harmless {
+    grid-template-columns: 1fr 1fr;
+  }
+  .lp .crew {
+    grid-template-columns: 1fr;
+    gap: var(--space-6);
+  }
+  .lp .crew-target {
+    flex-direction: column;
+    gap: var(--space-2);
   }
   .lp .scope {
     grid-template-columns: 1fr;
@@ -334,5 +529,11 @@
     opacity: 1;
     filter: none;
     transform: none;
+  }
+}
+
+@media (max-width: 560px) {
+  .lp .harmless {
+    grid-template-columns: 1fr;
   }
 }
