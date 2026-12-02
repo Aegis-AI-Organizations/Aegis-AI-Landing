@@ -467,16 +467,17 @@
 .lp .mask-lists ul {
   display: contents;
 }
+/* Le texte des puces s'aligne sur le titre ; la puce est en retrait dans la marge. */
 .lp .mask-lists li {
   display: block;
   position: relative;
-  padding: 0 0 var(--space-2) var(--space-5);
+  padding: 0 0 var(--space-2);
   color: var(--muted);
 }
 .lp .mask-lists li::before {
   content: "";
   position: absolute;
-  left: 4px;
+  left: calc(-1 * var(--space-4));
   top: 0.7em;
   width: 5px;
   height: 5px;
@@ -676,6 +677,12 @@
   .lp .mask-lists .flow-col {
     grid-row: auto;
     grid-template-rows: none;
+  }
+  .lp .mask-lists li {
+    padding-left: var(--space-4);
+  }
+  .lp .mask-lists li::before {
+    left: 2px;
   }
   .lp .harmless {
     grid-template-columns: 1fr 1fr;
