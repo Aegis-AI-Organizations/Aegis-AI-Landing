@@ -77,7 +77,7 @@ Validée par Enzo après essai sur la vraie page (les maquettes refaites à la m
 1. Hero centré : « Simple. / Sans surprise. »
 2. Quatre offres en colonnes ouvertes (filet en haut) ; seul le pilote est mis en avant (filet et libellé bleus, bouton principal). Starter et Pro : « Ouverture prochaine » ; Entreprise : « Nous contacter ».
 3. Une ligne pour ceux qui hésitent (« Le pilote gratuit mesure votre périmètre réel »), puis les garanties en ligne de puces.
-4. Tableau comparatif par offre (volume, produit, accompagnement). Choix du rédacteur : report des tokens non indiqué pour le pilote (non décidé) ; multi-cluster réservé à Entreprise, comme sur la slide.
+4. Tableau comparatif par offre (volume, produit, accompagnement). Les tokens du pilote se reportent aussi (confirmé par Enzo le 2026-12-04). Choix du rédacteur : multi-cluster réservé à Entreprise, comme sur la slide.
 5. FAQ (la règle des tokens y est expliquée), puis bloc pilote.
 
 L'estimateur est supprimé : les exemples de périmètre de chaque offre suffisent, et le pilote mesure le périmètre réel.

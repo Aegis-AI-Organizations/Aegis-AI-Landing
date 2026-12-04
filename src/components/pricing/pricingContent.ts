@@ -94,7 +94,7 @@ export const pricingContent = {
               "Au-delà de 100 tokens",
             ],
           ],
-          ["Tokens non utilisés reportés", [false, true, true, true]],
+          ["Tokens non utilisés reportés", [true, true, true, true]],
         ],
       },
       {
@@ -219,7 +219,7 @@ export const pricingContent = {
               "Above 100 tokens",
             ],
           ],
-          ["Unused tokens roll over", [false, true, true, true]],
+          ["Unused tokens roll over", [true, true, true, true]],
         ],
       },
       {
