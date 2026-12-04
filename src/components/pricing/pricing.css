@@ -24,9 +24,9 @@
   padding-top: var(--space-6);
   padding-bottom: calc(var(--sec-pad) * 0.5);
 }
-/* Les offres et les garanties prennent plus de largeur que le reste de la page
-   pour que quatre colonnes respirent. */
-.lp .offers .wrap {
+/* Toute la page Tarifs est plus large que les autres (1360 px au lieu de 1200)
+   pour que les quatre offres respirent ; toutes ses sections restent alignées. */
+.lp.pricing main .wrap {
   max-width: 1360px;
 }
 .lp .plans {
