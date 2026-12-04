@@ -107,6 +107,8 @@ describe("pricing page", () => {
       container.querySelector(".plan-unsure") as HTMLElement,
     );
     expect(unsure.getByText(/Pas sûr de votre offre/)).toBeInTheDocument();
+    // La question et les garanties partagent une seule barre sous les offres.
+    expect(container.querySelector(".plan-foot .plan-trust")).not.toBeNull();
     expect(
       unsure.getByRole("link", { name: /Démarrer un pilote/ }),
     ).toHaveAttribute("href", "/fr/candidature/pilot");

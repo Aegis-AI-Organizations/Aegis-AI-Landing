@@ -106,15 +106,24 @@
   text-underline-offset: 4px;
 }
 .lp .plan-trust {
-  margin-top: var(--space-5);
-  padding-top: var(--space-5);
-  border-top: 1px solid var(--line);
+  margin: 0;
+  padding: 0;
   list-style: none;
 }
 
-/* Sous les offres : une ligne pour ceux qui hésitent. */
+/* Sous les offres : une seule barre, garanties à gauche, question à droite. */
+.lp .plan-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-4) var(--space-6);
+  flex-wrap: wrap;
+  margin-top: var(--space-7);
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--line);
+}
 .lp .plan-unsure {
-  margin: var(--space-7) 0 0;
+  margin: 0;
   color: var(--fg-2);
 }
 .lp .plan-unsure a {

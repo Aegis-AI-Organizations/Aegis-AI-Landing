@@ -58,8 +58,7 @@ export const pricingContent = {
     soon: "Ouverture prochaine",
     contact: "Nous contacter",
     quoteSubject: "Offre Entreprise Aegis AI",
-    unsure:
-      "Pas sûr de votre offre\u00a0? Le pilote gratuit mesure votre périmètre réel.",
+    unsure: "Pas sûr de votre offre\u00a0?",
     trust: [
       "Sans engagement",
       "Tokens non utilisés reportés",
@@ -187,7 +186,7 @@ export const pricingContent = {
     soon: "Opening soon",
     contact: "Contact us",
     quoteSubject: "Aegis AI Enterprise plan",
-    unsure: "Not sure which plan? The free pilot measures your real scope.",
+    unsure: "Not sure which plan?",
     trust: [
       "No commitment",
       "Unused tokens roll over",

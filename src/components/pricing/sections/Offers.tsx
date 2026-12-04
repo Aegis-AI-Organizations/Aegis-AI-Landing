@@ -50,14 +50,17 @@ export function Offers() {
             </Reveal>
           ))}
         </ol>
-        <p className="plan-unsure">
-          {c.unsure} <a href={`/${locale}/candidature/pilot`}>{c.pilotCta} →</a>
-        </p>
-        <ul className="flow-chips plan-trust">
-          {c.trust.map((x) => (
-            <li key={x}>{x}</li>
-          ))}
-        </ul>
+        <div className="plan-foot">
+          <ul className="flow-chips plan-trust">
+            {c.trust.map((x) => (
+              <li key={x}>{x}</li>
+            ))}
+          </ul>
+          <p className="plan-unsure">
+            {c.unsure}{" "}
+            <a href={`/${locale}/candidature/pilot`}>{c.pilotCta} →</a>
+          </p>
+        </div>
       </div>
     </section>
   );
