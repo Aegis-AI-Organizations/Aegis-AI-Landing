@@ -105,35 +105,30 @@
   text-decoration: underline;
   text-underline-offset: 4px;
 }
-.lp .plan-trust {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
 
-/* Sous les offres : une seule barre, garanties à gauche, question à droite. */
-.lp .plan-foot {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: var(--space-4) var(--space-6);
-  flex-wrap: wrap;
-  margin-top: var(--space-7);
-  padding-top: var(--space-5);
+/* Réassurance : quatre colonnes alignées sous les quatre offres, comme les faits de la page Technologie. */
+.lp .plan-trust {
+  list-style: none;
+  margin: var(--space-8) 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-7);
+}
+.lp .plan-trust li {
+  display: grid;
+  gap: var(--space-2);
+  align-content: start;
+  padding-top: var(--space-4);
   border-top: 1px solid var(--line);
 }
-.lp .plan-unsure {
-  margin: 0;
-  color: var(--fg-2);
+.lp .plan-trust b {
+  font: 500 var(--fs-h3) / 1.3 var(--display);
+  color: var(--fg);
 }
-.lp .plan-unsure a {
-  color: var(--accent-ink);
-  text-decoration: none;
-  white-space: nowrap;
-}
-.lp .plan-unsure a:hover {
-  text-decoration: underline;
-  text-underline-offset: 4px;
+.lp .plan-trust span {
+  font-size: var(--fs-small);
+  color: var(--muted);
 }
 
 /* Tableau comparatif : ouvert, filets fins, colonne Pilote en bleu. */
@@ -194,6 +189,10 @@
 }
 
 @media (max-width: 1100px) {
+  .lp .plan-trust {
+    grid-template-columns: 1fr 1fr;
+    row-gap: var(--space-6);
+  }
   .lp .plans {
     grid-template-columns: 1fr 1fr;
     row-gap: var(--space-8);
@@ -219,14 +218,14 @@
   }
 }
 @media (max-width: 600px) {
+  .lp .plan-trust {
+    grid-template-columns: 1fr;
+  }
   .lp .plans {
     grid-template-columns: 1fr;
     row-gap: var(--space-7);
   }
   .lp .plan-desc {
     min-height: 0;
-  }
-  .lp .plan-unsure a {
-    white-space: normal;
   }
 }

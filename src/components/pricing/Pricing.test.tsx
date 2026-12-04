@@ -65,7 +65,7 @@ describe("pricing page", () => {
   it("reassures with the guarantees and explains tokens in the FAQ", () => {
     const { container } = render(<Pricing />);
     const trust = container.querySelector(".plan-trust") as HTMLElement;
-    expect(trust).toHaveTextContent(/Tokens non utilisés reportés/);
+    expect(trust).toHaveTextContent(/Un mois calme ne vous coûte rien/);
     expect(trust).toHaveTextContent(/Hébergé en France/);
     expect(
       screen.getByText(/3 pour une API et 5 pour une application web/),
@@ -101,18 +101,16 @@ describe("pricing page", () => {
     ).toHaveLength(3);
   });
 
-  it("points hesitant visitors to the pilot", () => {
+  it("reassures right under the offers", () => {
     const { container } = render(<Pricing />);
-    const unsure = within(
-      container.querySelector(".plan-unsure") as HTMLElement,
-    );
-    expect(unsure.getByText(/Pas sûr de votre offre/)).toBeInTheDocument();
-    // La question et les garanties partagent une seule barre sous les offres.
-    expect(container.querySelector(".plan-foot .plan-trust")).not.toBeNull();
-    expect(
-      unsure.getByRole("link", { name: /Démarrer un pilote/ }),
-    ).toHaveAttribute("href", "/fr/candidature/pilot");
-    expect(container.querySelector(".estimate-sentence")).toBeNull();
+    const items = container.querySelectorAll(".offers .plan-trust li");
+    expect([...items].map((li) => li.querySelector("b")?.textContent)).toEqual([
+      "Sans engagement",
+      "Tokens reportés",
+      "Lecture seule",
+      "Hébergé en France",
+    ]);
+    expect(container.querySelector(".plan-unsure")).toBeNull();
   });
 
   it("ends on the shared pilot block", () => {
@@ -143,7 +141,7 @@ describe("pricing page", () => {
     );
     const main = within(container.querySelector("main") as HTMLElement);
     expect(main.getAllByText("On quote").length).toBeGreaterThan(0);
-    expect(main.getByText(/Not sure which plan/)).toBeInTheDocument();
+    expect(main.getByText("Tokens roll over")).toBeInTheDocument();
     expect(main.queryAllByText(/Sur devis|reportés|Ouverture/)).toHaveLength(0);
   });
 });

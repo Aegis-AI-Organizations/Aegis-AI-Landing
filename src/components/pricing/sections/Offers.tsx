@@ -50,17 +50,14 @@ export function Offers() {
             </Reveal>
           ))}
         </ol>
-        <div className="plan-foot">
-          <ul className="flow-chips plan-trust">
-            {c.trust.map((x) => (
-              <li key={x}>{x}</li>
-            ))}
-          </ul>
-          <p className="plan-unsure">
-            {c.unsure}{" "}
-            <a href={`/${locale}/candidature/pilot`}>{c.pilotCta} →</a>
-          </p>
-        </div>
+        <ul className="plan-trust">
+          {c.trust.map(([title, text], i) => (
+            <Reveal key={title} as="li" delay={i * 0.06}>
+              <b>{title}</b>
+              <span>{text}</span>
+            </Reveal>
+          ))}
+        </ul>
       </div>
     </section>
   );
