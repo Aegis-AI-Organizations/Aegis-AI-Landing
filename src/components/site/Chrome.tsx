@@ -92,6 +92,7 @@ const PAGE_PATHS = {
   blog: "/blog",
   legal: "/mentions-legales",
   privacy: "/confidentialite",
+  about: "/a-propos",
 } as const;
 
 export type SitePage = keyof typeof PAGE_PATHS;
@@ -258,6 +259,7 @@ export function SiteFooter() {
           </div>
           <div>
             <h4>{t("Entreprise")}</h4>
+            <Link href={`${home}/a-propos`}>{t("À propos")}</Link>
             <Link href={`${home}/candidature/pilot`}>
               {t("Programme pilote")}
             </Link>
