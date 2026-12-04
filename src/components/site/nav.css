@@ -74,9 +74,9 @@
   color: var(--fg);
   padding: 8px;
 }
-/* La navigation complète (six liens, libellés français les plus longs) ne tient plus
-   sur une ligne sous ~1180px : on passe au menu. */
-@media (max-width: 1180px) {
+/* La navigation complète (libellés français, les plus longs) ne tient plus sur une
+   ligne sous ~1080px : on passe au menu. */
+@media (max-width: 1080px) {
   .lp .links {
     position: fixed;
     inset: 68px 0 auto;

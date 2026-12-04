@@ -155,9 +155,6 @@ export function SiteNav({
           className={`links ${open ? "open" : ""}`}
           aria-label={t("Navigation principale")}
         >
-          <a href={`${home}#fonctionnement`} onClick={close}>
-            {t("Fonctionnement")}
-          </a>
           <Link
             href={`${home}/technologie`}
             aria-current={current("technology")}
@@ -253,7 +250,6 @@ export function SiteFooter() {
           </div>
           <div>
             <h4>{t("Produit")}</h4>
-            <a href={`${home}#fonctionnement`}>{t("Fonctionnement")}</a>
             <Link href={`${home}/technologie`}>{t("Technologie")}</Link>
             <Link href={`${home}/pricing`}>{t("Tarifs")}</Link>
           </div>

@@ -24,9 +24,8 @@ describe("story", () => {
     expect(anchor).toHaveClass("story-anchor");
     expect(story?.contains(anchor)).toBe(true);
     expect(story).not.toHaveAttribute("id");
-    expect(
-      screen.getAllByText("Fonctionnement")[0].closest("a"),
-    ).toHaveAttribute("href", "/fr#fonctionnement");
+    // Simple ancre de l'accueil : plus de lien dédié dans la navigation.
+    expect(screen.queryByRole("link", { name: "Fonctionnement" })).toBeNull();
   });
 
   it("tells the story step by step as the page scrolls", () => {
