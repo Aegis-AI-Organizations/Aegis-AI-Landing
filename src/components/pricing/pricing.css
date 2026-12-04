@@ -22,6 +22,7 @@
    Seul le pilote porte le filet bleu. */
 .lp .offers {
   padding-top: var(--space-6);
+  padding-bottom: calc(var(--sec-pad) * 0.5);
 }
 .lp .plans {
   list-style: none;
@@ -107,9 +108,11 @@
 }
 
 /* Réassurance : quatre colonnes alignées sous les quatre offres, comme les faits de la page Technologie. */
+/* Même écart au-dessus et au-dessous (1,5 × --sec-pad) : la rangée est centrée
+   entre les offres et le tableau comparatif. */
 .lp .plan-trust {
   list-style: none;
-  margin: var(--space-8) 0 0;
+  margin: calc(var(--sec-pad) * 1.5) 0 0;
   padding: 0;
   display: grid;
   grid-template-columns: repeat(4, 1fr);
