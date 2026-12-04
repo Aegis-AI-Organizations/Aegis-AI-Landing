@@ -173,6 +173,13 @@ export function SiteNav({
             {t("Tarifs")}
           </Link>
           <Link
+            href={`${home}/a-propos`}
+            aria-current={current("about")}
+            onClick={close}
+          >
+            {t("À propos")}
+          </Link>
+          <Link
             href={`${home}/blog`}
             aria-current={current("blog")}
             onClick={close}

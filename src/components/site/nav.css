@@ -18,9 +18,10 @@
   height: 68px;
   display: flex;
   align-items: center;
-  gap: 28px;
+  gap: 20px;
 }
 .lp .brand {
+  white-space: nowrap;
   display: flex;
   align-items: center;
   gap: 10px;
@@ -35,9 +36,10 @@
   margin-right: auto;
 }
 .lp .links a {
+  white-space: nowrap;
   font-size: 14px;
   color: var(--muted);
-  padding: 8px 12px;
+  padding: 8px 10px;
   border-radius: 8px;
   text-decoration: none;
   transition: color 0.15s;
@@ -72,8 +74,9 @@
   color: var(--fg);
   padding: 8px;
 }
-/* La navigation complète ne tient plus sur une ligne sous ~1080px : on passe au menu. */
-@media (max-width: 1080px) {
+/* La navigation complète (six liens, libellés français les plus longs) ne tient plus
+   sur une ligne sous ~1180px : on passe au menu. */
+@media (max-width: 1180px) {
   .lp .links {
     position: fixed;
     inset: 68px 0 auto;
