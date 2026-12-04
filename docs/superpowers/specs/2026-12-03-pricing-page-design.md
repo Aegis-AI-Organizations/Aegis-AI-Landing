@@ -1,6 +1,6 @@
 # Page Tarifs : tokens expliqués, pilote en avant
 
-Date : 2026-12-03. Statut : en attente d'approbation d'Enzo (modèle validé via la slide).
+Date : 2026-12-03. Statut : **page validée par Enzo le 2026-12-04** (modèle B, voir la dernière révision).
 
 ## Intention
 
