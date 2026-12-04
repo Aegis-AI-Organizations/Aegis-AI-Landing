@@ -38,7 +38,7 @@ export const pricingContent = {
     title: "Simple.",
     accent: "Sans surprise.",
     intro:
-      "Commencez gratuitement. Choisissez une offre quand vous êtes prêt\u00a0: votre infrastructure est testée chaque jour.",
+      "Commencez par un pilote gratuit. Les offres ouvrent bientôt\u00a0: votre infrastructure sera testée chaque jour.",
     free: "Gratuit",
     names: {
       pilote: "Pilote",
@@ -60,7 +60,11 @@ export const pricingContent = {
       business: "Une grande infrastructure, multi\u2011cluster ou revendue.",
     },
     features: {
-      pilote: ["Sans engagement", "Sans carte bancaire", "Accès complet"],
+      pilote: [
+        "Accompagné par l'équipe Aegis",
+        "Sans carte bancaire",
+        "Accès complet",
+      ],
       starter: [
         "900 tokens par mois",
         "Test quotidien ≤ 30 tokens",
@@ -84,7 +88,8 @@ export const pricingContent = {
       ],
     },
     pilotCta: "Démarrer un pilote",
-    soon: "Ouverture prochaine",
+    soon: "Être prévenu à l'ouverture",
+    soonSubject: "Ouverture des offres Aegis AI",
     contact: "Nous contacter",
     quoteSubject: "Offre Business Aegis AI",
     trust: [
@@ -165,7 +170,7 @@ export const pricingContent = {
     title: "Simple.",
     accent: "No surprises.",
     intro:
-      "Start for free. Pick a plan when you are ready: your infrastructure is tested every day.",
+      "Start with a free pilot. Plans open soon: your infrastructure will be tested every day.",
     free: "Free",
     names: {
       pilote: "Pilot",
@@ -187,7 +192,7 @@ export const pricingContent = {
       business: "A large infrastructure, multi\u2011cluster or resold.",
     },
     features: {
-      pilote: ["No commitment", "No credit card", "Full access"],
+      pilote: ["Guided by the Aegis team", "No credit card", "Full access"],
       starter: [
         "900 tokens per month",
         "Daily test ≤ 30 tokens",
@@ -211,7 +216,8 @@ export const pricingContent = {
       ],
     },
     pilotCta: "Start a pilot",
-    soon: "Opening soon",
+    soon: "Get notified at launch",
+    soonSubject: "Aegis AI plans launch",
     contact: "Contact us",
     quoteSubject: "Aegis AI Business plan",
     trust: [

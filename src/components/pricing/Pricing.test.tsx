@@ -54,9 +54,13 @@ describe("pricing page", () => {
     expect(
       plan("business").getByRole("link", { name: /Nous contacter/ }),
     ).toHaveAttribute("href", expect.stringContaining("mailto:"));
-    expect(
-      plan("starter").getByText("Ouverture prochaine"),
-    ).toBeInTheDocument();
+    for (const id of ["starter", "pro"])
+      expect(
+        plan(id).getByRole("link", { name: /Être prévenu à l.ouverture/ }),
+      ).toHaveAttribute(
+        "href",
+        expect.stringContaining("mailto:contact@aegis-ai.fr"),
+      );
   });
 
   it("never shows internal figures or old offers", () => {
@@ -220,7 +224,7 @@ describe("pricing page", () => {
     expect(main.getAllByText("Business").length).toBeGreaterThan(0);
     expect(main.getByText("Tokens roll over")).toBeInTheDocument();
     expect(
-      main.queryAllByText(/Sur devis|reportés|Ouverture|utilisateurs/),
+      main.queryAllByText(/Sur devis|reportés|Être prévenu|utilisateurs/),
     ).toHaveLength(0);
   });
 });

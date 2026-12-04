@@ -90,6 +90,8 @@ const PAGE_PATHS = {
   technology: "/technologie",
   pricing: "/pricing",
   blog: "/blog",
+  legal: "/mentions-legales",
+  privacy: "/confidentialite",
 } as const;
 
 export type SitePage = keyof typeof PAGE_PATHS;
@@ -203,7 +205,7 @@ export function SiteNav({
             </Link>
           </div>
           <a className="btn plain sm" href={DASHBOARD_URL}>
-            {t("Se connecter")}
+            {t("Accéder au dashboard")}
           </a>
           <a className="btn ghost sm" href={`${home}/candidature/pilot`}>
             {t("Démarrer un pilote")}
@@ -261,11 +263,18 @@ export function SiteFooter() {
             </Link>
             <Link href={`${home}/candidature/beta`}>{t("Intérêt bêta")}</Link>
             <Link href={`${home}/candidature/ux`}>{t("Tests UX")}</Link>
-            <a href={DASHBOARD_URL}>{t("Se connecter")}</a>
+            <a href={DASHBOARD_URL}>{t("Accéder au dashboard")}</a>
           </div>
         </div>
         <div className="foot-bottom">
-          <span className="src">© 2026 AEGIS AI · Epitech Lyon</span>
+          <span className="src">
+            © 2026 AEGIS AI · Epitech Lyon ·{" "}
+            <Link href={`${home}/mentions-legales`}>
+              {t("Mentions légales")}
+            </Link>{" "}
+            ·{" "}
+            <Link href={`${home}/confidentialite`}>{t("Confidentialité")}</Link>
+          </span>
           <span className="src">
             {t("Données de démonstration, aucun test réel depuis cette page")}
           </span>

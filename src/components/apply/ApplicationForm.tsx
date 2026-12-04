@@ -49,8 +49,8 @@ const COPY = {
       availability: "Quelles sont tes disponibilités ?",
       contact:
         "J’accepte d’être recontacté par l’équipe Aegis au sujet de cette demande.",
-      privacy:
-        "J’accepte le traitement de ces informations conformément à la politique de confidentialité.",
+      privacy: "J’accepte le traitement de ces informations conformément à la ",
+      privacyLink: "politique de confidentialité",
       privacyNote:
         "Aucune prospection automatique. Données accessibles à l’équipe Aegis et supprimées sur simple demande.",
       required: "Tous les champs sont obligatoires.",
@@ -99,8 +99,8 @@ const COPY = {
       responsibility: "What is your responsibility for the infrastructure?",
       availability: "When are you available?",
       contact: "I agree to be contacted by the Aegis team about this request.",
-      privacy:
-        "I agree to the processing of this information under the privacy policy.",
+      privacy: "I agree to the processing of this information under the ",
+      privacyLink: "privacy policy",
       privacyNote:
         "No automated marketing. Data is limited to the Aegis team and deleted upon request.",
       required: "All fields are required.",
@@ -285,7 +285,13 @@ export default function ApplicationForm({ type }: { type: ApplicationType }) {
           </label>
           <label className="application-consent">
             <input name="acceptedPrivacy" type="checkbox" required />
-            <span>{copy.common.privacy}</span>
+            <span>
+              {copy.common.privacy}
+              <a href={`/${locale}/confidentialite`} target="_blank">
+                {copy.common.privacyLink}
+              </a>
+              .
+            </span>
           </label>
           <p className="application-privacy">{copy.common.privacyNote}</p>
           {state === "error" && (

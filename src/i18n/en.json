@@ -173,7 +173,7 @@
   "Fonctionnement": "How it works",
   "Plateforme": "Platform",
   "Journal": "Journal",
-  "Se connecter": "Sign in",
+  "Accéder au dashboard": "Go to dashboard",
   "Démarrer un pilote": "Start a pilot",
   "Des agents IA qui attaquent une copie de votre infrastructure, pour que la vraie ne le soit jamais.": "AI agents that attack a copy of your infrastructure, so the real one never gets hit.",
   "Produit": "Product",
@@ -592,5 +592,7 @@
   "Base de données relationnelle open source, très répandue en entreprise.": "An open-source relational database, widely used in companies.",
   "Base de données relationnelle open source, parmi les plus utilisées sur le web.": "An open-source relational database, among the most used on the web.",
   "Variante open source de MySQL, compatible avec elle.": "An open-source fork of MySQL, compatible with it.",
-  "Programme pilote": "Pilot program"
+  "Programme pilote": "Pilot program",
+  "Mentions légales": "Legal notice",
+  "Confidentialité": "Privacy"
 }

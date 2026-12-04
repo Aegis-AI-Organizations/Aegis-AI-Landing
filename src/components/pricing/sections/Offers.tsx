@@ -44,7 +44,12 @@ export function Offers() {
                     {c.contact} →
                   </a>
                 ) : (
-                  <span className="plan-soon">{c.soon}</span>
+                  <a
+                    className="plan-link soon"
+                    href={contactHref(c.soonSubject)}
+                  >
+                    {c.soon} →
+                  </a>
                 )}
               </div>
             </Reveal>

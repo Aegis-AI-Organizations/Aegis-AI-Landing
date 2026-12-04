@@ -93,13 +93,12 @@
   display: flex;
   align-items: center;
 }
-.lp .plan-soon {
-  font-size: var(--fs-small);
-  color: var(--muted);
-}
 .lp .plan-link {
   color: var(--fg);
   text-decoration: none;
+}
+.lp .plan-link.soon {
+  color: var(--fg-2);
 }
 .lp .plan-link:hover {
   text-decoration: underline;
