@@ -4,7 +4,6 @@ import { useLanguage } from "../../../i18n/Language";
 import { ScrollText } from "../../site/motion";
 import {
   DAYS_PER_MONTH,
-  TOKEN_COST,
   plans,
   pricingContent,
   recommend,
@@ -52,10 +51,7 @@ export function Calculator() {
           <div className="calc-inputs">
             {kinds.map((k) => (
               <div className="calc-field" key={k}>
-                <div className="calc-name">
-                  <label htmlFor={`${id}-${k}`}>{c.inputs[k]}</label>
-                  <span>{c.each(TOKEN_COST[k])}</span>
-                </div>
+                <label htmlFor={`${id}-${k}`}>{c.inputs[k]}</label>
                 <div className="calc-step">
                   <button
                     type="button"
@@ -95,13 +91,8 @@ export function Calculator() {
                     +
                   </button>
                 </div>
-                <span className="calc-sum">= {fmt(p[k] * TOKEN_COST[k])}</span>
               </div>
             ))}
-            <div className="calc-total">
-              <span>{c.total}</span>
-              <b>{fmt(perTest)}</b>
-            </div>
           </div>
           <div className="calc-result" role="status" aria-live="polite">
             {plan ? (
@@ -109,9 +100,8 @@ export function Calculator() {
                 <span className="label acc">{c.fits}</span>
                 <b className="calc-plan">{c.names[plan]}</b>
                 <span className="calc-price">{priceOf(plan)}</span>
-                <span className="calc-line">{c.perTest(fmt(perTest))}</span>
                 <span className="calc-line">
-                  {c.perMonth(fmt(perTest * DAYS_PER_MONTH))}
+                  {c.usage(fmt(perTest), fmt(perTest * DAYS_PER_MONTH))}
                 </span>
                 {plan === "entreprise" && (
                   <span className="calc-note">{c.beyond}</span>

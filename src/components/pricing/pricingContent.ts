@@ -65,19 +65,16 @@ export const pricingContent = {
     calcLabel: "Estimer",
     calcTitle: "Quelle offre",
     calcAccent: "pour votre périmètre ?",
-    calcSide:
-      "Indiquez ce que vous voulez faire tester chaque jour. Le calcul suit la règle des tokens.",
+    calcSide: "Indiquez ce que vous voulez faire tester chaque jour.",
     inputs: {
       ip: "Adresses IP",
       api: "API",
       webapp: "Applications web",
     },
-    each: (n: number) => (n > 1 ? `${n} tokens chacune` : `${n} token chacune`),
     less: (what: string) => `Retirer : ${what}`,
     more: (what: string) => `Ajouter : ${what}`,
-    total: "Tokens par test",
-    perTest: (n: string) => `${n} tokens par test`,
-    perMonth: (n: string) => `${n} tokens par mois en test quotidien`,
+    usage: (test: string, month: string) =>
+      `${test} tokens par test · ${month} par mois`,
     fits: "Offre adaptée",
     empty: "Indiquez votre périmètre pour voir l'offre adaptée.",
     beyond:
@@ -186,19 +183,16 @@ export const pricingContent = {
     calcLabel: "Estimate",
     calcTitle: "Which plan",
     calcAccent: "for your scope?",
-    calcSide:
-      "Enter what you want tested every day. The estimate follows the token rule.",
+    calcSide: "Enter what you want tested every day.",
     inputs: {
       ip: "IP addresses",
       api: "APIs",
       webapp: "Web applications",
     },
-    each: (n: number) => (n > 1 ? `${n} tokens each` : `${n} token each`),
     less: (what: string) => `Remove: ${what}`,
     more: (what: string) => `Add: ${what}`,
-    total: "Tokens per test",
-    perTest: (n: string) => `${n} tokens per test`,
-    perMonth: (n: string) => `${n} tokens per month with daily tests`,
+    usage: (test: string, month: string) =>
+      `${test} tokens per test · ${month} per month`,
     fits: "Matching plan",
     empty: "Enter your scope to see the matching plan.",
     beyond: "Above 100 tokens per test, we build the plan with you.",

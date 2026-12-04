@@ -64,7 +64,7 @@ describe("pricing page", () => {
     render(<Pricing />);
     const result = screen.getByRole("status");
     expect(result).toHaveTextContent(/30 tokens par test/);
-    expect(result).toHaveTextContent(/900 tokens par mois/);
+    expect(result).toHaveTextContent(/900 par mois/);
     expect(result).toHaveTextContent("Starter");
     const api = screen.getByRole("spinbutton", { name: "API" });
     fireEvent.change(api, { target: { value: "30" } });
