@@ -1,17 +1,70 @@
 import type { Locale } from "../../i18n/Language";
 
 /**
- * Membres de l'équipe. `role` ou `link` à `null` s'affiche comme un emplacement
- * « à compléter » : ne rien inventer. Ajouter chaque membre ici, puis passer
- * TEAM_PENDING à false quand la liste est complète.
+ * Membres de l'équipe, dans l'ordre d'affichage. `photo` : chemin sous /public
+ * (ex. "/team/enzo.jpg") ; à `null`, les initiales s'affichent à la place.
  */
 export const TEAM: {
   name: string;
-  role: Record<Locale, string> | null;
-  link: string | null;
-}[] = [{ name: "Enzo Gaggiotti", role: null, link: null }];
-
-export const TEAM_PENDING = true;
+  role: Record<Locale, string>;
+  bio?: Record<Locale, string>;
+  link: string;
+  photo: string | null;
+}[] = [
+  {
+    name: "Enzo Gaggiotti",
+    role: {
+      fr: "Pilotage, DevOps et infrastructure",
+      en: "Project lead, DevOps and infrastructure",
+    },
+    link: "https://fr.linkedin.com/in/enzo-gaggiotti-867a0229a",
+    photo: null,
+  },
+  {
+    name: "Antoine Béal",
+    role: {
+      fr: "Intelligence artificielle, backend et orchestration",
+      en: "Artificial intelligence, backend and orchestration",
+    },
+    bio: {
+      fr: "Avec Axel, les modèles et leur intégration dans les workflows Aegis.",
+      en: "With Axel, the models and their integration into Aegis workflows.",
+    },
+    link: "https://www.linkedin.com/in/antoine-b%C3%A9al-7b1565296",
+    photo: null,
+  },
+  {
+    name: "Axel Deliaud",
+    role: {
+      fr: "Intelligence artificielle et évaluation",
+      en: "Artificial intelligence and evaluation",
+    },
+    bio: {
+      fr: "Avec Antoine, les modèles, les prompts, les métriques et la qualité des résultats.",
+      en: "With Antoine, the models, prompts, metrics and quality of results.",
+    },
+    link: "https://fr.linkedin.com/in/axel-deliaud-69858a2a1",
+    photo: null,
+  },
+  {
+    name: "Charly Palliere",
+    role: {
+      fr: "Sécurité offensive et pentest",
+      en: "Offensive security and pentesting",
+    },
+    link: "https://fr.linkedin.com/in/charly-palliere-4b2b59297",
+    photo: null,
+  },
+  {
+    name: "Noé Merle",
+    role: {
+      fr: "Produit, UX et développement full-stack",
+      en: "Product, UX and full-stack development",
+    },
+    link: "https://fr.linkedin.com/in/no%C3%A9-merle-506bb62a8",
+    photo: null,
+  },
+];
 
 type Column = { title: string; text: string };
 type Ask = Column & { cta: string; href: string };
@@ -30,9 +83,6 @@ export const aboutContent: Record<
     teamTitle: string;
     teamAccent: string;
     teamSide: string;
-    todo: string;
-    todoRole: string;
-    todoMembers: string;
     profile: string;
     statusLabel: string;
     status: Column[];
@@ -60,10 +110,7 @@ export const aboutContent: Record<
     teamAccent: "construisent Aegis.",
     teamSide:
       "Une équipe d'étudiants d'Epitech Lyon, de l'agent Rust aux agents d'attaque.",
-    todo: "À compléter",
-    todoRole: "rôle sur le projet",
-    todoMembers: "les autres membres de l'équipe",
-    profile: "Profil",
+    profile: "LinkedIn",
     statusLabel: "Où nous en sommes",
     status: [
       {
@@ -122,10 +169,7 @@ export const aboutContent: Record<
     teamAccent: "building Aegis.",
     teamSide:
       "A team of Epitech Lyon students, from the Rust agent to the attack agents.",
-    todo: "To be completed",
-    todoRole: "role on the project",
-    todoMembers: "the other team members",
-    profile: "Profile",
+    profile: "LinkedIn",
     statusLabel: "Where we are",
     status: [
       {

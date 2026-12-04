@@ -6,7 +6,7 @@ import { Reveal, ScrollText, SmoothScroll } from "../site/motion";
 import "../home/home.css";
 import "../legal/legal.css";
 import "./about.css";
-import { TEAM, TEAM_PENDING, aboutContent } from "./aboutContent";
+import { TEAM, aboutContent } from "./aboutContent";
 
 const initials = (name: string) =>
   name
@@ -25,12 +25,6 @@ const askHref = (href: string, locale: string) =>
 export function AboutPage() {
   const { locale } = useLanguage();
   const c = aboutContent[locale];
-  const todo = (what: string) => (
-    <mark className="legal-todo">
-      [{c.todo} : {what}]
-    </mark>
-  );
-
   return (
     <SmoothScroll>
       <div className="lp tech about">
@@ -87,28 +81,33 @@ export function AboutPage() {
                     className="member"
                     delay={i * 0.06}
                   >
-                    <span className="member-mark" aria-hidden="true">
-                      {initials(m.name)}
-                    </span>
-                    <b>{m.name}</b>
-                    <span className="member-role">
-                      {m.role ? m.role[locale] : todo(c.todoRole)}
-                    </span>
-                    {m.link && (
-                      <a href={m.link} target="_blank" rel="noreferrer">
-                        {c.profile} →
-                      </a>
+                    {m.photo ? (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img
+                        className="member-mark"
+                        src={m.photo}
+                        alt=""
+                        width={64}
+                        height={64}
+                      />
+                    ) : (
+                      <span className="member-mark" aria-hidden="true">
+                        {initials(m.name)}
+                      </span>
                     )}
+                    <b>{m.name}</b>
+                    <span className="member-role">{m.role[locale]}</span>
+                    {m.bio && <p className="member-bio">{m.bio[locale]}</p>}
+                    <a
+                      href={m.link}
+                      target="_blank"
+                      rel="noreferrer"
+                      aria-label={`${c.profile} — ${m.name}`}
+                    >
+                      {c.profile} →
+                    </a>
                   </Reveal>
                 ))}
-                {TEAM_PENDING && (
-                  <li className="member pending">
-                    <span className="member-mark" aria-hidden="true">
-                      +
-                    </span>
-                    {todo(c.todoMembers)}
-                  </li>
-                )}
               </ul>
             </div>
           </section>

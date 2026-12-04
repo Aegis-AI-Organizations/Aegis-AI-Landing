@@ -28,7 +28,17 @@ describe("about page", () => {
     expect(
       main.getByText(/projet étudiant d'Epitech Lyon/),
     ).toBeInTheDocument();
-    expect(main.getByText("Enzo Gaggiotti")).toBeInTheDocument();
+    for (const name of [
+      "Enzo Gaggiotti",
+      "Antoine Béal",
+      "Axel Deliaud",
+      "Charly Palliere",
+      "Noé Merle",
+    ])
+      expect(
+        main.getByRole("link", { name: `LinkedIn — ${name}` }),
+      ).toHaveAttribute("href", expect.stringContaining("linkedin.com/in/"));
+    expect(container.querySelectorAll(".legal-todo")).toHaveLength(0);
     expect(
       main.getByRole("link", { name: /Candidater au pilote/ }),
     ).toHaveAttribute("href", "/fr/candidature/pilot");
