@@ -47,8 +47,6 @@ export const pricingContent = {
     contact: "Nous contacter",
     quoteSubject: "Offre Entreprise Aegis AI",
     startWithPilot: "Commencer par le pilote",
-    pilotBannerTitle: "Aujourd'hui : pilote gratuit de 90 jours.",
-    pilotBannerText: "3 places, sans engagement, accès complet au produit.",
     scopeLabel: "Estimer pour mon périmètre",
     tokenDef: "1 token = 1 cible testée une fois",
 
@@ -148,8 +146,6 @@ export const pricingContent = {
     contact: "Contact us",
     quoteSubject: "Aegis AI Enterprise plan",
     startWithPilot: "Start with the pilot",
-    pilotBannerTitle: "Today: a free 90-day pilot.",
-    pilotBannerText: "3 seats, no commitment, full product access.",
     scopeLabel: "Estimate for my scope",
     tokenDef: "1 token = 1 target tested once",
 

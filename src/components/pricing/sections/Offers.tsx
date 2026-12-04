@@ -35,22 +35,11 @@ export function Offers() {
   const step = (k: (typeof KINDS)[number], d: number) =>
     setP((prev) => ({ ...prev, [k]: Math.min(MAX, Math.max(0, prev[k] + d)) }));
 
-  const paid = plans.filter((x) => x.id !== "pilote");
-
   return (
     <section className="sec offers" id="offres">
       <div className="wrap">
-        <div className="pilot-banner">
-          <p>
-            <b>{c.pilotBannerTitle}</b> {c.pilotBannerText}
-          </p>
-          <a className="btn primary" href={`/${locale}/candidature/pilot`}>
-            {c.pilotCta}
-          </a>
-        </div>
-
         <ol className="plan-grid">
-          {paid.map((plan, i) => {
+          {plans.map((plan, i) => {
             const isFit = plan.id === fit;
             return (
               <Reveal
@@ -63,20 +52,31 @@ export function Offers() {
                 {isFit && <span className="plan-flag">{c.fits}</span>}
                 <span className="label">{c.names[plan.id]}</span>
                 <b className="plan-price">
-                  {plan.price === null ? c.prices.quote : `${plan.price} €`}
+                  {plan.price === 0
+                    ? c.prices.free
+                    : plan.price === null
+                      ? c.prices.quote
+                      : `${plan.price} €`}
                   {plan.price ? <small> {c.month}</small> : null}
                 </b>
                 <span className="plan-volume">
                   {plan.tokens
                     ? c.tokensMonth(fmt(plan.tokens))
-                    : c.volumes.entreprise}
+                    : c.volumes[plan.id as "pilote" | "entreprise"]}
                 </span>
                 <ul>
                   {c.features[plan.id].map((f) => (
                     <li key={f}>{f}</li>
                   ))}
                 </ul>
-                {plan.id === "entreprise" ? (
+                {plan.id === "pilote" ? (
+                  <a
+                    className="btn primary"
+                    href={`/${locale}/candidature/pilot`}
+                  >
+                    {c.pilotCta}
+                  </a>
+                ) : plan.id === "entreprise" ? (
                   <a className="btn ghost" href={contactHref(c.quoteSubject)}>
                     {c.contact}
                   </a>

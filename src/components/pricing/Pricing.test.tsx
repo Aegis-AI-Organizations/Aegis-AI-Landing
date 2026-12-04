@@ -89,17 +89,12 @@ describe("pricing page", () => {
     expect(container.querySelector(".plan.fit")).toBeNull();
   });
 
-  it("shows the pilot first, then three paid plans with the same kind of action", () => {
+  it("shows the pilot as the first offer of the grid", () => {
     const { container } = render(<Pricing />);
-    const banner = within(
-      container.querySelector(".pilot-banner") as HTMLElement,
-    );
-    expect(banner.getByText(/pilote gratuit de 90 jours/)).toBeInTheDocument();
-    expect(
-      banner.getByRole("link", { name: /Démarrer un pilote/ }),
-    ).toHaveAttribute("href", "/fr/candidature/pilot");
+    expect(container.querySelector(".pilot-banner")).toBeNull();
     const cols = container.querySelectorAll(".plan-grid .plan");
     expect([...cols].map((c) => c.getAttribute("data-plan"))).toEqual([
+      "pilote",
       "starter",
       "pro",
       "entreprise",
@@ -108,8 +103,9 @@ describe("pricing page", () => {
       within(
         container.querySelector(`.plan[data-plan="${id}"]`) as HTMLElement,
       );
+    expect(plan("pilote").getByText("Gratuit")).toBeInTheDocument();
     expect(
-      plan("starter").getByRole("link", { name: /Commencer par le pilote/ }),
+      plan("pilote").getByRole("link", { name: /Démarrer un pilote/ }),
     ).toHaveAttribute("href", "/fr/candidature/pilot");
     expect(
       plan("entreprise").getByRole("link", { name: /Nous contacter/ }),
