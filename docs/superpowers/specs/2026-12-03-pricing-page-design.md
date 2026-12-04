@@ -81,3 +81,18 @@ Validée par Enzo après essai sur la vraie page (les maquettes refaites à la m
 5. FAQ (la règle des tokens y est expliquée), puis bloc pilote.
 
 L'estimateur est supprimé : les exemples de périmètre de chaque offre suffisent, et le pilote mesure le périmètre réel.
+
+## Révision : modèle B (2026-12-04)
+
+Retour d'Enzo : Starter et Pro ne différaient que par le volume, et le saut de Pro (249 €) à Entreprise (sur devis) était trop grand. Décision : quatre offres, Entreprise remplacée par Business avec un prix d'entrée public. La slide « Modèle commercial » a été refaite et validée sur ce modèle.
+
+| Offre    | Prix              | Tokens / mois | Test quotidien | Environnements | Utilisateurs | Support     |
+| -------- | ----------------- | ------------- | -------------- | -------------- | ------------ | ----------- |
+| Pilote   | Gratuit, 90 jours | défini        | défini         | défini         | défini       | équipe      |
+| Starter  | 99 €              | 900           | ≤ 30 tokens    | 1              | 3            | e-mail      |
+| Pro      | 249 €             | 3 000         | ≤ 100 tokens   | 3              | 10           | prioritaire |
+| Business | dès 699 €         | dès 9 000     | > 100 tokens   | illimités      | illimités    | dédié       |
+
+- Business inclut aussi le multi-cluster et le canal MSP/MSSP (marge de 30 % : interne, jamais sur le site).
+- 699 € correspond à un test quotidien jusqu'à 300 tokens (300 × 30 = 9 000) ; au-delà, volume et prix se discutent.
+- **À implémenter avant l'ouverture des souscriptions** : la plateforme n'applique encore aucune limite d'environnements ni d'utilisateurs par offre.
