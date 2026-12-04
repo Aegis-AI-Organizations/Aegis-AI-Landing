@@ -53,6 +53,10 @@ export function Compare() {
                         <span className="no" aria-label={c.no} role="img">
                           —
                         </span>
+                      ) : v === "—" ? (
+                        <span className="no" aria-label={c.na} role="img">
+                          —
+                        </span>
                       ) : (
                         v
                       )}

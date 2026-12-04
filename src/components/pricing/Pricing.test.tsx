@@ -100,7 +100,7 @@ describe("pricing page", () => {
       row("Tokens par mois")
         .getAllByRole("cell")
         .map((c) => c.textContent),
-    ).toEqual(["Définis avec vous", "900", "3 000", "Dès 9 000"]);
+    ).toEqual(["Sur mesure", "900", "3 000", "Dès 9 000"]);
     expect(row("Produit complet").getAllByLabelText("Inclus")).toHaveLength(4);
     expect(row("Revente MSP / MSSP").getAllByLabelText("Inclus")).toHaveLength(
       1,
@@ -169,6 +169,13 @@ describe("pricing page", () => {
     ).toHaveAttribute("href", "/fr/candidature/pilot");
     expect(screen.queryByText(/design partner/i)).toBeNull();
     expect(screen.getByText("Programme pilote")).toBeInTheDocument();
+  });
+
+  it("says who is behind Aegis in the FAQ", () => {
+    render(<Pricing />);
+    expect(
+      screen.getByRole("button", { name: /Qui est derrière Aegis/ }),
+    ).toBeInTheDocument();
   });
 
   it("follows the platform token rule", () => {

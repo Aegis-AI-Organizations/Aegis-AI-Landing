@@ -335,9 +335,6 @@
 }
 .lp .compare td {
   width: 17%;
-  color: var(--muted);
-}
-.lp .compare td.lead-col {
   color: var(--fg-2);
 }
 .lp .compare .yes {

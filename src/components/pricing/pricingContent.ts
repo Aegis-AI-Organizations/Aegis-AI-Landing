@@ -122,15 +122,16 @@ export const pricingContent = {
     compareCaption: "Comparer les offres",
     yes: "Inclus",
     no: "Non inclus",
+    na: "Non applicable",
     compare: [
       ["Durée", ["90 jours", "Mensuel", "Mensuel", "Mensuel"]],
-      ["Tokens par mois", ["Définis avec vous", "900", "3 000", "Dès 9 000"]],
+      ["Tokens par mois", ["Sur mesure", "900", "3 000", "Dès 9 000"]],
       [
         "Périmètre testé chaque jour",
-        ["Défini avec vous", "≤ 30 tokens", "≤ 100 tokens", "> 100 tokens"],
+        ["—", "≤ 30 tokens", "≤ 100 tokens", "> 100 tokens"],
       ],
-      ["Environnements", ["Définis avec vous", "1", "3", "Illimités"]],
-      ["Utilisateurs", ["Définis avec vous", "3", "10", "Illimités"]],
+      ["Environnements", ["—", "1", "3", "Illimités"]],
+      ["Utilisateurs", ["—", "3", "10", "Illimités"]],
       ["Support", ["Équipe Aegis", "E-mail", "Prioritaire", "Dédié"]],
       ["Produit complet", [true, true, true, true]],
       ["Multi-cluster", [false, false, false, true]],
@@ -162,6 +163,10 @@ export const pricingContent = {
       [
         "Puis-je déjà souscrire ?",
         "Pas encore. Aegis est en bêta privée : la seule offre ouverte est le pilote gratuit de 90 jours, pour 3 équipes.",
+      ],
+      [
+        "Qui est derrière Aegis\u00a0?",
+        "Une équipe d'étudiants d'Epitech Lyon qui construit Aegis pour en faire une entreprise. C'est pour ça que nous cherchons nos premiers pilotes\u00a0: vous testez gratuitement, et vos retours façonnent le produit.",
       ],
     ],
   },
@@ -250,15 +255,16 @@ export const pricingContent = {
     compareCaption: "Compare the plans",
     yes: "Included",
     no: "Not included",
+    na: "Not applicable",
     compare: [
       ["Duration", ["90 days", "Monthly", "Monthly", "Monthly"]],
-      ["Tokens per month", ["Set with you", "900", "3,000", "From 9,000"]],
+      ["Tokens per month", ["Tailored", "900", "3,000", "From 9,000"]],
       [
         "Scope tested every day",
-        ["Set with you", "≤ 30 tokens", "≤ 100 tokens", "> 100 tokens"],
+        ["—", "≤ 30 tokens", "≤ 100 tokens", "> 100 tokens"],
       ],
-      ["Environments", ["Set with you", "1", "3", "Unlimited"]],
-      ["Users", ["Set with you", "3", "10", "Unlimited"]],
+      ["Environments", ["—", "1", "3", "Unlimited"]],
+      ["Users", ["—", "3", "10", "Unlimited"]],
       ["Support", ["Aegis team", "Email", "Priority", "Dedicated"]],
       ["Full product", [true, true, true, true]],
       ["Multi-cluster", [false, false, false, true]],
@@ -289,6 +295,10 @@ export const pricingContent = {
       [
         "Can I subscribe now?",
         "Not yet. Aegis is in private beta: the only open offer is the free 90-day pilot, for 3 teams.",
+      ],
+      [
+        "Who is behind Aegis?",
+        "A team of Epitech Lyon students building Aegis to turn it into a company. That is why we are looking for our first pilots: you test for free, and your feedback shapes the product.",
       ],
     ],
   },
