@@ -43,29 +43,18 @@ export const pricingContent = {
     title: "Votre infrastructure,",
     accent: "attaquée chaque jour.",
     intro:
-      "Voici les tarifs prévus à l'ouverture des souscriptions. Aujourd'hui, Aegis se découvre avec un pilote gratuit de 90 jours.",
+      "Tarifs prévus à l'ouverture des souscriptions. Aujourd'hui, commencez par un pilote gratuit de 90 jours.",
     pilotCta: "Démarrer un pilote",
-    seePlans: "Voir les offres",
+    contact: "Nous contacter",
+    quoteSubject: "Offre Entreprise Aegis AI",
+    soon: "Ouverture prochaine",
+    scopeLabel: "Votre périmètre",
+    tokenDef: "1 token = 1 cible testée une fois",
 
     tokensLabel: "Le token",
-    tokensTitle: "Un token,",
-    tokensAccent: "une cible testée une fois.",
-    tokensSide:
-      "C'est la règle que la plateforme applique avant chaque test : vous savez toujours ce qu'un test va consommer.",
     targets: { ip: "Adresse IP", api: "API", webapp: "Application web" },
-    tokenUnit: (n: number) => (n > 1 ? `${n} tokens` : `${n} token`),
     rolloverTitle: "Les tokens non utilisés sont reportés.",
-    rolloverText:
-      "Un mois calme ne vous fait rien perdre : le solde passe au mois suivant.",
-    exampleTitle: "Exemple",
-    exampleLine: "1 application web, 5 API et 10 adresses IP",
-    exampleMath: "5 + 15 + 10 = 30 tokens par test",
-    exampleMonth: "× 30 jours = 900 tokens par mois, soit l'offre Starter.",
 
-    calcLabel: "Estimer",
-    calcTitle: "Quelle offre",
-    calcAccent: "pour votre périmètre ?",
-    calcSide: "Indiquez ce que vous voulez faire tester chaque jour.",
     inputs: {
       ip: "Adresses IP",
       api: "API",
@@ -75,16 +64,9 @@ export const pricingContent = {
     more: (what: string) => `Ajouter : ${what}`,
     usage: (test: string, month: string) =>
       `${test} tokens par test · ${month} par mois`,
-    fits: "Offre adaptée",
+    fits: "Adaptée à votre périmètre",
     empty: "Indiquez votre périmètre pour voir l'offre adaptée.",
-    beyond:
-      "Au-delà de 100 tokens par test, nous construisons l'offre avec vous.",
 
-    plansLabel: "Les offres",
-    plansTitle: "Quatre offres,",
-    plansAccent: "un même produit.",
-    plansSide:
-      "Toutes les offres donnent accès au produit complet. Seul le périmètre testé chaque jour change.",
     month: "/ mois",
     tokensMonth: (n: string) => `${n} tokens / mois`,
     names: {
@@ -161,29 +143,18 @@ export const pricingContent = {
     title: "Your infrastructure,",
     accent: "attacked every day.",
     intro:
-      "These are the prices planned for when subscriptions open. Today, Aegis starts with a free 90-day pilot.",
+      "Prices planned for when subscriptions open. Today, start with a free 90-day pilot.",
     pilotCta: "Start a pilot",
-    seePlans: "See the plans",
+    contact: "Contact us",
+    quoteSubject: "Aegis AI Enterprise plan",
+    soon: "Opening soon",
+    scopeLabel: "Your scope",
+    tokenDef: "1 token = 1 target tested once",
 
     tokensLabel: "The token",
-    tokensTitle: "One token,",
-    tokensAccent: "one target tested once.",
-    tokensSide:
-      "This is the rule the platform applies before every test: you always know what a test will consume.",
     targets: { ip: "IP address", api: "API", webapp: "Web application" },
-    tokenUnit: (n: number) => (n > 1 ? `${n} tokens` : `${n} token`),
     rolloverTitle: "Unused tokens roll over.",
-    rolloverText:
-      "A quiet month costs you nothing: the balance carries over to the next one.",
-    exampleTitle: "Example",
-    exampleLine: "1 web application, 5 APIs and 10 IP addresses",
-    exampleMath: "5 + 15 + 10 = 30 tokens per test",
-    exampleMonth: "× 30 days = 900 tokens per month: the Starter plan.",
 
-    calcLabel: "Estimate",
-    calcTitle: "Which plan",
-    calcAccent: "for your scope?",
-    calcSide: "Enter what you want tested every day.",
     inputs: {
       ip: "IP addresses",
       api: "APIs",
@@ -193,15 +164,9 @@ export const pricingContent = {
     more: (what: string) => `Add: ${what}`,
     usage: (test: string, month: string) =>
       `${test} tokens per test · ${month} per month`,
-    fits: "Matching plan",
+    fits: "Fits your scope",
     empty: "Enter your scope to see the matching plan.",
-    beyond: "Above 100 tokens per test, we build the plan with you.",
 
-    plansLabel: "Plans",
-    plansTitle: "Four plans,",
-    plansAccent: "one product.",
-    plansSide:
-      "Every plan gives access to the full product. Only the scope tested each day changes.",
     month: "/ month",
     tokensMonth: (n: string) => `${n} tokens / month`,
     names: {

@@ -18,92 +18,54 @@
   max-width: 52ch;
 }
 
-/* La règle du token : trois chiffres en grand. */
-.lp .token-rule {
-  list-style: none;
-  margin: 0;
-  padding: 0;
+/* Le périmètre : un bandeau au-dessus des offres. */
+.lp .offers {
+  padding-top: var(--space-6);
+}
+.lp .scope-bar {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: var(--space-6);
-}
-.lp .token-rule li {
-  display: grid;
-  gap: var(--space-2);
-  align-content: start;
-  padding-top: var(--space-5);
-  border-top: 1px solid var(--line);
-}
-.lp .token-kind {
-  font: 500 var(--fs-label) / 1.4 var(--ui);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--muted);
-}
-.lp .token-rule b {
-  font: 500 clamp(56px, 6vw, 88px) / 1 var(--display);
-  letter-spacing: -0.04em;
-  color: var(--accent-ink);
-}
-.lp .token-unit {
-  color: var(--muted);
-}
-.lp .token-notes {
-  margin-top: var(--space-8);
-  grid-template-columns: 1.2fr 1fr;
-  gap: var(--space-8);
-}
-.lp .token-notes p {
-  color: var(--muted);
-}
-.lp .token-math {
-  display: grid;
-  gap: var(--space-1);
-}
-.lp .token-math code {
-  font: 500 var(--fs-body) / 1.5 var(--mono);
-  color: var(--fg);
-}
-
-/* Calculateur : champs à gauche, résultat à droite, sur la grille de l'en-tête. */
-.lp .calc {
-  display: grid;
-  grid-template-columns: 1.2fr 1fr;
-  gap: var(--space-8);
-  align-items: start;
-}
-.lp .calc-inputs {
-  display: grid;
-}
-/* Ligne : nom et coût unitaire | − valeur + | sous-total en tokens. */
-.lp .calc-field {
-  display: grid;
-  grid-template-columns: 1fr auto;
+  grid-template-columns: auto 1fr auto;
   align-items: center;
-  gap: var(--space-5);
+  gap: var(--space-6);
   padding: var(--space-5) 0;
+  margin-bottom: var(--space-7);
   border-top: 1px solid var(--line);
-}
-.lp .calc-field:last-child {
   border-bottom: 1px solid var(--line);
 }
-.lp .calc-field label {
-  font: 500 var(--fs-h3) / 1.3 var(--display);
-  color: var(--fg);
+.lp .scope-fields {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-6);
+}
+.lp .scope-field {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+.lp .scope-field label {
+  color: var(--fg-2);
+  white-space: nowrap;
+}
+.lp .scope-result {
+  margin: 0;
+  white-space: nowrap;
+  font-size: var(--fs-small);
+  color: var(--muted);
+  text-align: right;
 }
 .lp .calc-step {
   display: flex;
   align-items: center;
-  gap: var(--space-2);
+  gap: var(--space-1);
 }
 .lp .calc-step button {
-  width: 36px;
-  height: 36px;
+  width: 30px;
+  height: 30px;
   border: 1px solid var(--line-2);
   border-radius: 50%;
   background: none;
   color: var(--fg-2);
-  font: 400 20px / 1 var(--ui);
+  font: 400 18px / 1 var(--ui);
   cursor: pointer;
   transition:
     color 0.2s,
@@ -123,15 +85,14 @@
   outline: 2px solid var(--accent-ink);
   outline-offset: 2px;
 }
-/* Valeur saisissable, sans cadre ni flèches natives. */
 .lp .calc-step input {
-  width: 3.2ch;
+  width: 3ch;
   padding: 0;
   border: 0;
   border-bottom: 1px solid transparent;
   background: none;
   color: var(--fg);
-  font: 500 clamp(22px, 2vw, 28px) / 1.2 var(--display);
+  font: 500 var(--fs-h3) / 1.2 var(--display);
   text-align: center;
   appearance: textfield;
   -moz-appearance: textfield;
@@ -148,67 +109,61 @@
   outline: none;
   border-bottom-color: var(--accent-ink);
 }
-.lp .calc-result {
-  display: grid;
-  gap: var(--space-1);
-  align-content: start;
-  padding-top: var(--space-5);
-  border-top: 2px solid var(--accent);
-}
-.lp .calc-plan {
-  font: 500 clamp(40px, 4vw, 56px) / 1.05 var(--display);
-  letter-spacing: -0.03em;
-  color: var(--fg);
-  margin: var(--space-2) 0 var(--space-1);
-}
-.lp .calc-price {
-  font: 500 var(--fs-h3) / 1.3 var(--display);
-  color: var(--fg-2);
-  margin-bottom: var(--space-3);
-}
-.lp .calc-line {
-  font: 400 var(--fs-body) / 1.6 var(--ui);
-  color: var(--muted);
-}
-.lp .calc-note {
-  color: var(--muted);
-  max-width: 40ch;
-}
 
-/* Les offres : quatre colonnes ouvertes, Pro marquée d'un filet bleu. */
+/* Les offres : quatre colonnes en grand ; l'offre adaptée s'allume. */
 .lp .plans {
   list-style: none;
   margin: 0;
   padding: 0;
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: var(--space-6);
+  gap: var(--space-5);
 }
 .lp .plan {
   display: grid;
+  grid-template-rows: auto auto auto auto 1fr auto;
   gap: var(--space-3);
-  align-content: start;
-  padding-top: var(--space-5);
-  border-top: 1px solid var(--line);
+  padding: var(--space-5) var(--space-5) var(--space-6);
+  border-top: 1px solid var(--line-2);
+  border-radius: 0 0 14px 14px;
+  transition:
+    background 0.35s,
+    border-color 0.35s;
 }
-.lp .plan.hi {
+.lp .plan.fit {
   border-top: 2px solid var(--accent);
+  background: linear-gradient(
+    180deg,
+    color-mix(in oklch, var(--accent) 14%, transparent),
+    transparent 75%
+  );
+}
+.lp .plan-flag {
+  min-height: 1.4em;
+  font: 500 var(--fs-label) / 1.4 var(--ui);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-ink);
+}
+.lp .plan .label {
+  color: var(--fg-2);
 }
 .lp .plan-price {
-  font: 500 clamp(30px, 2.8vw, 40px) / 1.1 var(--display);
-  letter-spacing: -0.02em;
+  font: 500 clamp(36px, 3.4vw, 52px) / 1.05 var(--display);
+  letter-spacing: -0.03em;
   color: var(--fg);
 }
 .lp .plan-price small {
-  font-size: 0.5em;
+  font-size: 0.4em;
   font-weight: 400;
   color: var(--muted);
   letter-spacing: 0;
 }
 .lp .plan-volume {
-  font: 400 var(--fs-small) / 1.5 var(--mono);
+  font: 500 var(--fs-body) / 1.4 var(--ui);
   color: var(--fg-2);
   padding-bottom: var(--space-3);
+  border-bottom: 1px solid var(--line);
 }
 .lp .plan ul {
   list-style: none;
@@ -216,6 +171,7 @@
   padding: 0;
   display: grid;
   gap: var(--space-2);
+  align-content: start;
 }
 .lp .plan li {
   position: relative;
@@ -229,14 +185,48 @@
   left: 0;
   color: var(--accent-ink);
 }
-.lp .plans-foot {
-  display: grid;
-  gap: var(--space-3);
-  margin-top: var(--space-7);
-  padding-top: var(--space-5);
+.lp .plan-cta {
+  padding-top: var(--space-4);
+}
+.lp .plan-cta .btn {
+  width: 100%;
+  justify-content: center;
+}
+.lp .plan-soon {
+  display: block;
+  padding: 10px 0;
+  text-align: center;
+  font-size: var(--fs-small);
+  color: var(--faint);
+}
+
+/* La règle des tokens, en une ligne sous les offres. */
+.lp .token-rule {
+  list-style: none;
+  margin: var(--space-7) 0 0;
+  padding: var(--space-4) 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-2) var(--space-6);
   border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+}
+.lp .token-rule .token-def {
+  color: var(--fg);
+  font-weight: 500;
+}
+.lp .token-rule b {
+  margin-left: var(--space-1);
+  font: 500 var(--fs-h3) / 1 var(--display);
+  color: var(--accent-ink);
+}
+.lp .token-rule .token-roll {
+  margin-left: auto;
 }
 .lp .plans-base {
+  margin: var(--space-5) 0 var(--space-2);
   color: var(--muted);
 }
 .lp .plans-base b {
@@ -245,36 +235,42 @@
   margin-right: var(--space-2);
 }
 
+@media (max-width: 1100px) {
+  .lp .scope-bar {
+    grid-template-columns: 1fr;
+    gap: var(--space-4);
+  }
+  .lp .scope-fields {
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    gap: var(--space-4) var(--space-6);
+  }
+  .lp .scope-result {
+    text-align: left;
+    white-space: normal;
+  }
+}
 @media (max-width: 980px) {
   .lp .pricing-hero {
     padding-top: 128px;
   }
   .lp .plans {
     grid-template-columns: 1fr 1fr;
-    row-gap: var(--space-7);
   }
-  .lp .calc,
-  .lp .token-notes {
-    grid-template-columns: 1fr;
-    gap: var(--space-6);
+  .lp .token-rule .token-roll {
+    margin-left: 0;
   }
 }
 @media (max-width: 600px) {
-  .lp .calc-field {
-    gap: var(--space-3);
-  }
-  .lp .calc-step {
-    gap: var(--space-1);
-  }
-  .lp .calc-step button {
-    width: 32px;
-    height: 32px;
-  }
-  .lp .token-rule {
-    grid-template-columns: 1fr;
-    gap: var(--space-5);
-  }
   .lp .plans {
     grid-template-columns: 1fr;
+  }
+  .lp .scope-fields {
+    display: grid;
+    gap: var(--space-3);
+  }
+  .lp .scope-field {
+    justify-content: space-between;
+    width: 100%;
   }
 }

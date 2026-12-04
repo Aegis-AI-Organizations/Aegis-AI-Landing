@@ -4,11 +4,9 @@ import { SmoothScroll } from "../site/motion";
 import "../home/home.css";
 import { Pilot } from "../home/sections/Pilot";
 import "./pricing.css";
-import { Calculator } from "./sections/Calculator";
-import { Plans } from "./sections/Plans";
+import { Offers } from "./sections/Offers";
 import { PricingFaq } from "./sections/PricingFaq";
 import { PricingHero } from "./sections/PricingHero";
-import { Tokens } from "./sections/Tokens";
 
 export default function Pricing() {
   return (
@@ -17,9 +15,7 @@ export default function Pricing() {
         <SiteNav page="pricing" />
         <main>
           <PricingHero />
-          <Tokens />
-          <Calculator />
-          <Plans />
+          <Offers />
           <PricingFaq />
           <Pilot />
         </main>

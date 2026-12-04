@@ -50,3 +50,12 @@ Retirés : tableau comparatif, curseur en tokens, « Explorer la démonstration 
 ## Laissé au constructeur
 
 Mise en page exacte, bornes et valeurs par défaut du calculateur, rédaction des réponses de FAQ à partir de ce document.
+
+## Révision : les offres d'abord
+
+Retour d'Enzo : page peu convaincante. Diagnostic validé : prix trop tardifs, offres visuellement faibles, calculateur déconnecté des offres, sections toutes identiques. Nouvelle structure (on pourra ajouter des informations en dessous ensuite) :
+
+1. Hero court, centré : titre et une phrase.
+2. Les offres en grand, avec le sélecteur de périmètre (IP, API, applications web) au-dessus : l'offre adaptée s'allume dans la grille. Chaque offre a son action (pilote : candidature ; Entreprise : contact ; Starter et Pro : ouverture prochaine).
+3. La règle des tokens en un bandeau compact sous les offres (IP 1 · API 3 · application web 5 · tokens reportés).
+4. FAQ, puis bloc pilote.

@@ -51,59 +51,61 @@ describe("pricing page", () => {
     ).toHaveLength(0);
   });
 
-  it("explains the token rule", () => {
+  it("explains the token rule right under the offers", () => {
     const { container } = render(<Pricing />);
     const rule = container.querySelector(".token-rule") as HTMLElement;
     expect(rule).toHaveTextContent(/IP.*1/);
     expect(rule).toHaveTextContent(/API.*3/);
     expect(rule).toHaveTextContent(/Application web.*5/);
-    expect(screen.getAllByText(/reportés/).length).toBeGreaterThan(0);
+    expect(rule).toHaveTextContent(/reportés/);
+    const offers = container.querySelector("#offres") as HTMLElement;
+    expect(offers.contains(rule)).toBe(true);
   });
 
-  it("estimates the plan from the perimeter", () => {
-    render(<Pricing />);
-    const result = screen.getByRole("status");
-    expect(result).toHaveTextContent(/30 tokens par test/);
-    expect(result).toHaveTextContent(/900 par mois/);
-    expect(result).toHaveTextContent("Starter");
+  it("lights up the plan that fits the perimeter", () => {
+    const { container } = render(<Pricing />);
+    const fit = () =>
+      container.querySelector(".plan.fit .label")?.textContent ?? "";
+    expect(screen.getByRole("status")).toHaveTextContent(
+      /30 tokens par test · 900 par mois/,
+    );
+    expect(fit()).toBe("Starter");
     const api = screen.getByRole("spinbutton", { name: "API" });
+    fireEvent.click(screen.getByRole("button", { name: "Ajouter : API" }));
+    expect(api).toHaveValue(6);
+    expect(screen.getByRole("status")).toHaveTextContent(/33 tokens par test/);
+    expect(fit()).toBe("Pro");
     fireEvent.change(api, { target: { value: "30" } });
-    expect(screen.getByRole("status")).toHaveTextContent("Entreprise");
+    expect(fit()).toBe("Entreprise");
     fireEvent.change(api, { target: { value: "-5" } });
     expect(api).toHaveValue(0);
-    for (const name of ["Adresses IP", "API", "Applications web"])
+    fireEvent.click(screen.getByRole("button", { name: "Retirer : API" }));
+    expect(api).toHaveValue(0);
+    for (const name of ["Adresses IP", "Applications web"])
       fireEvent.change(screen.getByRole("spinbutton", { name }), {
         target: { value: "0" },
       });
     expect(screen.getByRole("status")).toHaveTextContent(
       /Indiquez votre périmètre/,
     );
+    expect(container.querySelector(".plan.fit")).toBeNull();
   });
 
-  it("adjusts the perimeter with the − and + buttons", () => {
-    render(<Pricing />);
-    const api = screen.getByRole("spinbutton", { name: "API" });
-    fireEvent.click(screen.getByRole("button", { name: "Ajouter : API" }));
-    expect(api).toHaveValue(6);
-    expect(screen.getByRole("status")).toHaveTextContent(/33 tokens par test/);
-    expect(screen.getByRole("status")).toHaveTextContent("Pro");
-    expect(screen.getByRole("status")).toHaveTextContent(/249 €/);
-    fireEvent.click(screen.getByRole("button", { name: "Retirer : API" }));
-    expect(api).toHaveValue(5);
-    fireEvent.change(api, { target: { value: "0" } });
-    expect(
-      screen.getByRole("button", { name: "Retirer : API" }),
-    ).toBeDisabled();
-  });
-
-  it("puts the free pilot first and last", () => {
+  it("gives every offer a next step", () => {
     const { container } = render(<Pricing />);
-    const hero = within(
-      container.querySelector(".pricing-hero") as HTMLElement,
-    );
+    const plan = (id: string) =>
+      within(
+        container.querySelector(`.plan[data-plan="${id}"]`) as HTMLElement,
+      );
     expect(
-      hero.getByRole("link", { name: /Démarrer un pilote/ }),
+      plan("pilote").getByRole("link", { name: /Démarrer un pilote/ }),
     ).toHaveAttribute("href", "/fr/candidature/pilot");
+    expect(
+      plan("entreprise").getByRole("link", { name: /Nous contacter/ }),
+    ).toHaveAttribute("href", expect.stringContaining("mailto:"));
+    expect(
+      plan("starter").getByText(/Ouverture prochaine/),
+    ).toBeInTheDocument();
     const pilot = within(container.querySelector("#pilote") as HTMLElement);
     expect(
       pilot.getByRole("link", { name: /Démarrer un pilote/ }),
