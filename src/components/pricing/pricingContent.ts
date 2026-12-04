@@ -14,14 +14,14 @@ export type Perimeter = { ip: number; api: number; webapp: number };
 export const tokensPerTest = ({ ip, api, webapp }: Perimeter) =>
   ip * TOKEN_COST.ip + api * TOKEN_COST.api + webapp * TOKEN_COST.webapp;
 
-export type PlanId = "pilote" | "starter" | "pro" | "entreprise";
+export type PlanId = "pilote" | "starter" | "pro" | "business";
 
 /** Source unique des montants : la slide « Modèle commercial » validée. */
-export const plans: { id: PlanId; price: number | null }[] = [
+export const plans: { id: PlanId; price: number; from?: boolean }[] = [
   { id: "pilote", price: 0 },
   { id: "starter", price: 99 },
   { id: "pro", price: 249 },
-  { id: "entreprise", price: null },
+  { id: "business", price: 699, from: true },
 ];
 
 /** Offre payante adaptée au coût d'un test quotidien ; null si le périmètre est vide. */
@@ -29,7 +29,7 @@ export function recommend(perTest: number): Exclude<PlanId, "pilote"> | null {
   if (perTest <= 0) return null;
   if (perTest <= 30) return "starter";
   if (perTest <= 100) return "pro";
-  return "entreprise";
+  return "business";
 }
 
 export const pricingContent = {
@@ -43,43 +43,46 @@ export const pricingContent = {
       pilote: "Pilote",
       starter: "Starter",
       pro: "Pro",
-      entreprise: "Entreprise",
+      business: "Business",
     },
-    quote: "Sur devis",
+    from: "dès",
     per: {
       pilote: "pendant 90 jours · 3 places",
       starter: "par mois, hors taxes",
       pro: "par mois, hors taxes",
-      entreprise: "volume sur mesure",
+      business: "par mois, hors taxes",
     },
     descs: {
       pilote: "Découvrez Aegis sur votre propre infrastructure.",
       starter: "Une petite infrastructure, testée chaque jour.",
-      pro: "Plusieurs applications et API, testées chaque jour.",
-      entreprise: "Multi-cluster, interlocuteur dédié, revente MSP.",
+      pro: "Plusieurs environnements et une équipe, testés chaque jour.",
+      business: "Une grande infrastructure, multi-cluster ou revendue.",
     },
     features: {
       pilote: ["Sans engagement", "Sans carte bancaire", "Accès complet"],
       starter: [
         "900 tokens par mois",
-        "Jusqu'à 30 tokens par test",
-        "Accès complet",
+        "Test quotidien ≤ 30 tokens",
+        "1 environnement · 3 utilisateurs",
+        "Support e-mail",
       ],
       pro: [
         "3 000 tokens par mois",
-        "Jusqu'à 100 tokens par test",
-        "Accès complet",
+        "Test quotidien ≤ 100 tokens",
+        "3 environnements · 10 utilisateurs",
+        "Support prioritaire",
       ],
-      entreprise: [
-        "Au-delà de 100 tokens",
+      business: [
+        "Dès 9 000 tokens par mois",
+        "Au-delà de 100 tokens par test",
+        "Environnements illimités",
         "Accompagnement dédié",
-        "Accès complet",
       ],
     },
     pilotCta: "Démarrer un pilote",
     soon: "Ouverture prochaine",
     contact: "Nous contacter",
-    quoteSubject: "Offre Entreprise Aegis AI",
+    quoteSubject: "Offre Business Aegis AI",
     trust: [
       ["Sans engagement", "Arrêtez quand vous voulez."],
       ["Tokens reportés", "Un mois calme ne vous coûte rien."],
@@ -101,25 +104,27 @@ export const pricingContent = {
     empty: "Indiquez votre périmètre pour voir l'offre adaptée.",
     simPilot: "Aujourd'hui\u00a0: commencez par le pilote gratuit",
     atOpening: "à l'ouverture des souscriptions",
-    limits: { starter: "≤ 30", pro: "≤ 100", entreprise: "> 100" },
+    limits: { starter: "≤ 30", pro: "≤ 100", business: "> 100" },
     compareLabel: "Comparer",
     compareTitle: "Tout ce qui est inclus,",
     compareAccent: "offre par offre.",
     compareSide:
-      "Le produit est le même partout. Seuls le volume et l'accompagnement changent.",
+      "Le produit est le même partout. Le volume, les environnements, l'équipe et le support changent.",
     compareCaption: "Comparer les offres",
     yes: "Inclus",
     no: "Non inclus",
     compare: [
-      ["Durée", ["90 jours", "Mensuel", "Mensuel", "Sur mesure"]],
-      ["Tokens par mois", ["Définis avec vous", "900", "3 000", "Sur mesure"]],
+      ["Durée", ["90 jours", "Mensuel", "Mensuel", "Mensuel"]],
+      ["Tokens par mois", ["Définis avec vous", "900", "3 000", "Dès 9 000"]],
       [
         "Périmètre testé chaque jour",
         ["Défini avec vous", "≤ 30 tokens", "≤ 100 tokens", "> 100 tokens"],
       ],
+      ["Environnements", ["Définis avec vous", "1", "3", "Illimités"]],
+      ["Utilisateurs", ["Définis avec vous", "3", "10", "Illimités"]],
+      ["Support", ["Équipe Aegis", "E-mail", "Prioritaire", "Dédié"]],
       ["Produit complet", [true, true, true, true]],
       ["Multi-cluster", [false, false, false, true]],
-      ["Accompagnement dédié", [false, false, false, true]],
       ["Revente MSP / MSSP", [false, false, false, true]],
     ] as [string, (string | boolean)[]][],
     productNote:
@@ -161,39 +166,46 @@ export const pricingContent = {
       pilote: "Pilot",
       starter: "Starter",
       pro: "Pro",
-      entreprise: "Enterprise",
+      business: "Business",
     },
-    quote: "On quote",
+    from: "from",
     per: {
       pilote: "for 90 days · 3 seats",
       starter: "per month, excl. tax",
       pro: "per month, excl. tax",
-      entreprise: "tailored volume",
+      business: "per month, excl. tax",
     },
     descs: {
       pilote: "Try Aegis on your own infrastructure.",
       starter: "A small infrastructure, tested every day.",
-      pro: "Several applications and APIs, tested every day.",
-      entreprise: "Multi-cluster, a dedicated contact, MSP resale.",
+      pro: "Several environments and a team, tested every day.",
+      business: "A large infrastructure, multi-cluster or resold.",
     },
     features: {
       pilote: ["No commitment", "No credit card", "Full access"],
       starter: [
         "900 tokens per month",
-        "Up to 30 tokens per test",
-        "Full access",
+        "Daily test ≤ 30 tokens",
+        "1 environment · 3 users",
+        "Email support",
       ],
       pro: [
         "3,000 tokens per month",
-        "Up to 100 tokens per test",
-        "Full access",
+        "Daily test ≤ 100 tokens",
+        "3 environments · 10 users",
+        "Priority support",
       ],
-      entreprise: ["Above 100 tokens", "Dedicated support", "Full access"],
+      business: [
+        "From 9,000 tokens per month",
+        "Above 100 tokens per test",
+        "Unlimited environments",
+        "Dedicated support",
+      ],
     },
     pilotCta: "Start a pilot",
     soon: "Opening soon",
     contact: "Contact us",
-    quoteSubject: "Aegis AI Enterprise plan",
+    quoteSubject: "Aegis AI Business plan",
     trust: [
       ["No commitment", "Stop whenever you want."],
       ["Tokens roll over", "A quiet month costs you nothing."],
@@ -215,25 +227,27 @@ export const pricingContent = {
     empty: "Enter your scope to see the matching plan.",
     simPilot: "Today: start with the free pilot",
     atOpening: "when subscriptions open",
-    limits: { starter: "≤ 30", pro: "≤ 100", entreprise: "> 100" },
+    limits: { starter: "≤ 30", pro: "≤ 100", business: "> 100" },
     compareLabel: "Compare",
     compareTitle: "Everything included,",
     compareAccent: "plan by plan.",
     compareSide:
-      "The product is the same everywhere. Only volume and support change.",
+      "The product is the same everywhere. Volume, environments, team and support change.",
     compareCaption: "Compare the plans",
     yes: "Included",
     no: "Not included",
     compare: [
-      ["Duration", ["90 days", "Monthly", "Monthly", "Tailored"]],
-      ["Tokens per month", ["Set with you", "900", "3,000", "Tailored"]],
+      ["Duration", ["90 days", "Monthly", "Monthly", "Monthly"]],
+      ["Tokens per month", ["Set with you", "900", "3,000", "From 9,000"]],
       [
         "Scope tested every day",
         ["Set with you", "≤ 30 tokens", "≤ 100 tokens", "> 100 tokens"],
       ],
+      ["Environments", ["Set with you", "1", "3", "Unlimited"]],
+      ["Users", ["Set with you", "3", "10", "Unlimited"]],
+      ["Support", ["Aegis team", "Email", "Priority", "Dedicated"]],
       ["Full product", [true, true, true, true]],
       ["Multi-cluster", [false, false, false, true]],
-      ["Dedicated support", [false, false, false, true]],
       ["MSP / MSSP resale", [false, false, false, true]],
     ] as [string, (string | boolean)[]][],
     productNote:

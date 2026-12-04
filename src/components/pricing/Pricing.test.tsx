@@ -28,7 +28,7 @@ describe("pricing page", () => {
       "pilote",
       "starter",
       "pro",
-      "entreprise",
+      "business",
     ]);
     expect(container.querySelectorAll(".plan.lead-plan")).toHaveLength(1);
     const plan = (id: string) =>
@@ -42,12 +42,21 @@ describe("pricing page", () => {
     ).toBeInTheDocument();
     expect(plan("pro").getByText("249 €")).toBeInTheDocument();
     expect(plan("pro").getByText("3 000 tokens par mois")).toBeInTheDocument();
-    expect(plan("entreprise").getByText("Sur devis")).toBeInTheDocument();
+    expect(plan("business")).toBeTruthy();
+    expect(
+      container.querySelector('.plan[data-plan="business"] .plan-price'),
+    ).toHaveTextContent(/dès\s*699 €/);
+    expect(
+      plan("starter").getByText("1 environnement · 3 utilisateurs"),
+    ).toBeInTheDocument();
+    expect(
+      plan("pro").getByText("3 environnements · 10 utilisateurs"),
+    ).toBeInTheDocument();
     expect(
       plan("pilote").getByRole("link", { name: /Démarrer un pilote/ }),
     ).toHaveAttribute("href", "/fr/candidature/pilot");
     expect(
-      plan("entreprise").getByRole("link", { name: /Nous contacter/ }),
+      plan("business").getByRole("link", { name: /Nous contacter/ }),
     ).toHaveAttribute("href", expect.stringContaining("mailto:"));
     expect(
       plan("starter").getByText("Ouverture prochaine"),
@@ -57,7 +66,7 @@ describe("pricing page", () => {
   it("never shows internal figures or old offers", () => {
     const { container } = render(<Pricing />);
     const main = within(container.querySelector("main") as HTMLElement);
-    for (const gone of [/699/, /Scale/, /marge/i, /break-even/i])
+    for (const gone of [/Scale/, /Sur devis/, /marge/i, /break-even/i])
       expect(main.queryAllByText(gone)).toHaveLength(0);
     expect(
       container.querySelectorAll("main .surface, main .chip"),
@@ -83,7 +92,7 @@ describe("pricing page", () => {
       "Pilote",
       "Starter",
       "Pro",
-      "Entreprise",
+      "Business",
     ]);
     const row = (name: string) =>
       within(t.getByRole("rowheader", { name }).closest("tr") as HTMLElement);
@@ -91,7 +100,7 @@ describe("pricing page", () => {
       row("Tokens par mois")
         .getAllByRole("cell")
         .map((c) => c.textContent),
-    ).toEqual(["Définis avec vous", "900", "3 000", "Sur mesure"]);
+    ).toEqual(["Définis avec vous", "900", "3 000", "Dès 9 000"]);
     expect(row("Produit complet").getAllByLabelText("Inclus")).toHaveLength(4);
     expect(row("Revente MSP / MSSP").getAllByLabelText("Inclus")).toHaveLength(
       1,
@@ -112,7 +121,8 @@ describe("pricing page", () => {
     expect(api).toHaveValue(6);
     expect(status()).toHaveTextContent("Pro");
     fireEvent.change(api, { target: { value: "30" } });
-    expect(status()).toHaveTextContent("Entreprise");
+    expect(status()).toHaveTextContent("Business");
+    expect(status()).toHaveTextContent(/dès 699 €/);
     expect(
       within(status()).getByRole("link", { name: /Nous contacter/ }),
     ).toHaveAttribute("href", expect.stringContaining("mailto:"));
@@ -138,9 +148,9 @@ describe("pricing page", () => {
     fireEvent.change(screen.getByRole("spinbutton", { name: "API" }), {
       target: { value: "30" },
     });
-    // 10 + 30×3 + 5 = 105 tokens : juste au-delà du seuil Entreprise.
+    // 10 + 30×3 + 5 = 105 tokens : juste au-delà du seuil Business.
     expect(parseFloat(fill())).toBeCloseTo(68.33, 1);
-    expect(lit()).toMatch(/Entreprise/);
+    expect(lit()).toMatch(/Business/);
     expect([0, 30, 100, 200, 999].map(meterPosition)).toEqual([
       0,
       1 / 3,
@@ -168,7 +178,7 @@ describe("pricing page", () => {
       "starter",
       "pro",
       "pro",
-      "entreprise",
+      "business",
     ]);
   });
 
@@ -211,8 +221,10 @@ describe("pricing page", () => {
       </LanguageProvider>,
     );
     const main = within(container.querySelector("main") as HTMLElement);
-    expect(main.getAllByText("On quote").length).toBeGreaterThan(0);
+    expect(main.getAllByText("Business").length).toBeGreaterThan(0);
     expect(main.getByText("Tokens roll over")).toBeInTheDocument();
-    expect(main.queryAllByText(/Sur devis|reportés|Ouverture/)).toHaveLength(0);
+    expect(
+      main.queryAllByText(/Sur devis|reportés|Ouverture|utilisateurs/),
+    ).toHaveLength(0);
   });
 });

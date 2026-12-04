@@ -42,7 +42,7 @@
 .lp .plan.lead-plan {
   border-top: 2px solid var(--accent);
 }
-/* Les quatre prix partagent la même ligne de base, même « Sur devis », plus petit. */
+/* Les quatre prix partagent la même ligne de base, « dès » compris. */
 .lp .plan-price {
   display: flex;
   align-items: flex-end;
@@ -53,10 +53,12 @@
   color: var(--fg);
   white-space: nowrap;
 }
-.lp .plan-price.quote {
-  font-size: clamp(32px, 3.2vw, 44px);
-  line-height: 1;
-  padding-bottom: 0.06em;
+.lp .plan-from {
+  margin-right: 0.25em;
+  padding-bottom: 0.18em;
+  font: 400 var(--fs-small) / 1 var(--ui);
+  letter-spacing: 0;
+  color: var(--muted);
 }
 .lp .plan-per {
   font-size: var(--fs-small);

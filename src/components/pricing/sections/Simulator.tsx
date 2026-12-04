@@ -96,13 +96,8 @@ export function Simulator() {
                 <span className="label acc">{c.fits}</span>
                 <b className="sim-plan">{c.names[fit]}</b>
                 <span className="sim-price">
-                  {plan.price === null ? (
-                    c.quote
-                  ) : (
-                    <>
-                      {plan.price} € {c.month} <small>{c.atOpening}</small>
-                    </>
-                  )}
+                  {plan.from ? `${c.from} ` : ""}
+                  {plan.price} € {c.month} <small>{c.atOpening}</small>
                 </span>
                 <span className="sim-usage">
                   {c.usage(fmt(perTest), fmt(perTest * DAYS_PER_MONTH))}
@@ -115,14 +110,14 @@ export function Simulator() {
                     />
                   </div>
                   <div className="sim-scale">
-                    {(["starter", "pro", "entreprise"] as const).map((id) => (
+                    {(["starter", "pro", "business"] as const).map((id) => (
                       <span key={id} className={id === fit ? "on" : ""}>
                         {c.names[id]} <em>{c.limits[id]}</em>
                       </span>
                     ))}
                   </div>
                 </div>
-                {fit === "entreprise" ? (
+                {fit === "business" ? (
                   <a className="sim-link" href={contactHref(c.quoteSubject)}>
                     {c.contact} →
                   </a>

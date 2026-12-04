@@ -23,8 +23,9 @@ export function Offers() {
               <span className={`label ${plan.id === "pilote" ? "acc" : ""}`}>
                 {c.names[plan.id]}
               </span>
-              <b className={`plan-price ${plan.price === null ? "quote" : ""}`}>
-                {plan.price === null ? c.quote : `${plan.price} €`}
+              <b className="plan-price">
+                {plan.from && <small className="plan-from">{c.from}</small>}
+                {plan.price} €
               </b>
               <span className="plan-per">{c.per[plan.id]}</span>
               <p className="plan-desc">{c.descs[plan.id]}</p>
@@ -39,7 +40,7 @@ export function Offers() {
                     label={c.pilotCta}
                     href={`/${locale}/candidature/pilot`}
                   />
-                ) : plan.id === "entreprise" ? (
+                ) : plan.id === "business" ? (
                   <a className="plan-link" href={contactHref(c.quoteSubject)}>
                     {c.contact} →
                   </a>
