@@ -12,9 +12,9 @@ export const LEGAL_INFO: Record<
   "director" | "hostName" | "hostAddress",
   string | null
 > = {
-  director: null,
-  hostName: null,
-  hostAddress: null,
+  director: "Enzo Gaggiotti",
+  hostName: "Enzo Gaggiotti",
+  hostAddress: "2 rue du Professeur Charles Appleton, 69007 Lyon",
 };
 
 export type LegalKey = keyof typeof LEGAL_INFO;
@@ -74,7 +74,7 @@ export const legalContent: Record<
         {
           title: "Hébergement",
           blocks: [
-            "Le site est hébergé en France par {hostName}, {hostAddress}.",
+            `Le site est auto-hébergé en France par {hostName}, sur un serveur situé au campus Epitech Lyon, {hostAddress}. Contact : ${mail}.`,
           ],
         },
         {
@@ -147,7 +147,7 @@ export const legalContent: Record<
         {
           title: "Qui y a accès",
           blocks: [
-            "Seule l'équipe Aegis, depuis son espace d'administration. Les données sont stockées chez notre hébergeur, {hostName}, en France ; elles ne sortent pas de l'Union européenne.",
+            "Seule l'équipe Aegis, depuis son espace d'administration. Les données sont stockées sur notre propre serveur, au campus Epitech Lyon, en France ; elles ne sortent pas de l'Union européenne.",
           ],
         },
         {
@@ -196,7 +196,7 @@ export const legalContent: Record<
         {
           title: "Hosting",
           blocks: [
-            "The site is hosted in France by {hostName}, {hostAddress}.",
+            `The site is self-hosted in France by {hostName}, on a server located at the Epitech Lyon campus, {hostAddress}. Contact: ${mail}.`,
           ],
         },
         {
@@ -269,7 +269,7 @@ export const legalContent: Record<
         {
           title: "Who can access it",
           blocks: [
-            "Only the Aegis team, from its admin area. The data is stored by our hosting provider, {hostName}, in France; it does not leave the European Union.",
+            "Only the Aegis team, from its admin area. The data is stored on our own server, at the Epitech Lyon campus, in France; it does not leave the European Union.",
           ],
         },
         {

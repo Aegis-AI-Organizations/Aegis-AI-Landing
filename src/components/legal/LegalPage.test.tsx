@@ -37,7 +37,9 @@ describe("legal pages", () => {
       expect(container.querySelectorAll(".legal-todo").length).toBeGreaterThan(
         0,
       );
-    expect(main.getByText(/contact@aegis-ai\.fr/)).toBeInTheDocument();
+    expect(main.getAllByText(/contact@aegis-ai\.fr/).length).toBeGreaterThan(0);
+    expect(main.getAllByText(/Enzo Gaggiotti/).length).toBeGreaterThan(0);
+    expect(main.getByText(/Charles Appleton, 69007 Lyon/)).toBeInTheDocument();
   });
 
   it("describes the form data, rights and the absence of cookies", () => {
