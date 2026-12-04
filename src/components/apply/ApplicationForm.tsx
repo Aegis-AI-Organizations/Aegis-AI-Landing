@@ -29,7 +29,7 @@ const COPY = {
       submit: "Proposer ma participation",
     },
     pilot: {
-      eyebrow: "Programme design partner",
+      eyebrow: "Programme pilote",
       title: "Candidate au programme pilote.",
       intro:
         "Décris ton infrastructure et ton besoin. Nous étudierons ensemble si un pilote Aegis est pertinent pour ton équipe.",
@@ -81,7 +81,7 @@ const COPY = {
       submit: "Apply for a session",
     },
     pilot: {
-      eyebrow: "Design partner programme",
+      eyebrow: "Pilot programme",
       title: "Apply for the pilot programme.",
       intro:
         "Describe your infrastructure and needs. We will assess together whether an Aegis pilot is a good fit for your team.",

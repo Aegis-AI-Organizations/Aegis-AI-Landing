@@ -92,9 +92,7 @@ describe("pricing page", () => {
         .getAllByRole("cell")
         .map((c) => c.textContent),
     ).toEqual(["Définis avec vous", "900", "3 000", "Sur mesure"]);
-    expect(
-      row("Agent Rust en lecture seule").getAllByLabelText("Inclus"),
-    ).toHaveLength(4);
+    expect(row("Produit complet").getAllByLabelText("Inclus")).toHaveLength(4);
     expect(row("Revente MSP / MSSP").getAllByLabelText("Inclus")).toHaveLength(
       1,
     );
@@ -150,6 +148,17 @@ describe("pricing page", () => {
       1,
       1,
     ]);
+  });
+
+  it("says the recommended plan opens later and points to the pilot today", () => {
+    render(<Pricing />);
+    const status = screen.getByRole("status");
+    expect(status).toHaveTextContent(/à l'ouverture des souscriptions/);
+    expect(
+      within(status).getByRole("link", { name: /Aujourd.hui.*pilote gratuit/ }),
+    ).toHaveAttribute("href", "/fr/candidature/pilot");
+    expect(screen.queryByText(/design partner/i)).toBeNull();
+    expect(screen.getByText("Programme pilote")).toBeInTheDocument();
   });
 
   it("follows the platform token rule", () => {

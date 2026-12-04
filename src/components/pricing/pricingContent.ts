@@ -99,7 +99,8 @@ export const pricingContent = {
     usage: (test: string, month: string) =>
       `${test} tokens par test · ${month} par mois`,
     empty: "Indiquez votre périmètre pour voir l'offre adaptée.",
-    simPilot: "Commencez par le pilote gratuit",
+    simPilot: "Aujourd'hui\u00a0: commencez par le pilote gratuit",
+    atOpening: "à l'ouverture des souscriptions",
     limits: { starter: "≤ 30", pro: "≤ 100", entreprise: "> 100" },
     compareLabel: "Comparer",
     compareTitle: "Tout ce qui est inclus,",
@@ -110,47 +111,19 @@ export const pricingContent = {
     yes: "Inclus",
     no: "Non inclus",
     compare: [
-      {
-        group: "Volume",
-        rows: [
-          ["Prix", ["0 €", "99 € / mois", "249 € / mois", "Sur devis"]],
-          ["Durée", ["90 jours", "Mensuel", "Mensuel", "Sur mesure"]],
-          [
-            "Tokens par mois",
-            ["Définis avec vous", "900", "3 000", "Sur mesure"],
-          ],
-          [
-            "Périmètre testé chaque jour",
-            [
-              "Défini avec vous",
-              "Jusqu'à 30 tokens",
-              "Jusqu'à 100 tokens",
-              "Au-delà de 100 tokens",
-            ],
-          ],
-          ["Tokens non utilisés reportés", [true, true, true, true]],
-        ],
-      },
-      {
-        group: "Produit",
-        rows: [
-          ["Agent Rust en lecture seule", [true, true, true, true]],
-          ["Clone isolé automatique", [true, true, true, true]],
-          ["Attaques IA quotidiennes", [true, true, true, true]],
-          ["Preuve et correctif de chaque faille", [true, true, true, true]],
-          ["Console et rapports Aegis", [true, true, true, true]],
-          ["Hébergé en France", [true, true, true, true]],
-        ],
-      },
-      {
-        group: "Accompagnement",
-        rows: [
-          ["Multi-cluster", [false, false, false, true]],
-          ["Accompagnement dédié", [false, false, false, true]],
-          ["Revente MSP / MSSP", [false, false, false, true]],
-        ],
-      },
-    ] as { group: string; rows: [string, (string | boolean)[]][] }[],
+      ["Durée", ["90 jours", "Mensuel", "Mensuel", "Sur mesure"]],
+      ["Tokens par mois", ["Définis avec vous", "900", "3 000", "Sur mesure"]],
+      [
+        "Périmètre testé chaque jour",
+        ["Défini avec vous", "≤ 30 tokens", "≤ 100 tokens", "> 100 tokens"],
+      ],
+      ["Produit complet", [true, true, true, true]],
+      ["Multi-cluster", [false, false, false, true]],
+      ["Accompagnement dédié", [false, false, false, true]],
+      ["Revente MSP / MSSP", [false, false, false, true]],
+    ] as [string, (string | boolean)[]][],
+    productNote:
+      "Produit complet : agent Rust en lecture seule, clone isolé, attaques IA quotidiennes, preuve et correctif de chaque faille, console et rapports.",
     faqLabel: "Questions",
     faqTitle: "Avant de",
     faqAccent: "choisir.",
@@ -240,7 +213,8 @@ export const pricingContent = {
     usage: (test: string, month: string) =>
       `${test} tokens per test · ${month} per month`,
     empty: "Enter your scope to see the matching plan.",
-    simPilot: "Start with the free pilot",
+    simPilot: "Today: start with the free pilot",
+    atOpening: "when subscriptions open",
     limits: { starter: "≤ 30", pro: "≤ 100", entreprise: "> 100" },
     compareLabel: "Compare",
     compareTitle: "Everything included,",
@@ -251,44 +225,19 @@ export const pricingContent = {
     yes: "Included",
     no: "Not included",
     compare: [
-      {
-        group: "Volume",
-        rows: [
-          ["Price", ["€0", "€99 / month", "€249 / month", "On quote"]],
-          ["Duration", ["90 days", "Monthly", "Monthly", "Tailored"]],
-          ["Tokens per month", ["Set with you", "900", "3,000", "Tailored"]],
-          [
-            "Scope tested every day",
-            [
-              "Set with you",
-              "Up to 30 tokens",
-              "Up to 100 tokens",
-              "Above 100 tokens",
-            ],
-          ],
-          ["Unused tokens roll over", [true, true, true, true]],
-        ],
-      },
-      {
-        group: "Product",
-        rows: [
-          ["Read-only Rust agent", [true, true, true, true]],
-          ["Automatic isolated clone", [true, true, true, true]],
-          ["Daily AI attacks", [true, true, true, true]],
-          ["Proof and fix for every finding", [true, true, true, true]],
-          ["Aegis console and reports", [true, true, true, true]],
-          ["Hosted in France", [true, true, true, true]],
-        ],
-      },
-      {
-        group: "Support",
-        rows: [
-          ["Multi-cluster", [false, false, false, true]],
-          ["Dedicated support", [false, false, false, true]],
-          ["MSP / MSSP resale", [false, false, false, true]],
-        ],
-      },
-    ] as { group: string; rows: [string, (string | boolean)[]][] }[],
+      ["Duration", ["90 days", "Monthly", "Monthly", "Tailored"]],
+      ["Tokens per month", ["Set with you", "900", "3,000", "Tailored"]],
+      [
+        "Scope tested every day",
+        ["Set with you", "≤ 30 tokens", "≤ 100 tokens", "> 100 tokens"],
+      ],
+      ["Full product", [true, true, true, true]],
+      ["Multi-cluster", [false, false, false, true]],
+      ["Dedicated support", [false, false, false, true]],
+      ["MSP / MSSP resale", [false, false, false, true]],
+    ] as [string, (string | boolean)[]][],
+    productNote:
+      "Full product: read-only Rust agent, isolated clone, daily AI attacks, proof and fix for every finding, console and reports.",
     faqLabel: "Questions",
     faqTitle: "Before you",
     faqAccent: "choose.",

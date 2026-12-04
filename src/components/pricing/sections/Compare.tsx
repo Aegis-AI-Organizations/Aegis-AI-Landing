@@ -36,39 +36,33 @@ export function Compare() {
                 ))}
               </tr>
             </thead>
-            {c.compare.map((g) => (
-              <tbody key={g.group}>
-                <tr className="compare-group">
-                  <th scope="rowgroup" colSpan={plans.length + 1}>
-                    <span>{g.group}</span>
-                  </th>
+            <tbody>
+              {c.compare.map(([name, values]) => (
+                <tr key={name}>
+                  <th scope="row">{name}</th>
+                  {values.map((v, i) => (
+                    <td
+                      key={plans[i].id}
+                      className={plans[i].id === "pilote" ? "lead-col" : ""}
+                    >
+                      {v === true ? (
+                        <span className="yes" aria-label={c.yes} role="img">
+                          ✓
+                        </span>
+                      ) : v === false ? (
+                        <span className="no" aria-label={c.no} role="img">
+                          —
+                        </span>
+                      ) : (
+                        v
+                      )}
+                    </td>
+                  ))}
                 </tr>
-                {g.rows.map(([name, values]) => (
-                  <tr key={name}>
-                    <th scope="row">{name}</th>
-                    {values.map((v, i) => (
-                      <td
-                        key={plans[i].id}
-                        className={plans[i].id === "pilote" ? "lead-col" : ""}
-                      >
-                        {v === true ? (
-                          <span className="yes" aria-label={c.yes} role="img">
-                            ✓
-                          </span>
-                        ) : v === false ? (
-                          <span className="no" aria-label={c.no} role="img">
-                            —
-                          </span>
-                        ) : (
-                          v
-                        )}
-                      </td>
-                    ))}
-                  </tr>
-                ))}
-              </tbody>
-            ))}
+              ))}
+            </tbody>
           </table>
+          <p className="compare-note">{c.productNote}</p>
         </Reveal>
       </div>
     </section>

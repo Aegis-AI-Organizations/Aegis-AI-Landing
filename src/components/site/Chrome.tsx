@@ -257,7 +257,7 @@ export function SiteFooter() {
           <div>
             <h4>{t("Entreprise")}</h4>
             <Link href={`${home}/candidature/pilot`}>
-              {t("Programme design partner")}
+              {t("Programme pilote")}
             </Link>
             <Link href={`${home}/candidature/beta`}>{t("Intérêt bêta")}</Link>
             <Link href={`${home}/candidature/ux`}>{t("Tests UX")}</Link>

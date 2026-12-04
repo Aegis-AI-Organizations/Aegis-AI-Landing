@@ -179,7 +179,6 @@
   "Produit": "Product",
   "Ressources": "Resources",
   "Entreprise": "Company",
-  "Programme design partner": "Design partner program",
   "Données de démonstration, aucun test réel depuis cette page": "Sample data, no real test runs from this page",
   "Copie de l'infrastructure prête": "Infrastructure copy ready",
   "37 services reproduits": "37 services reproduced",
@@ -592,5 +591,6 @@
   "isole chacune d'elles.": "isolates each of them.",
   "Base de données relationnelle open source, très répandue en entreprise.": "An open-source relational database, widely used in companies.",
   "Base de données relationnelle open source, parmi les plus utilisées sur le web.": "An open-source relational database, among the most used on the web.",
-  "Variante open source de MySQL, compatible avec elle.": "An open-source fork of MySQL, compatible with it."
+  "Variante open source de MySQL, compatible avec elle.": "An open-source fork of MySQL, compatible with it.",
+  "Programme pilote": "Pilot program"
 }
