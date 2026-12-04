@@ -29,7 +29,7 @@
   margin: 0;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: var(--space-7);
 }
 .lp .plan {
@@ -42,7 +42,7 @@
 .lp .plan.lead-plan {
   border-top: 2px solid var(--accent);
 }
-/* Les quatre prix partagent la même ligne de base, « dès » compris. */
+/* Les quatre prix partagent la même ligne de base. */
 .lp .plan-price {
   display: flex;
   align-items: flex-end;
@@ -52,13 +52,6 @@
   letter-spacing: -0.04em;
   color: var(--fg);
   white-space: nowrap;
-}
-.lp .plan-from {
-  margin-right: 0.25em;
-  padding-bottom: 0.18em;
-  font: 400 var(--fs-small) / 1 var(--ui);
-  letter-spacing: 0;
-  color: var(--muted);
 }
 .lp .plan-per {
   font-size: var(--fs-small);
@@ -81,7 +74,6 @@
   padding-left: var(--space-5);
   font-size: var(--fs-body);
   color: var(--fg-2);
-  white-space: nowrap;
 }
 .lp .plan-feat li::before {
   content: "—";
@@ -117,7 +109,7 @@
   margin: calc(var(--sec-pad) * 1.5) 0 0;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: var(--space-7);
 }
 .lp .plan-trust li {

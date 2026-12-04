@@ -45,13 +45,9 @@ describe("pricing page", () => {
     expect(plan("business")).toBeTruthy();
     expect(
       container.querySelector('.plan[data-plan="business"] .plan-price'),
-    ).toHaveTextContent(/dès\s*699 €/);
-    expect(
-      plan("starter").getByText("1 environnement · 3 utilisateurs"),
-    ).toBeInTheDocument();
-    expect(
-      plan("pro").getByText("3 environnements · 10 utilisateurs"),
-    ).toBeInTheDocument();
+    ).toHaveTextContent(/^699 €$/);
+    expect(plan("starter").getByText("3 utilisateurs")).toBeInTheDocument();
+    expect(plan("pro").getByText("10 utilisateurs")).toBeInTheDocument();
     expect(
       plan("pilote").getByRole("link", { name: /Démarrer un pilote/ }),
     ).toHaveAttribute("href", "/fr/candidature/pilot");
