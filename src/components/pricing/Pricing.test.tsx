@@ -80,6 +80,22 @@ describe("pricing page", () => {
     );
   });
 
+  it("adjusts the perimeter with the − and + buttons", () => {
+    render(<Pricing />);
+    const api = screen.getByRole("spinbutton", { name: "API" });
+    fireEvent.click(screen.getByRole("button", { name: "Ajouter : API" }));
+    expect(api).toHaveValue(6);
+    expect(screen.getByRole("status")).toHaveTextContent(/33 tokens par test/);
+    expect(screen.getByRole("status")).toHaveTextContent("Pro");
+    expect(screen.getByRole("status")).toHaveTextContent(/249 €/);
+    fireEvent.click(screen.getByRole("button", { name: "Retirer : API" }));
+    expect(api).toHaveValue(5);
+    fireEvent.change(api, { target: { value: "0" } });
+    expect(
+      screen.getByRole("button", { name: "Retirer : API" }),
+    ).toBeDisabled();
+  });
+
   it("puts the free pilot first and last", () => {
     const { container } = render(<Pricing />);
     const hero = within(
