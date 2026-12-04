@@ -39,6 +39,7 @@ export const pricingContent = {
     accent: "Sans surprise.",
     intro:
       "Commencez gratuitement. Choisissez une offre quand vous êtes prêt\u00a0: votre infrastructure est testée chaque jour.",
+    free: "Gratuit",
     names: {
       pilote: "Pilote",
       starter: "Starter",
@@ -56,7 +57,7 @@ export const pricingContent = {
       pilote: "Découvrez Aegis sur votre propre infrastructure.",
       starter: "Une petite infrastructure, testée chaque jour.",
       pro: "Plusieurs environnements et une équipe, testés chaque jour.",
-      business: "Une grande infrastructure, multi-cluster ou revendue.",
+      business: "Une grande infrastructure, multi\u2011cluster ou revendue.",
     },
     features: {
       pilote: ["Sans engagement", "Sans carte bancaire", "Accès complet"],
@@ -165,6 +166,7 @@ export const pricingContent = {
     accent: "No surprises.",
     intro:
       "Start for free. Pick a plan when you are ready: your infrastructure is tested every day.",
+    free: "Free",
     names: {
       pilote: "Pilot",
       starter: "Starter",
@@ -182,7 +184,7 @@ export const pricingContent = {
       pilote: "Try Aegis on your own infrastructure.",
       starter: "A small infrastructure, tested every day.",
       pro: "Several environments and a team, tested every day.",
-      business: "A large infrastructure, multi-cluster or resold.",
+      business: "A large infrastructure, multi\u2011cluster or resold.",
     },
     features: {
       pilote: ["No commitment", "No credit card", "Full access"],

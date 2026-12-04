@@ -35,7 +35,7 @@ describe("pricing page", () => {
       within(
         container.querySelector(`.plan[data-plan="${id}"]`) as HTMLElement,
       );
-    expect(plan("pilote").getByText("0 €")).toBeInTheDocument();
+    expect(plan("pilote").getByText("Gratuit")).toBeInTheDocument();
     expect(plan("starter").getByText("99 €")).toBeInTheDocument();
     expect(
       plan("starter").getByText("900 tokens par mois"),
