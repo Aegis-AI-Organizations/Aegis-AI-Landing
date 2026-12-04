@@ -9,9 +9,13 @@
   display: block;
   color: var(--muted);
 }
-.lp .about .about-why,
-.lp .about .about-status {
-  padding-bottom: 0;
+/* Rythme de la page Tarifs : 1,5 × --sec-pad entre deux sections (96 px sur
+   ordinateur, 72 px sur mobile), y compris entre l'en-tête et la première rangée. */
+.lp.about main .sec:not(.legal-hero) {
+  padding-block: calc(var(--sec-pad) * 0.75);
+}
+.lp.about main .sec.about-why {
+  padding-top: calc(var(--sec-pad) * 1.5);
 }
 .lp .team {
   list-style: none;
