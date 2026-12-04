@@ -89,6 +89,10 @@ export function Simulator() {
                 </div>
               </div>
             ))}
+            <div className="sim-row sim-total">
+              <span>{c.perTest}</span>
+              <b>{c.tokens(fmt(perTest))}</b>
+            </div>
           </div>
           <Reveal className="sim-result" role="status" aria-live="polite">
             {fit && plan ? (
@@ -100,7 +104,7 @@ export function Simulator() {
                   {plan.price} € {c.month} <small>{c.atOpening}</small>
                 </span>
                 <span className="sim-usage">
-                  {c.usage(fmt(perTest), fmt(perTest * DAYS_PER_MONTH))}
+                  {c.usage(fmt(perTest * DAYS_PER_MONTH))}
                 </span>
                 <div className="sim-meter" aria-hidden="true">
                   <div className="sim-track">

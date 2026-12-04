@@ -108,8 +108,9 @@ export const pricingContent = {
     more: (what: string) => `Ajouter : ${what}`,
     fits: "Offre adaptée",
     month: "/ mois",
-    usage: (test: string, month: string) =>
-      `${test} tokens par test · ${month} par mois`,
+    perTest: "Un test",
+    tokens: (n: string) => `${n} tokens`,
+    usage: (month: string) => `${month} tokens par mois, en test quotidien`,
     empty: "Indiquez votre périmètre pour voir l'offre adaptée.",
     simPilot: "Aujourd'hui\u00a0: commencez par le pilote gratuit",
     atOpening: "à l'ouverture des souscriptions",
@@ -241,8 +242,9 @@ export const pricingContent = {
     more: (what: string) => `Add: ${what}`,
     fits: "Matching plan",
     month: "/ month",
-    usage: (test: string, month: string) =>
-      `${test} tokens per test · ${month} per month`,
+    perTest: "One test",
+    tokens: (n: string) => `${n} tokens`,
+    usage: (month: string) => `${month} tokens per month, tested daily`,
     empty: "Enter your scope to see the matching plan.",
     simPilot: "Today: start with the free pilot",
     atOpening: "when subscriptions open",

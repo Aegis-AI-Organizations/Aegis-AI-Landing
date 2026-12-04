@@ -111,11 +111,14 @@ describe("pricing page", () => {
   });
 
   it("recommends a plan from the perimeter", () => {
-    render(<Pricing />);
+    const { container } = render(<Pricing />);
     const status = () => screen.getByRole("status");
     expect(status()).toHaveTextContent("Starter");
     expect(status()).toHaveTextContent(/99 € \/ mois/);
-    expect(status()).toHaveTextContent(/30 tokens par test · 900 par mois/);
+    expect(status()).toHaveTextContent(/900 tokens par mois/);
+    expect(
+      container.querySelector(".sim-total") as HTMLElement,
+    ).toHaveTextContent(/Un test\s*30 tokens/);
     const api = screen.getByRole("spinbutton", { name: "API" });
     fireEvent.click(screen.getByRole("button", { name: "Ajouter : API" }));
     expect(api).toHaveValue(6);
