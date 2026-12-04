@@ -1,120 +1,127 @@
 import type { Locale } from "../../i18n/Language";
 
-/**
- * Coût d'un test, en tokens, par type de cible. Reflète la règle de la plateforme
- * (Aegis-AI-Brain, grpc_services/billing.py, PRICING_MATRIX) : à garder synchronisé.
- */
-export const TOKEN_COST = { ip: 1, api: 3, webapp: 5 } as const;
-
-/** Les offres promettent un test du périmètre chaque jour. */
-export const DAYS_PER_MONTH = 30;
-
-export type Perimeter = { ip: number; api: number; webapp: number };
-
-export const tokensPerTest = ({ ip, api, webapp }: Perimeter) =>
-  ip * TOKEN_COST.ip + api * TOKEN_COST.api + webapp * TOKEN_COST.webapp;
-
 export type PlanId = "pilote" | "starter" | "pro" | "entreprise";
 
 /** Source unique des montants : la slide « Modèle commercial » validée. */
-export const plans: {
-  id: PlanId;
-  price: number | null;
-  tokens: number | null;
-  perTest: number | null;
-}[] = [
-  { id: "pilote", price: 0, tokens: null, perTest: null },
-  { id: "starter", price: 99, tokens: 900, perTest: 30 },
-  { id: "pro", price: 249, tokens: 3000, perTest: 100 },
-  { id: "entreprise", price: null, tokens: null, perTest: null },
+export const plans: { id: PlanId; price: number | null }[] = [
+  { id: "pilote", price: 0 },
+  { id: "starter", price: 99 },
+  { id: "pro", price: 249 },
+  { id: "entreprise", price: null },
 ];
-
-/** Offre adaptée au coût d'un test quotidien ; null si le périmètre est vide. */
-export function recommend(perTest: number): Exclude<PlanId, "pilote"> | null {
-  if (perTest <= 0) return null;
-  if (perTest <= 30) return "starter";
-  if (perTest <= 100) return "pro";
-  return "entreprise";
-}
 
 export const pricingContent = {
   fr: {
     label: "Tarifs",
-    title: "Votre infrastructure,",
-    accent: "attaquée chaque jour.",
-    intro: "Tarifs prévus à l'ouverture des souscriptions.",
-    pilotCta: "Démarrer un pilote",
-    contact: "Nous contacter",
-    quoteSubject: "Offre Entreprise Aegis AI",
-    startWithPilot: "Commencer par le pilote",
-    scopeLabel: "Estimer pour mon périmètre",
-    tokenDef: "1 token = 1 cible testée une fois",
-
-    tokensLabel: "Le token",
-    targets: { ip: "Adresse IP", api: "API", webapp: "Application web" },
-    rolloverTitle: "Les tokens non utilisés sont reportés.",
-
-    inputs: {
-      ip: "Adresses IP",
-      api: "API",
-      webapp: "Applications web",
-    },
-    less: (what: string) => `Retirer : ${what}`,
-    more: (what: string) => `Ajouter : ${what}`,
-    usage: (test: string, month: string) =>
-      `= ${test} tokens par test · ${month} par mois`,
-    fits: "Adaptée à vous",
-    empty: "Indiquez votre périmètre pour voir l'offre adaptée.",
-
-    month: "/ mois",
-    tokensMonth: (n: string) => `${n} tokens / mois`,
+    title: "Simple.",
+    accent: "Sans surprise.",
+    intro:
+      "Commencez gratuitement. Choisissez une offre quand vous êtes prêt\u00a0: votre infrastructure est testée chaque jour.",
     names: {
       pilote: "Pilote",
       starter: "Starter",
       pro: "Pro",
       entreprise: "Entreprise",
     },
-    prices: { free: "Gratuit", quote: "Sur devis" },
-    volumes: {
-      pilote: "90 jours · 3 places",
-      entreprise: "Au-delà de 100 tokens par test",
+    quote: "Sur devis",
+    per: {
+      pilote: "pendant 90 jours · 3 places",
+      starter: "par mois, hors taxes",
+      pro: "par mois, hors taxes",
+      entreprise: "volume sur mesure",
+    },
+    descs: {
+      pilote: "Découvrez Aegis sur votre propre infrastructure.",
+      starter: "Une petite infrastructure, testée chaque jour.",
+      pro: "Plusieurs applications et API, testées chaque jour.",
+      entreprise: "Multi-cluster, interlocuteur dédié, revente MSP.",
     },
     features: {
-      pilote: [
-        "Sans engagement",
-        "Volume défini avec vous",
-        "Accès complet au produit",
-      ],
+      pilote: ["Sans engagement", "Sans carte bancaire", "Accès complet"],
       starter: [
-        "Test quotidien jusqu'à 30 tokens",
-        "Ex. 1 app · 5 API · 10 IP",
-        "Socle complet inclus",
+        "900 tokens par mois",
+        "Jusqu'à 30 tokens par test",
+        "Accès complet",
       ],
       pro: [
-        "Test quotidien jusqu'à 100 tokens",
-        "Ex. 3 apps · 20 API · 25 IP",
-        "Socle complet inclus",
+        "3 000 tokens par mois",
+        "Jusqu'à 100 tokens par test",
+        "Accès complet",
       ],
       entreprise: [
-        "Multi-cluster",
+        "Au-delà de 100 tokens",
         "Accompagnement dédié",
-        "Revente MSP / MSSP",
+        "Accès complet",
       ],
     },
-    planned: "Tarifs prévus à l'ouverture des souscriptions, hors taxes.",
-    baseTitle: "Inclus dans toutes les offres",
-    base: [
-      "Agent Rust en lecture seule",
-      "Clone automatique",
-      "Attaques IA",
-      "Rapports de failles et correctifs",
-      "Console Aegis",
+    pilotCta: "Démarrer un pilote",
+    soon: "Ouverture prochaine",
+    contact: "Nous contacter",
+    quoteSubject: "Offre Entreprise Aegis AI",
+    unsure:
+      "Pas sûr de votre offre\u00a0? Le pilote gratuit mesure votre périmètre réel.",
+    trust: [
+      "Sans engagement",
+      "Tokens non utilisés reportés",
+      "Lecture seule chez vous",
+      "Hébergé en France",
     ],
 
+    compareLabel: "Comparer",
+    compareTitle: "Tout ce qui est inclus,",
+    compareAccent: "offre par offre.",
+    compareSide:
+      "Le produit est le même partout. Seuls le volume et l'accompagnement changent.",
+    compareCaption: "Comparer les offres",
+    yes: "Inclus",
+    no: "Non inclus",
+    compare: [
+      {
+        group: "Volume",
+        rows: [
+          ["Prix", ["0 €", "99 € / mois", "249 € / mois", "Sur devis"]],
+          ["Durée", ["90 jours", "Mensuel", "Mensuel", "Sur mesure"]],
+          [
+            "Tokens par mois",
+            ["Définis avec vous", "900", "3 000", "Sur mesure"],
+          ],
+          [
+            "Périmètre testé chaque jour",
+            [
+              "Défini avec vous",
+              "Jusqu'à 30 tokens",
+              "Jusqu'à 100 tokens",
+              "Au-delà de 100 tokens",
+            ],
+          ],
+          ["Tokens non utilisés reportés", [false, true, true, true]],
+        ],
+      },
+      {
+        group: "Produit",
+        rows: [
+          ["Agent Rust en lecture seule", [true, true, true, true]],
+          ["Clone isolé automatique", [true, true, true, true]],
+          ["Attaques IA quotidiennes", [true, true, true, true]],
+          ["Preuve et correctif de chaque faille", [true, true, true, true]],
+          ["Console et rapports Aegis", [true, true, true, true]],
+          ["Hébergé en France", [true, true, true, true]],
+        ],
+      },
+      {
+        group: "Accompagnement",
+        rows: [
+          ["Multi-cluster", [false, false, false, true]],
+          ["Accompagnement dédié", [false, false, false, true]],
+          ["Revente MSP / MSSP", [false, false, false, true]],
+        ],
+      },
+    ] as { group: string; rows: [string, (string | boolean)[]][] }[],
     faqLabel: "Questions",
     faqTitle: "Avant de",
     faqAccent: "choisir.",
     faqs: [
+      // Règle des tokens : à garder synchronisée avec Aegis-AI-Brain (billing.py, PRICING_MATRIX).
       [
         "Qu'est-ce qu'un token ?",
         "L'unité de consommation d'Aegis. Tester une cible une fois coûte 1 token pour une adresse IP, 3 pour une API et 5 pour une application web. La plateforme calcule le coût avant chaque test.",
@@ -129,7 +136,7 @@ export const pricingContent = {
       ],
       [
         "Ces prix sont-ils définitifs ?",
-        "Ce sont les tarifs prévus à l'ouverture des souscriptions. Les conditions définitives, dont la fiscalité, seront précisées à ce moment-là.",
+        "Ce sont les tarifs prévus à l'ouverture des souscriptions, hors taxes. Les conditions définitives seront précisées à ce moment-là.",
       ],
       [
         "Puis-je déjà souscrire ?",
@@ -139,69 +146,102 @@ export const pricingContent = {
   },
   en: {
     label: "Pricing",
-    title: "Your infrastructure,",
-    accent: "attacked every day.",
-    intro: "Prices planned for when subscriptions open.",
-    pilotCta: "Start a pilot",
-    contact: "Contact us",
-    quoteSubject: "Aegis AI Enterprise plan",
-    startWithPilot: "Start with the pilot",
-    scopeLabel: "Estimate for my scope",
-    tokenDef: "1 token = 1 target tested once",
-
-    tokensLabel: "The token",
-    targets: { ip: "IP address", api: "API", webapp: "Web application" },
-    rolloverTitle: "Unused tokens roll over.",
-
-    inputs: {
-      ip: "IP addresses",
-      api: "APIs",
-      webapp: "Web applications",
-    },
-    less: (what: string) => `Remove: ${what}`,
-    more: (what: string) => `Add: ${what}`,
-    usage: (test: string, month: string) =>
-      `= ${test} tokens per test · ${month} per month`,
-    fits: "Fits you",
-    empty: "Enter your scope to see the matching plan.",
-
-    month: "/ month",
-    tokensMonth: (n: string) => `${n} tokens / month`,
+    title: "Simple.",
+    accent: "No surprises.",
+    intro:
+      "Start for free. Pick a plan when you are ready: your infrastructure is tested every day.",
     names: {
       pilote: "Pilot",
       starter: "Starter",
       pro: "Pro",
       entreprise: "Enterprise",
     },
-    prices: { free: "Free", quote: "On quote" },
-    volumes: {
-      pilote: "90 days · 3 seats",
-      entreprise: "Above 100 tokens per test",
+    quote: "On quote",
+    per: {
+      pilote: "for 90 days · 3 seats",
+      starter: "per month, excl. tax",
+      pro: "per month, excl. tax",
+      entreprise: "tailored volume",
+    },
+    descs: {
+      pilote: "Try Aegis on your own infrastructure.",
+      starter: "A small infrastructure, tested every day.",
+      pro: "Several applications and APIs, tested every day.",
+      entreprise: "Multi-cluster, a dedicated contact, MSP resale.",
     },
     features: {
-      pilote: ["No commitment", "Volume set with you", "Full product access"],
+      pilote: ["No commitment", "No credit card", "Full access"],
       starter: [
-        "Daily test up to 30 tokens",
-        "E.g. 1 app · 5 APIs · 10 IPs",
-        "Full product included",
+        "900 tokens per month",
+        "Up to 30 tokens per test",
+        "Full access",
       ],
       pro: [
-        "Daily test up to 100 tokens",
-        "E.g. 3 apps · 20 APIs · 25 IPs",
-        "Full product included",
+        "3,000 tokens per month",
+        "Up to 100 tokens per test",
+        "Full access",
       ],
-      entreprise: ["Multi-cluster", "Dedicated support", "MSP / MSSP resale"],
+      entreprise: ["Above 100 tokens", "Dedicated support", "Full access"],
     },
-    planned: "Prices planned for when subscriptions open, excluding tax.",
-    baseTitle: "Included in every plan",
-    base: [
-      "Read-only Rust agent",
-      "Automatic clone",
-      "AI attacks",
-      "Findings and fixes",
-      "Aegis console",
+    pilotCta: "Start a pilot",
+    soon: "Opening soon",
+    contact: "Contact us",
+    quoteSubject: "Aegis AI Enterprise plan",
+    unsure: "Not sure which plan? The free pilot measures your real scope.",
+    trust: [
+      "No commitment",
+      "Unused tokens roll over",
+      "Read-only on your side",
+      "Hosted in France",
     ],
 
+    compareLabel: "Compare",
+    compareTitle: "Everything included,",
+    compareAccent: "plan by plan.",
+    compareSide:
+      "The product is the same everywhere. Only volume and support change.",
+    compareCaption: "Compare the plans",
+    yes: "Included",
+    no: "Not included",
+    compare: [
+      {
+        group: "Volume",
+        rows: [
+          ["Price", ["€0", "€99 / month", "€249 / month", "On quote"]],
+          ["Duration", ["90 days", "Monthly", "Monthly", "Tailored"]],
+          ["Tokens per month", ["Set with you", "900", "3,000", "Tailored"]],
+          [
+            "Scope tested every day",
+            [
+              "Set with you",
+              "Up to 30 tokens",
+              "Up to 100 tokens",
+              "Above 100 tokens",
+            ],
+          ],
+          ["Unused tokens roll over", [false, true, true, true]],
+        ],
+      },
+      {
+        group: "Product",
+        rows: [
+          ["Read-only Rust agent", [true, true, true, true]],
+          ["Automatic isolated clone", [true, true, true, true]],
+          ["Daily AI attacks", [true, true, true, true]],
+          ["Proof and fix for every finding", [true, true, true, true]],
+          ["Aegis console and reports", [true, true, true, true]],
+          ["Hosted in France", [true, true, true, true]],
+        ],
+      },
+      {
+        group: "Support",
+        rows: [
+          ["Multi-cluster", [false, false, false, true]],
+          ["Dedicated support", [false, false, false, true]],
+          ["MSP / MSSP resale", [false, false, false, true]],
+        ],
+      },
+    ] as { group: string; rows: [string, (string | boolean)[]][] }[],
     faqLabel: "Questions",
     faqTitle: "Before you",
     faqAccent: "choose.",
@@ -220,7 +260,7 @@ export const pricingContent = {
       ],
       [
         "Are these prices final?",
-        "They are the prices planned for when subscriptions open. Final terms, including tax, will be set at that point.",
+        "They are the prices planned for when subscriptions open, excluding tax. Final terms will be set at that point.",
       ],
       [
         "Can I subscribe now?",
@@ -229,5 +269,3 @@ export const pricingContent = {
     ],
   },
 } satisfies Record<Locale, unknown>;
-
-export type PricingCopy = (typeof pricingContent)[Locale];

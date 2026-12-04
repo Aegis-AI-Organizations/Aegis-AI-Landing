@@ -69,3 +69,15 @@ Choisie par Enzo parmi trois maquettes (A grille unifiée, B phrase calculatrice
 - Les trois offres payantes (Starter, Pro, Entreprise) dans un seul bloc encadré à trois colonnes séparées par des filets verticaux, de même hauteur, chacune avec le même type de bouton en bas (« Commencer par le pilote » pour Starter et Pro, faute de liste d'attente ; « Nous contacter » pour Entreprise). L'offre adaptée est teintée, avec un filet bleu en haut et la mention « Adaptée à vous ».
 - Sous la grille, une ligne centrée « Estimer pour mon périmètre : IP · API · Apps = N tokens / test » qui pilote la mise en avant.
 - Puis la règle des tokens en une ligne, ce qui est inclus, la mention « hors taxes », la FAQ et le bloc pilote.
+
+## Révision finale : premium, simple, rassurant
+
+Validée par Enzo après essai sur la vraie page (les maquettes refaites à la main ne reflétaient pas le rendu du site).
+
+1. Hero centré : « Simple. / Sans surprise. »
+2. Quatre offres en colonnes ouvertes (filet en haut) ; seul le pilote est mis en avant (filet et libellé bleus, bouton principal). Starter et Pro : « Ouverture prochaine » ; Entreprise : « Nous contacter ».
+3. Une ligne pour ceux qui hésitent (« Le pilote gratuit mesure votre périmètre réel »), puis les garanties en ligne de puces.
+4. Tableau comparatif par offre (volume, produit, accompagnement). Choix du rédacteur : report des tokens non indiqué pour le pilote (non décidé) ; multi-cluster réservé à Entreprise, comme sur la slide.
+5. FAQ (la règle des tokens y est expliquée), puis bloc pilote.
+
+L'estimateur est supprimé : les exemples de périmètre de chaque offre suffisent, et le pilote mesure le périmètre réel.

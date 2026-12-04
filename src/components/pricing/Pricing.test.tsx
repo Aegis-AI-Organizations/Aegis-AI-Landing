@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, within } from "@testing-library/react";
+import { render, screen, within } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import { LanguageProvider } from "../../i18n/Language";
 import { setupLandingTestEnv } from "../home/test-utils";
@@ -15,35 +15,46 @@ vi.mock("lenis", async () =>
 );
 
 import Pricing from "./Pricing";
-import { recommend, tokensPerTest } from "./pricingContent";
 
 setupLandingTestEnv();
 
-describe("token model", () => {
-  it("prices a test like the platform does: IP 1, API 3, web app 5", () => {
-    expect(tokensPerTest({ ip: 10, api: 5, webapp: 1 })).toBe(30);
-    expect(tokensPerTest({ ip: 25, api: 20, webapp: 3 })).toBe(100);
-  });
-
-  it("recommends a plan from the tokens of one daily test", () => {
-    expect(recommend(0)).toBeNull();
-    expect(recommend(30)).toBe("starter");
-    expect(recommend(31)).toBe("pro");
-    expect(recommend(100)).toBe("pro");
-    expect(recommend(101)).toBe("entreprise");
-  });
-});
-
 describe("pricing page", () => {
-  it("shows the validated offers and nothing internal", () => {
+  it("shows the four offers with only the pilot highlighted", () => {
+    const { container } = render(<Pricing />);
+    const cols = container.querySelectorAll(".plans .plan");
+    expect([...cols].map((c) => c.getAttribute("data-plan"))).toEqual([
+      "pilote",
+      "starter",
+      "pro",
+      "entreprise",
+    ]);
+    expect(container.querySelectorAll(".plan.lead-plan")).toHaveLength(1);
+    const plan = (id: string) =>
+      within(
+        container.querySelector(`.plan[data-plan="${id}"]`) as HTMLElement,
+      );
+    expect(plan("pilote").getByText("0 €")).toBeInTheDocument();
+    expect(plan("starter").getByText("99 €")).toBeInTheDocument();
+    expect(
+      plan("starter").getByText("900 tokens par mois"),
+    ).toBeInTheDocument();
+    expect(plan("pro").getByText("249 €")).toBeInTheDocument();
+    expect(plan("pro").getByText("3 000 tokens par mois")).toBeInTheDocument();
+    expect(plan("entreprise").getByText("Sur devis")).toBeInTheDocument();
+    expect(
+      plan("pilote").getByRole("link", { name: /Démarrer un pilote/ }),
+    ).toHaveAttribute("href", "/fr/candidature/pilot");
+    expect(
+      plan("entreprise").getByRole("link", { name: /Nous contacter/ }),
+    ).toHaveAttribute("href", expect.stringContaining("mailto:"));
+    expect(
+      plan("starter").getByText("Ouverture prochaine"),
+    ).toBeInTheDocument();
+  });
+
+  it("never shows internal figures or old offers", () => {
     const { container } = render(<Pricing />);
     const main = within(container.querySelector("main") as HTMLElement);
-    expect(main.getAllByText(/99\s*€/).length).toBeGreaterThan(0);
-    expect(main.getAllByText(/249\s*€/).length).toBeGreaterThan(0);
-    expect(main.getAllByText(/pilote gratuit/).length).toBeGreaterThan(0);
-    expect(main.getByText("Sur devis")).toBeInTheDocument();
-    expect(main.getAllByText(/900 tokens/).length).toBeGreaterThan(0);
-    expect(main.getAllByText(/3 000 tokens/).length).toBeGreaterThan(0);
     for (const gone of [/699/, /Scale/, /marge/i, /break-even/i])
       expect(main.queryAllByText(gone)).toHaveLength(0);
     expect(
@@ -51,65 +62,59 @@ describe("pricing page", () => {
     ).toHaveLength(0);
   });
 
-  it("explains the token rule right under the offers", () => {
+  it("reassures with the guarantees and explains tokens in the FAQ", () => {
     const { container } = render(<Pricing />);
-    const rule = container.querySelector(".token-rule") as HTMLElement;
-    expect(rule).toHaveTextContent(/IP.*1/);
-    expect(rule).toHaveTextContent(/API.*3/);
-    expect(rule).toHaveTextContent(/Application web.*5/);
-    expect(rule).toHaveTextContent(/reportés/);
-    const offers = container.querySelector("#offres") as HTMLElement;
-    expect(offers.contains(rule)).toBe(true);
+    const trust = container.querySelector(".plan-trust") as HTMLElement;
+    expect(trust).toHaveTextContent(/Tokens non utilisés reportés/);
+    expect(trust).toHaveTextContent(/Hébergé en France/);
+    expect(
+      screen.getByText(/3 pour une API et 5 pour une application web/),
+    ).toBeInTheDocument();
   });
 
-  it("lights up the plan that fits the perimeter", () => {
-    const { container } = render(<Pricing />);
-    const fit = () =>
-      container.querySelector(".plan.fit .label")?.textContent ?? "";
-    expect(screen.getByRole("status")).toHaveTextContent(/30 tokens par test/);
-    expect(fit()).toBe("Starter");
-    const api = screen.getByRole("spinbutton", { name: "API" });
-    fireEvent.click(screen.getByRole("button", { name: "Ajouter : API" }));
-    expect(api).toHaveValue(6);
-    expect(screen.getByRole("status")).toHaveTextContent(/33 tokens par test/);
-    expect(fit()).toBe("Pro");
-    fireEvent.change(api, { target: { value: "30" } });
-    expect(fit()).toBe("Entreprise");
-    fireEvent.change(api, { target: { value: "-5" } });
-    expect(api).toHaveValue(0);
-    fireEvent.click(screen.getByRole("button", { name: "Retirer : API" }));
-    expect(api).toHaveValue(0);
-    for (const name of ["Adresses IP", "Applications web"])
-      fireEvent.change(screen.getByRole("spinbutton", { name }), {
-        target: { value: "0" },
-      });
-    expect(screen.getByRole("status")).toHaveTextContent(
-      /Indiquez votre périmètre/,
-    );
-    expect(container.querySelector(".plan.fit")).toBeNull();
-  });
-
-  it("shows the pilot as the first offer of the grid", () => {
-    const { container } = render(<Pricing />);
-    expect(container.querySelector(".pilot-banner")).toBeNull();
-    const cols = container.querySelectorAll(".plan-grid .plan");
-    expect([...cols].map((c) => c.getAttribute("data-plan"))).toEqual([
-      "pilote",
-      "starter",
-      "pro",
-      "entreprise",
+  it("compares the features plan by plan", () => {
+    render(<Pricing />);
+    const table = screen.getByRole("table", { name: /Comparer les offres/ });
+    const t = within(table);
+    expect(t.getAllByRole("columnheader").map((h) => h.textContent)).toEqual([
+      "",
+      "Pilote",
+      "Starter",
+      "Pro",
+      "Entreprise",
     ]);
-    const plan = (id: string) =>
-      within(
-        container.querySelector(`.plan[data-plan="${id}"]`) as HTMLElement,
-      );
-    expect(plan("pilote").getByText("Gratuit")).toBeInTheDocument();
+    const row = (name: string) =>
+      within(t.getByRole("rowheader", { name }).closest("tr") as HTMLElement);
     expect(
-      plan("pilote").getByRole("link", { name: /Démarrer un pilote/ }),
+      row("Tokens par mois")
+        .getAllByRole("cell")
+        .map((c) => c.textContent),
+    ).toEqual(["Définis avec vous", "900", "3 000", "Sur mesure"]);
+    expect(
+      row("Agent Rust en lecture seule").getAllByLabelText("Inclus"),
+    ).toHaveLength(4);
+    expect(row("Revente MSP / MSSP").getAllByLabelText("Inclus")).toHaveLength(
+      1,
+    );
+    expect(
+      row("Revente MSP / MSSP").getAllByLabelText("Non inclus"),
+    ).toHaveLength(3);
+  });
+
+  it("points hesitant visitors to the pilot", () => {
+    const { container } = render(<Pricing />);
+    const unsure = within(
+      container.querySelector(".plan-unsure") as HTMLElement,
+    );
+    expect(unsure.getByText(/Pas sûr de votre offre/)).toBeInTheDocument();
+    expect(
+      unsure.getByRole("link", { name: /Démarrer un pilote/ }),
     ).toHaveAttribute("href", "/fr/candidature/pilot");
-    expect(
-      plan("entreprise").getByRole("link", { name: /Nous contacter/ }),
-    ).toHaveAttribute("href", expect.stringContaining("mailto:"));
+    expect(container.querySelector(".estimate-sentence")).toBeNull();
+  });
+
+  it("ends on the shared pilot block", () => {
+    const { container } = render(<Pricing />);
     const pilot = within(container.querySelector("#pilote") as HTMLElement);
     expect(
       pilot.getByRole("link", { name: /Démarrer un pilote/ }),
@@ -135,9 +140,8 @@ describe("pricing page", () => {
       </LanguageProvider>,
     );
     const main = within(container.querySelector("main") as HTMLElement);
-    expect(main.getAllByText(/free 90-day pilot/i).length).toBeGreaterThan(0);
-    expect(main.getByText("On quote")).toBeInTheDocument();
-    expect(screen.getByRole("status")).toHaveTextContent(/30 tokens per test/);
-    expect(main.queryAllByText(/Sur devis|gratuit|reportés/)).toHaveLength(0);
+    expect(main.getAllByText("On quote").length).toBeGreaterThan(0);
+    expect(main.getByText(/Not sure which plan/)).toBeInTheDocument();
+    expect(main.queryAllByText(/Sur devis|reportés|Ouverture/)).toHaveLength(0);
   });
 });

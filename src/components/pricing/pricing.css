@@ -1,4 +1,4 @@
-/* Page Tarifs : mêmes règles que l'accueil (sections ouvertes, filets, titres à deux tons). */
+/* Page Tarifs : même langage que l'accueil et la page Technologie. */
 .lp .pricing-hero {
   padding: 156px 0 var(--space-6);
 }
@@ -18,225 +18,176 @@
   max-width: 52ch;
 }
 
-/* Bandeau pilote, puis grille unifiée des trois offres payantes. */
+/* Offres : colonnes ouvertes avec un filet en haut, comme « Un agent qui observe ».
+   Seul le pilote porte le filet bleu. */
 .lp .offers {
-  padding-top: var(--space-5);
+  padding-top: var(--space-6);
 }
-.lp .estimate {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  align-items: center;
-  gap: var(--space-3) var(--space-6);
-  margin-top: var(--space-6);
-}
-.lp .estimate-label,
-.lp .estimate-result {
-  margin: 0;
-  color: var(--muted);
-  font-size: var(--fs-small);
-}
-.lp .scope-field {
-  display: flex;
-  align-items: center;
-  gap: var(--space-3);
-}
-.lp .scope-field label {
-  color: var(--fg-2);
-  font-size: var(--fs-small);
-  white-space: nowrap;
-}
-.lp .calc-step {
-  display: flex;
-  align-items: center;
-  gap: var(--space-1);
-}
-.lp .calc-step button {
-  width: 30px;
-  height: 30px;
-  border: 1px solid var(--line-2);
-  border-radius: 50%;
-  background: none;
-  color: var(--fg-2);
-  font: 400 18px / 1 var(--ui);
-  cursor: pointer;
-  transition:
-    color 0.2s,
-    border-color 0.2s,
-    background 0.2s;
-}
-.lp .calc-step button:hover:not(:disabled) {
-  color: var(--fg);
-  border-color: var(--accent-ink);
-  background: color-mix(in oklch, var(--accent) 12%, transparent);
-}
-.lp .calc-step button:disabled {
-  opacity: 0.35;
-  cursor: default;
-}
-.lp .calc-step button:focus-visible {
-  outline: 2px solid var(--accent-ink);
-  outline-offset: 2px;
-}
-.lp .calc-step input {
-  width: 3ch;
-  padding: 0;
-  border: 0;
-  border-bottom: 1px solid transparent;
-  background: none;
-  color: var(--fg);
-  font: 500 var(--fs-h3) / 1.2 var(--display);
-  text-align: center;
-  appearance: textfield;
-  -moz-appearance: textfield;
-}
-.lp .calc-step input::-webkit-outer-spin-button,
-.lp .calc-step input::-webkit-inner-spin-button {
-  -webkit-appearance: none;
-  margin: 0;
-}
-.lp .calc-step input:hover {
-  border-bottom-color: var(--line-2);
-}
-.lp .calc-step input:focus {
-  outline: none;
-  border-bottom-color: var(--accent-ink);
-}
-
-/* Un seul bloc à trois colonnes séparées par des filets ; l'offre adaptée est teintée. */
-.lp .plan-grid {
+.lp .plans {
   list-style: none;
   margin: 0;
   padding: 0;
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  border: 1px solid var(--line-2);
-  border-radius: 18px;
-  overflow: hidden;
+  gap: var(--space-7);
 }
 .lp .plan {
-  position: relative;
-  display: grid;
-  grid-template-rows: auto auto auto 1fr auto;
+  display: flex;
+  flex-direction: column;
   gap: var(--space-3);
-  padding: var(--space-6) var(--space-5);
-  transition: background 0.35s;
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--line-2);
 }
-.lp .plan + .plan {
-  border-left: 1px solid var(--line-2);
+.lp .plan.lead-plan {
+  border-top: 2px solid var(--accent);
 }
-.lp .plan::before {
-  content: "";
-  position: absolute;
-  inset: 0 0 auto;
-  height: 2px;
-  background: var(--accent);
-  transform: scaleX(0);
-  transition: transform 0.35s var(--out);
-}
-.lp .plan.fit {
-  background: color-mix(in oklch, var(--accent) 9%, transparent);
-}
-.lp .plan.fit::before {
-  transform: scaleX(1);
-}
-.lp .plan-flag {
-  position: absolute;
-  top: var(--space-6);
-  right: var(--space-5);
-  font: 500 var(--fs-label) / 1.4 var(--ui);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--accent-ink);
-}
-.lp .plan .label {
-  color: var(--fg-2);
-}
+/* Les quatre prix partagent la même ligne de base, même « Sur devis », plus petit. */
 .lp .plan-price {
-  font: 500 clamp(36px, 3.4vw, 52px) / 1.05 var(--display);
-  letter-spacing: -0.03em;
+  display: flex;
+  align-items: flex-end;
+  min-height: clamp(40px, 4vw, 56px);
+  margin-top: var(--space-2);
+  font: 500 clamp(40px, 4vw, 56px) / 1 var(--display);
+  letter-spacing: -0.04em;
   color: var(--fg);
+  white-space: nowrap;
 }
-.lp .plan-price small {
-  font-size: 0.32em;
-  font-weight: 400;
+.lp .plan-price.quote {
+  font-size: clamp(32px, 3.2vw, 44px);
+  line-height: 1;
+  padding-bottom: 0.06em;
+}
+.lp .plan-per {
+  font-size: var(--fs-small);
   color: var(--muted);
-  letter-spacing: 0;
 }
-.lp .plan-volume {
+.lp .plan-desc {
+  margin: var(--space-2) 0 0;
+  min-height: 3.1em;
   color: var(--fg-2);
-  padding-bottom: var(--space-4);
-  border-bottom: 1px solid var(--line);
 }
-.lp .plan ul {
+.lp .plan-feat {
   list-style: none;
   margin: 0;
   padding: 0;
   display: grid;
-  gap: var(--space-3);
-  align-content: start;
+  gap: var(--space-2);
 }
-.lp .plan li {
+.lp .plan-feat li {
   position: relative;
   padding-left: var(--space-5);
-  color: var(--muted);
   font-size: var(--fs-small);
+  color: var(--muted);
+  white-space: nowrap;
 }
-.lp .plan li::before {
-  content: "✓";
+.lp .plan-feat li::before {
+  content: "—";
   position: absolute;
   left: 0;
   color: var(--accent-ink);
 }
-.lp .plan .btn {
-  width: 100%;
-  justify-content: center;
-  margin-top: var(--space-4);
-}
-
-/* La règle des tokens, en une ligne discrète. */
-.lp .token-rule {
+.lp .plan-cta {
+  margin-top: auto;
+  padding-top: var(--space-4);
+  min-height: 60px;
   display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: var(--space-2) var(--space-5);
-  margin: var(--space-7) 0 0;
-  padding-top: var(--space-5);
-  border-top: 1px solid var(--line);
-  font: 400 var(--fs-small) / 1.6 var(--mono);
+  align-items: center;
+}
+.lp .plan-soon {
+  font-size: var(--fs-small);
   color: var(--faint);
 }
-.lp .token-rule span:first-child {
+.lp .plan-link {
+  color: var(--fg);
+  text-decoration: none;
+}
+.lp .plan-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.lp .plan-trust {
+  margin-top: var(--space-5);
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--line);
+  list-style: none;
+}
+
+/* Sous les offres : une ligne pour ceux qui hésitent. */
+.lp .plan-unsure {
+  margin: var(--space-7) 0 0;
   color: var(--fg-2);
 }
-.lp .token-rule b {
+.lp .plan-unsure a {
   color: var(--accent-ink);
-  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
 }
-.lp .plans-base {
-  margin: var(--space-4) 0 var(--space-2);
-  text-align: center;
+.lp .plan-unsure a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* Tableau comparatif : ouvert, filets fins, colonne Pilote en bleu. */
+.lp .compare-scroll {
+  overflow-x: auto;
+}
+.lp .compare {
+  width: 100%;
+  min-width: 720px;
+  border-collapse: collapse;
+  font-size: var(--fs-small);
+}
+.lp .compare th,
+.lp .compare td {
+  padding: var(--space-3) var(--space-4);
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+  font-weight: 400;
+}
+.lp .compare thead th {
+  padding-top: 0;
+  padding-bottom: var(--space-4);
+  border-bottom: 1px solid var(--line-2);
+  font: 500 var(--fs-h3) / 1.2 var(--display);
+  color: var(--fg);
+}
+.lp .compare thead th.lead-col {
+  color: var(--accent-ink);
+}
+.lp .compare tbody th[scope="row"] {
+  width: 32%;
+  padding-left: 0;
+  color: var(--fg-2);
+}
+.lp .compare td {
+  width: 17%;
   color: var(--muted);
 }
-.lp .offers .src {
-  display: block;
-  text-align: center;
+.lp .compare td.lead-col {
+  color: var(--fg-2);
 }
-.lp .plans-base b {
-  color: var(--fg);
-  font-weight: 500;
-  margin-right: var(--space-2);
+.lp .compare-group th {
+  padding-top: var(--space-6);
+  padding-left: 0;
+  font: 500 var(--fs-label) / 1.4 var(--ui);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.lp .compare tbody:first-of-type .compare-group th {
+  padding-top: var(--space-4);
+}
+.lp .compare .yes {
+  color: var(--accent-ink);
+}
+.lp .compare .no {
+  color: var(--faint);
 }
 
 @media (max-width: 1100px) {
-  .lp .plan-grid {
+  .lp .plans {
     grid-template-columns: 1fr 1fr;
-  }
-  .lp .plan:nth-child(odd) {
-    border-left: 0;
-  }
-  .lp .plan:nth-child(n + 3) {
-    border-top: 1px solid var(--line-2);
+    row-gap: var(--space-8);
   }
 }
 @media (max-width: 980px) {
@@ -244,33 +195,29 @@
     padding-top: 128px;
   }
 }
-@media (max-width: 600px) {
-  .lp .plan-grid {
-    grid-template-columns: 1fr;
+@media (max-width: 760px) {
+  /* La colonne des libellés reste visible pendant le défilement horizontal. */
+  .lp .compare-group th span {
+    position: sticky;
+    left: 0;
   }
-  .lp .plan + .plan {
-    border-left: 0;
-    border-top: 1px solid var(--line-2);
+  .lp .compare tbody th[scope="row"],
+  .lp .compare thead th:first-child {
+    position: sticky;
+    left: 0;
+    z-index: 1;
+    background: var(--bg);
   }
 }
 @media (max-width: 600px) {
-  .lp .plan {
-    padding: var(--space-5);
+  .lp .plans {
+    grid-template-columns: 1fr;
+    row-gap: var(--space-7);
   }
-  .lp .plan-flag {
-    top: var(--space-5);
-    right: var(--space-5);
+  .lp .plan-desc {
+    min-height: 0;
   }
-  .lp .estimate {
-    display: grid;
-    justify-content: stretch;
-    gap: var(--space-3);
-  }
-  .lp .scope-field {
-    justify-content: space-between;
-  }
-  .lp .estimate-label,
-  .lp .estimate-result {
-    text-align: left;
+  .lp .plan-unsure a {
+    white-space: normal;
   }
 }

@@ -4,6 +4,7 @@ import { SmoothScroll } from "../site/motion";
 import "../home/home.css";
 import { Pilot } from "../home/sections/Pilot";
 import "./pricing.css";
+import { Compare } from "./sections/Compare";
 import { Offers } from "./sections/Offers";
 import { PricingFaq } from "./sections/PricingFaq";
 import { PricingHero } from "./sections/PricingHero";
@@ -16,6 +17,7 @@ export default function Pricing() {
         <main>
           <PricingHero />
           <Offers />
+          <Compare />
           <PricingFaq />
           <Pilot />
         </main>
