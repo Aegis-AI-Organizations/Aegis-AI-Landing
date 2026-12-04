@@ -1,4 +1,4 @@
-import { render, screen, within } from "@testing-library/react";
+import { fireEvent, render, screen, within } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import { LanguageProvider } from "../../i18n/Language";
 import { setupLandingTestEnv } from "../home/test-utils";
@@ -15,6 +15,8 @@ vi.mock("lenis", async () =>
 );
 
 import Pricing from "./Pricing";
+import { recommend, tokensPerTest } from "./pricingContent";
+import { meterPosition } from "./sections/Simulator";
 
 setupLandingTestEnv();
 
@@ -99,6 +101,66 @@ describe("pricing page", () => {
     expect(
       row("Revente MSP / MSSP").getAllByLabelText("Non inclus"),
     ).toHaveLength(3);
+  });
+
+  it("recommends a plan from the perimeter", () => {
+    render(<Pricing />);
+    const status = () => screen.getByRole("status");
+    expect(status()).toHaveTextContent("Starter");
+    expect(status()).toHaveTextContent(/99 € \/ mois/);
+    expect(status()).toHaveTextContent(/30 tokens par test · 900 par mois/);
+    const api = screen.getByRole("spinbutton", { name: "API" });
+    fireEvent.click(screen.getByRole("button", { name: "Ajouter : API" }));
+    expect(api).toHaveValue(6);
+    expect(status()).toHaveTextContent("Pro");
+    fireEvent.change(api, { target: { value: "30" } });
+    expect(status()).toHaveTextContent("Entreprise");
+    expect(
+      within(status()).getByRole("link", { name: /Nous contacter/ }),
+    ).toHaveAttribute("href", expect.stringContaining("mailto:"));
+    fireEvent.change(api, { target: { value: "-5" } });
+    expect(api).toHaveValue(0);
+    expect(
+      screen.getByRole("button", { name: "Retirer : API" }),
+    ).toBeDisabled();
+    for (const name of ["Adresses IP", "Applications web"])
+      fireEvent.change(screen.getByRole("spinbutton", { name }), {
+        target: { value: "0" },
+      });
+    expect(status()).toHaveTextContent(/Indiquez votre périmètre/);
+  });
+
+  it("fills the plan meter according to the tokens of one test", () => {
+    const { container } = render(<Pricing />);
+    const fill = () =>
+      (container.querySelector(".sim-fill") as HTMLElement).style.width;
+    const lit = () => container.querySelector(".sim-scale .on")?.textContent;
+    expect(fill()).toBe("33.33333333333333%");
+    expect(lit()).toMatch(/Starter/);
+    fireEvent.change(screen.getByRole("spinbutton", { name: "API" }), {
+      target: { value: "30" },
+    });
+    // 10 + 30×3 + 5 = 105 tokens : juste au-delà du seuil Entreprise.
+    expect(parseFloat(fill())).toBeCloseTo(68.33, 1);
+    expect(lit()).toMatch(/Entreprise/);
+    expect([0, 30, 100, 200, 999].map(meterPosition)).toEqual([
+      0,
+      1 / 3,
+      2 / 3,
+      1,
+      1,
+    ]);
+  });
+
+  it("follows the platform token rule", () => {
+    expect(tokensPerTest({ ip: 10, api: 5, webapp: 1 })).toBe(30);
+    expect([0, 30, 31, 100, 101].map(recommend)).toEqual([
+      null,
+      "starter",
+      "pro",
+      "pro",
+      "entreprise",
+    ]);
   });
 
   it("reassures right under the offers", () => {

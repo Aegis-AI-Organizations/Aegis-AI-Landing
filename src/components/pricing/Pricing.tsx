@@ -8,6 +8,7 @@ import { Compare } from "./sections/Compare";
 import { Offers } from "./sections/Offers";
 import { PricingFaq } from "./sections/PricingFaq";
 import { PricingHero } from "./sections/PricingHero";
+import { Simulator } from "./sections/Simulator";
 
 export default function Pricing() {
   return (
@@ -17,6 +18,7 @@ export default function Pricing() {
         <main>
           <PricingHero />
           <Offers />
+          <Simulator />
           <Compare />
           <PricingFaq />
           <Pilot />

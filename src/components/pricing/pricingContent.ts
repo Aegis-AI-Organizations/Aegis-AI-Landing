@@ -1,5 +1,19 @@
 import type { Locale } from "../../i18n/Language";
 
+/**
+ * Coût d'un test, en tokens, par type de cible. Reflète la règle de la plateforme
+ * (Aegis-AI-Brain, grpc_services/billing.py, PRICING_MATRIX) : à garder synchronisé.
+ */
+export const TOKEN_COST = { ip: 1, api: 3, webapp: 5 } as const;
+
+/** Les offres promettent un test du périmètre chaque jour. */
+export const DAYS_PER_MONTH = 30;
+
+export type Perimeter = { ip: number; api: number; webapp: number };
+
+export const tokensPerTest = ({ ip, api, webapp }: Perimeter) =>
+  ip * TOKEN_COST.ip + api * TOKEN_COST.api + webapp * TOKEN_COST.webapp;
+
 export type PlanId = "pilote" | "starter" | "pro" | "entreprise";
 
 /** Source unique des montants : la slide « Modèle commercial » validée. */
@@ -9,6 +23,14 @@ export const plans: { id: PlanId; price: number | null }[] = [
   { id: "pro", price: 249 },
   { id: "entreprise", price: null },
 ];
+
+/** Offre payante adaptée au coût d'un test quotidien ; null si le périmètre est vide. */
+export function recommend(perTest: number): Exclude<PlanId, "pilote"> | null {
+  if (perTest <= 0) return null;
+  if (perTest <= 30) return "starter";
+  if (perTest <= 100) return "pro";
+  return "entreprise";
+}
 
 export const pricingContent = {
   fr: {
@@ -65,6 +87,20 @@ export const pricingContent = {
       ["Hébergé en France", "Clone, attaques et rapports restent en France."],
     ] as [string, string][],
 
+    simLabel: "Simulateur",
+    simTitle: "Quelle offre",
+    simAccent: "pour votre périmètre ?",
+    simSide: "Indiquez ce que vous voulez faire tester chaque jour.",
+    inputs: { ip: "Adresses IP", api: "API", webapp: "Applications web" },
+    less: (what: string) => `Retirer : ${what}`,
+    more: (what: string) => `Ajouter : ${what}`,
+    fits: "Offre adaptée",
+    month: "/ mois",
+    usage: (test: string, month: string) =>
+      `${test} tokens par test · ${month} par mois`,
+    empty: "Indiquez votre périmètre pour voir l'offre adaptée.",
+    simPilot: "Commencez par le pilote gratuit",
+    limits: { starter: "≤ 30", pro: "≤ 100", entreprise: "> 100" },
     compareLabel: "Comparer",
     compareTitle: "Tout ce qui est inclus,",
     compareAccent: "offre par offre.",
@@ -192,6 +228,20 @@ export const pricingContent = {
       ["Hosted in France", "Clone, attacks and reports stay in France."],
     ] as [string, string][],
 
+    simLabel: "Simulator",
+    simTitle: "Which plan",
+    simAccent: "for your scope?",
+    simSide: "Enter what you want tested every day.",
+    inputs: { ip: "IP addresses", api: "APIs", webapp: "Web applications" },
+    less: (what: string) => `Remove: ${what}`,
+    more: (what: string) => `Add: ${what}`,
+    fits: "Matching plan",
+    month: "/ month",
+    usage: (test: string, month: string) =>
+      `${test} tokens per test · ${month} per month`,
+    empty: "Enter your scope to see the matching plan.",
+    simPilot: "Start with the free pilot",
+    limits: { starter: "≤ 30", pro: "≤ 100", entreprise: "> 100" },
     compareLabel: "Compare",
     compareTitle: "Everything included,",
     compareAccent: "plan by plan.",
