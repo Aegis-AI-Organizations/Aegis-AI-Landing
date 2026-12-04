@@ -35,56 +35,22 @@ export function Offers() {
   const step = (k: (typeof KINDS)[number], d: number) =>
     setP((prev) => ({ ...prev, [k]: Math.min(MAX, Math.max(0, prev[k] + d)) }));
 
+  const paid = plans.filter((x) => x.id !== "pilote");
+
   return (
     <section className="sec offers" id="offres">
       <div className="wrap">
-        <div className="scope-bar">
-          <span className="label">{c.scopeLabel}</span>
-          <div className="scope-fields">
-            {KINDS.map((k) => (
-              <div className="scope-field" key={k}>
-                <label htmlFor={`${id}-${k}`}>{c.inputs[k]}</label>
-                <div className="calc-step">
-                  <button
-                    type="button"
-                    aria-label={c.less(c.inputs[k])}
-                    disabled={p[k] === 0}
-                    onClick={() => step(k, -1)}
-                  >
-                    −
-                  </button>
-                  <input
-                    id={`${id}-${k}`}
-                    type="number"
-                    inputMode="numeric"
-                    min={0}
-                    max={MAX}
-                    value={p[k]}
-                    onChange={(e) =>
-                      setP((prev) => ({ ...prev, [k]: clamp(e.target.value) }))
-                    }
-                  />
-                  <button
-                    type="button"
-                    aria-label={c.more(c.inputs[k])}
-                    disabled={p[k] === MAX}
-                    onClick={() => step(k, 1)}
-                  >
-                    +
-                  </button>
-                </div>
-              </div>
-            ))}
-          </div>
-          <p className="scope-result" role="status" aria-live="polite">
-            {fit
-              ? c.usage(fmt(perTest), fmt(perTest * DAYS_PER_MONTH))
-              : c.empty}
+        <div className="pilot-banner">
+          <p>
+            <b>{c.pilotBannerTitle}</b> {c.pilotBannerText}
           </p>
+          <a className="btn primary" href={`/${locale}/candidature/pilot`}>
+            {c.pilotCta}
+          </a>
         </div>
 
-        <ol className="plans">
-          {plans.map((plan, i) => {
+        <ol className="plan-grid">
+          {paid.map((plan, i) => {
             const isFit = plan.id === fit;
             return (
               <Reveal
@@ -94,58 +60,91 @@ export function Offers() {
                 data-plan={plan.id}
                 delay={i * 0.06}
               >
-                <span className="plan-flag" aria-hidden={!isFit}>
-                  {isFit ? c.fits : " "}
-                </span>
+                {isFit && <span className="plan-flag">{c.fits}</span>}
                 <span className="label">{c.names[plan.id]}</span>
                 <b className="plan-price">
-                  {plan.price === 0
-                    ? c.prices.free
-                    : plan.price === null
-                      ? c.prices.quote
-                      : `${plan.price} €`}
+                  {plan.price === null ? c.prices.quote : `${plan.price} €`}
                   {plan.price ? <small> {c.month}</small> : null}
                 </b>
                 <span className="plan-volume">
                   {plan.tokens
                     ? c.tokensMonth(fmt(plan.tokens))
-                    : c.volumes[plan.id as "pilote" | "entreprise"]}
+                    : c.volumes.entreprise}
                 </span>
                 <ul>
                   {c.features[plan.id].map((f) => (
                     <li key={f}>{f}</li>
                   ))}
                 </ul>
-                <div className="plan-cta">
-                  {plan.id === "pilote" ? (
-                    <a
-                      className="btn primary"
-                      href={`/${locale}/candidature/pilot`}
-                    >
-                      {c.pilotCta}
-                    </a>
-                  ) : plan.id === "entreprise" ? (
-                    <a className="btn ghost" href={contactHref(c.quoteSubject)}>
-                      {c.contact}
-                    </a>
-                  ) : (
-                    <span className="plan-soon">{c.soon}</span>
-                  )}
-                </div>
+                {plan.id === "entreprise" ? (
+                  <a className="btn ghost" href={contactHref(c.quoteSubject)}>
+                    {c.contact}
+                  </a>
+                ) : (
+                  <a
+                    className="btn ghost"
+                    href={`/${locale}/candidature/pilot`}
+                  >
+                    {c.startWithPilot}
+                  </a>
+                )}
               </Reveal>
             );
           })}
         </ol>
 
-        <ul className="token-rule" aria-label={c.tokensLabel}>
-          <li className="token-def">{c.tokenDef}</li>
+        <div className="estimate">
+          <span className="estimate-label">{c.scopeLabel}</span>
           {KINDS.map((k) => (
-            <li key={k}>
-              {c.targets[k]} <b>{TOKEN_COST[k]}</b>
-            </li>
+            <div className="scope-field" key={k}>
+              <label htmlFor={`${id}-${k}`}>{c.inputs[k]}</label>
+              <div className="calc-step">
+                <button
+                  type="button"
+                  aria-label={c.less(c.inputs[k])}
+                  disabled={p[k] === 0}
+                  onClick={() => step(k, -1)}
+                >
+                  −
+                </button>
+                <input
+                  id={`${id}-${k}`}
+                  type="number"
+                  inputMode="numeric"
+                  min={0}
+                  max={MAX}
+                  value={p[k]}
+                  onChange={(e) =>
+                    setP((prev) => ({ ...prev, [k]: clamp(e.target.value) }))
+                  }
+                />
+                <button
+                  type="button"
+                  aria-label={c.more(c.inputs[k])}
+                  disabled={p[k] === MAX}
+                  onClick={() => step(k, 1)}
+                >
+                  +
+                </button>
+              </div>
+            </div>
           ))}
-          <li className="token-roll">{c.rolloverTitle}</li>
-        </ul>
+          <p className="estimate-result" role="status" aria-live="polite">
+            {fit
+              ? c.usage(fmt(perTest), fmt(perTest * DAYS_PER_MONTH))
+              : c.empty}
+          </p>
+        </div>
+
+        <p className="token-rule" aria-label={c.tokensLabel}>
+          <span>{c.tokenDef}</span>
+          {KINDS.map((k) => (
+            <span key={k}>
+              {c.targets[k]} <b>{TOKEN_COST[k]}</b>
+            </span>
+          ))}
+          <span>{c.rolloverTitle}</span>
+        </p>
         <p className="plans-base">
           <b>{c.baseTitle}</b> {c.base.join(" · ")}
         </p>

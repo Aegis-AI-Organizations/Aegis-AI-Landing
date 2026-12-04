@@ -59,3 +59,13 @@ Retour d'Enzo : page peu convaincante. Diagnostic validé : prix trop tardifs, o
 2. Les offres en grand, avec le sélecteur de périmètre (IP, API, applications web) au-dessus : l'offre adaptée s'allume dans la grille. Chaque offre a son action (pilote : candidature ; Entreprise : contact ; Starter et Pro : ouverture prochaine).
 3. La règle des tokens en un bandeau compact sous les offres (IP 1 · API 3 · application web 5 · tokens reportés).
 4. FAQ, puis bloc pilote.
+
+## Révision : direction A « grille unifiée »
+
+Choisie par Enzo parmi trois maquettes (A grille unifiée, B phrase calculatrice, C tableau comparatif).
+
+- Hero court centré.
+- Bandeau pilote encadré sous le hero : « Aujourd'hui : pilote gratuit de 90 jours », bouton principal.
+- Les trois offres payantes (Starter, Pro, Entreprise) dans un seul bloc encadré à trois colonnes séparées par des filets verticaux, de même hauteur, chacune avec le même type de bouton en bas (« Commencer par le pilote » pour Starter et Pro, faute de liste d'attente ; « Nous contacter » pour Entreprise). L'offre adaptée est teintée, avec un filet bleu en haut et la mention « Adaptée à vous ».
+- Sous la grille, une ligne centrée « Estimer pour mon périmètre : IP · API · Apps = N tokens / test » qui pilote la mise en avant.
+- Puis la règle des tokens en une ligne, ce qui est inclus, la mention « hors taxes », la FAQ et le bloc pilote.

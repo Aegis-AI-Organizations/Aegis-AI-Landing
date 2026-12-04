@@ -40,7 +40,7 @@ describe("pricing page", () => {
     const main = within(container.querySelector("main") as HTMLElement);
     expect(main.getAllByText(/99\s*€/).length).toBeGreaterThan(0);
     expect(main.getAllByText(/249\s*€/).length).toBeGreaterThan(0);
-    expect(main.getByText("Gratuit")).toBeInTheDocument();
+    expect(main.getAllByText(/pilote gratuit/).length).toBeGreaterThan(0);
     expect(main.getByText("Sur devis")).toBeInTheDocument();
     expect(main.getAllByText(/900 tokens/).length).toBeGreaterThan(0);
     expect(main.getAllByText(/3 000 tokens/).length).toBeGreaterThan(0);
@@ -66,9 +66,7 @@ describe("pricing page", () => {
     const { container } = render(<Pricing />);
     const fit = () =>
       container.querySelector(".plan.fit .label")?.textContent ?? "";
-    expect(screen.getByRole("status")).toHaveTextContent(
-      /30 tokens par test · 900 par mois/,
-    );
+    expect(screen.getByRole("status")).toHaveTextContent(/30 tokens par test/);
     expect(fit()).toBe("Starter");
     const api = screen.getByRole("spinbutton", { name: "API" });
     fireEvent.click(screen.getByRole("button", { name: "Ajouter : API" }));
@@ -91,21 +89,31 @@ describe("pricing page", () => {
     expect(container.querySelector(".plan.fit")).toBeNull();
   });
 
-  it("gives every offer a next step", () => {
+  it("shows the pilot first, then three paid plans with the same kind of action", () => {
     const { container } = render(<Pricing />);
+    const banner = within(
+      container.querySelector(".pilot-banner") as HTMLElement,
+    );
+    expect(banner.getByText(/pilote gratuit de 90 jours/)).toBeInTheDocument();
+    expect(
+      banner.getByRole("link", { name: /Démarrer un pilote/ }),
+    ).toHaveAttribute("href", "/fr/candidature/pilot");
+    const cols = container.querySelectorAll(".plan-grid .plan");
+    expect([...cols].map((c) => c.getAttribute("data-plan"))).toEqual([
+      "starter",
+      "pro",
+      "entreprise",
+    ]);
     const plan = (id: string) =>
       within(
         container.querySelector(`.plan[data-plan="${id}"]`) as HTMLElement,
       );
     expect(
-      plan("pilote").getByRole("link", { name: /Démarrer un pilote/ }),
+      plan("starter").getByRole("link", { name: /Commencer par le pilote/ }),
     ).toHaveAttribute("href", "/fr/candidature/pilot");
     expect(
       plan("entreprise").getByRole("link", { name: /Nous contacter/ }),
     ).toHaveAttribute("href", expect.stringContaining("mailto:"));
-    expect(
-      plan("starter").getByText(/Ouverture prochaine/),
-    ).toBeInTheDocument();
     const pilot = within(container.querySelector("#pilote") as HTMLElement);
     expect(
       pilot.getByRole("link", { name: /Démarrer un pilote/ }),
@@ -131,9 +139,9 @@ describe("pricing page", () => {
       </LanguageProvider>,
     );
     const main = within(container.querySelector("main") as HTMLElement);
-    expect(main.getByText("Free")).toBeInTheDocument();
+    expect(main.getAllByText(/free 90-day pilot/i).length).toBeGreaterThan(0);
     expect(main.getByText("On quote")).toBeInTheDocument();
     expect(screen.getByRole("status")).toHaveTextContent(/30 tokens per test/);
-    expect(main.queryAllByText(/Sur devis|Gratuit|reportés/)).toHaveLength(0);
+    expect(main.queryAllByText(/Sur devis|gratuit|reportés/)).toHaveLength(0);
   });
 });

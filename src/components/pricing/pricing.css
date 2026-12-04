@@ -18,24 +18,50 @@
   max-width: 52ch;
 }
 
-/* Le périmètre : un bandeau au-dessus des offres. */
+/* Bandeau pilote, puis grille unifiée des trois offres payantes. */
 .lp .offers {
-  padding-top: var(--space-6);
+  padding-top: var(--space-5);
 }
-.lp .scope-bar {
-  display: grid;
-  grid-template-columns: auto 1fr auto;
-  align-items: center;
-  gap: var(--space-6);
-  padding: var(--space-5) 0;
-  margin-bottom: var(--space-7);
-  border-top: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
-}
-.lp .scope-fields {
+.lp .pilot-banner {
+  max-width: 880px;
+  margin: 0 auto var(--space-7);
   display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-5);
+  padding: var(--space-4) var(--space-4) var(--space-4) var(--space-5);
+  border: 1px solid var(--line-2);
+  border-radius: 14px;
+  background: linear-gradient(
+    90deg,
+    color-mix(in oklch, var(--accent) 14%, transparent),
+    transparent 70%
+  );
+}
+.lp .pilot-banner p {
+  margin: 0;
+  color: var(--fg-2);
+}
+.lp .pilot-banner b {
+  color: var(--fg);
+  font-weight: 500;
+}
+.lp .pilot-banner .btn {
+  flex: none;
+}
+.lp .estimate {
+  display: flex;
+  flex-wrap: wrap;
   justify-content: center;
-  gap: var(--space-6);
+  align-items: center;
+  gap: var(--space-3) var(--space-6);
+  margin-top: var(--space-6);
+}
+.lp .estimate-label,
+.lp .estimate-result {
+  margin: 0;
+  color: var(--muted);
+  font-size: var(--fs-small);
 }
 .lp .scope-field {
   display: flex;
@@ -44,14 +70,8 @@
 }
 .lp .scope-field label {
   color: var(--fg-2);
-  white-space: nowrap;
-}
-.lp .scope-result {
-  margin: 0;
-  white-space: nowrap;
   font-size: var(--fs-small);
-  color: var(--muted);
-  text-align: right;
+  white-space: nowrap;
 }
 .lp .calc-step {
   display: flex;
@@ -110,38 +130,49 @@
   border-bottom-color: var(--accent-ink);
 }
 
-/* Les offres : quatre colonnes en grand ; l'offre adaptée s'allume. */
-.lp .plans {
+/* Un seul bloc à trois colonnes séparées par des filets ; l'offre adaptée est teintée. */
+.lp .plan-grid {
   list-style: none;
   margin: 0;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: var(--space-5);
+  grid-template-columns: repeat(3, 1fr);
+  border: 1px solid var(--line-2);
+  border-radius: 18px;
+  overflow: hidden;
 }
 .lp .plan {
+  position: relative;
   display: grid;
-  grid-template-rows: auto auto auto auto 1fr auto;
+  grid-template-rows: auto auto auto 1fr auto;
   gap: var(--space-3);
-  padding: var(--space-5) var(--space-5) var(--space-6);
-  border-top: 1px solid var(--line-2);
-  border-radius: 0 0 14px 14px;
-  transition:
-    background 0.35s,
-    border-color 0.35s;
+  padding: var(--space-6) var(--space-6) var(--space-6);
+  transition: background 0.35s;
+}
+.lp .plan + .plan {
+  border-left: 1px solid var(--line-2);
+}
+.lp .plan::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 2px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transition: transform 0.35s var(--out);
 }
 .lp .plan.fit {
-  border-top: 2px solid var(--accent);
-  background: linear-gradient(
-    180deg,
-    color-mix(in oklch, var(--accent) 14%, transparent),
-    transparent 75%
-  );
+  background: color-mix(in oklch, var(--accent) 9%, transparent);
+}
+.lp .plan.fit::before {
+  transform: scaleX(1);
 }
 .lp .plan-flag {
-  min-height: 1.4em;
+  position: absolute;
+  top: var(--space-6);
+  right: var(--space-6);
   font: 500 var(--fs-label) / 1.4 var(--ui);
-  letter-spacing: 0.08em;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--accent-ink);
 }
@@ -154,15 +185,14 @@
   color: var(--fg);
 }
 .lp .plan-price small {
-  font-size: 0.4em;
+  font-size: 0.32em;
   font-weight: 400;
   color: var(--muted);
   letter-spacing: 0;
 }
 .lp .plan-volume {
-  font: 500 var(--fs-body) / 1.4 var(--ui);
   color: var(--fg-2);
-  padding-bottom: var(--space-3);
+  padding-bottom: var(--space-4);
   border-bottom: 1px solid var(--line);
 }
 .lp .plan ul {
@@ -170,7 +200,7 @@
   margin: 0;
   padding: 0;
   display: grid;
-  gap: var(--space-2);
+  gap: var(--space-3);
   align-content: start;
 }
 .lp .plan li {
@@ -180,54 +210,44 @@
   font-size: var(--fs-small);
 }
 .lp .plan li::before {
-  content: "—";
+  content: "✓";
   position: absolute;
   left: 0;
   color: var(--accent-ink);
 }
-.lp .plan-cta {
-  padding-top: var(--space-4);
-}
-.lp .plan-cta .btn {
+.lp .plan .btn {
   width: 100%;
   justify-content: center;
-}
-.lp .plan-soon {
-  display: block;
-  padding: 10px 0;
-  text-align: center;
-  font-size: var(--fs-small);
-  color: var(--faint);
+  margin-top: var(--space-4);
 }
 
-/* La règle des tokens, en une ligne sous les offres. */
+/* La règle des tokens, en une ligne discrète. */
 .lp .token-rule {
-  list-style: none;
-  margin: var(--space-7) 0 0;
-  padding: var(--space-4) 0;
   display: flex;
   flex-wrap: wrap;
-  align-items: baseline;
-  gap: var(--space-2) var(--space-6);
+  justify-content: center;
+  gap: var(--space-2) var(--space-5);
+  margin: var(--space-7) 0 0;
+  padding-top: var(--space-5);
   border-top: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
-  color: var(--muted);
+  font: 400 var(--fs-small) / 1.6 var(--mono);
+  color: var(--faint);
 }
-.lp .token-rule .token-def {
-  color: var(--fg);
-  font-weight: 500;
+.lp .token-rule span:first-child {
+  color: var(--fg-2);
 }
 .lp .token-rule b {
-  margin-left: var(--space-1);
-  font: 500 var(--fs-h3) / 1 var(--display);
   color: var(--accent-ink);
-}
-.lp .token-rule .token-roll {
-  margin-left: auto;
+  font-weight: 500;
 }
 .lp .plans-base {
-  margin: var(--space-5) 0 var(--space-2);
+  margin: var(--space-4) 0 var(--space-2);
+  text-align: center;
   color: var(--muted);
+}
+.lp .offers .src {
+  display: block;
+  text-align: center;
 }
 .lp .plans-base b {
   color: var(--fg);
@@ -235,43 +255,44 @@
   margin-right: var(--space-2);
 }
 
-@media (max-width: 1100px) {
-  .lp .scope-bar {
-    grid-template-columns: 1fr;
-    gap: var(--space-4);
-  }
-  .lp .scope-fields {
-    justify-content: flex-start;
-    flex-wrap: wrap;
-    gap: var(--space-4) var(--space-6);
-  }
-  .lp .scope-result {
-    text-align: left;
-    white-space: normal;
-  }
-}
 @media (max-width: 980px) {
   .lp .pricing-hero {
     padding-top: 128px;
   }
-  .lp .plans {
-    grid-template-columns: 1fr 1fr;
+  .lp .plan-grid {
+    grid-template-columns: 1fr;
   }
-  .lp .token-rule .token-roll {
-    margin-left: 0;
+  .lp .plan + .plan {
+    border-left: 0;
+    border-top: 1px solid var(--line-2);
   }
 }
 @media (max-width: 600px) {
-  .lp .plans {
-    grid-template-columns: 1fr;
+  .lp .pilot-banner {
+    flex-direction: column;
+    align-items: stretch;
+    text-align: left;
   }
-  .lp .scope-fields {
+  .lp .pilot-banner .btn {
+    justify-content: center;
+  }
+  .lp .plan {
+    padding: var(--space-5);
+  }
+  .lp .plan-flag {
+    top: var(--space-5);
+    right: var(--space-5);
+  }
+  .lp .estimate {
     display: grid;
     justify-content: stretch;
     gap: var(--space-3);
   }
   .lp .scope-field {
     justify-content: space-between;
-    width: 100%;
+  }
+  .lp .estimate-label,
+  .lp .estimate-result {
+    text-align: left;
   }
 }

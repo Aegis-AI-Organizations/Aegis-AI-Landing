@@ -42,13 +42,14 @@ export const pricingContent = {
     label: "Tarifs",
     title: "Votre infrastructure,",
     accent: "attaquée chaque jour.",
-    intro:
-      "Tarifs prévus à l'ouverture des souscriptions. Aujourd'hui, commencez par un pilote gratuit de 90 jours.",
+    intro: "Tarifs prévus à l'ouverture des souscriptions.",
     pilotCta: "Démarrer un pilote",
     contact: "Nous contacter",
     quoteSubject: "Offre Entreprise Aegis AI",
-    soon: "Ouverture prochaine",
-    scopeLabel: "Votre périmètre",
+    startWithPilot: "Commencer par le pilote",
+    pilotBannerTitle: "Aujourd'hui : pilote gratuit de 90 jours.",
+    pilotBannerText: "3 places, sans engagement, accès complet au produit.",
+    scopeLabel: "Estimer pour mon périmètre",
     tokenDef: "1 token = 1 cible testée une fois",
 
     tokensLabel: "Le token",
@@ -63,8 +64,8 @@ export const pricingContent = {
     less: (what: string) => `Retirer : ${what}`,
     more: (what: string) => `Ajouter : ${what}`,
     usage: (test: string, month: string) =>
-      `${test} tokens par test · ${month} par mois`,
-    fits: "Adaptée à votre périmètre",
+      `= ${test} tokens par test · ${month} par mois`,
+    fits: "Adaptée à vous",
     empty: "Indiquez votre périmètre pour voir l'offre adaptée.",
 
     month: "/ mois",
@@ -142,13 +143,14 @@ export const pricingContent = {
     label: "Pricing",
     title: "Your infrastructure,",
     accent: "attacked every day.",
-    intro:
-      "Prices planned for when subscriptions open. Today, start with a free 90-day pilot.",
+    intro: "Prices planned for when subscriptions open.",
     pilotCta: "Start a pilot",
     contact: "Contact us",
     quoteSubject: "Aegis AI Enterprise plan",
-    soon: "Opening soon",
-    scopeLabel: "Your scope",
+    startWithPilot: "Start with the pilot",
+    pilotBannerTitle: "Today: a free 90-day pilot.",
+    pilotBannerText: "3 seats, no commitment, full product access.",
+    scopeLabel: "Estimate for my scope",
     tokenDef: "1 token = 1 target tested once",
 
     tokensLabel: "The token",
@@ -163,8 +165,8 @@ export const pricingContent = {
     less: (what: string) => `Remove: ${what}`,
     more: (what: string) => `Add: ${what}`,
     usage: (test: string, month: string) =>
-      `${test} tokens per test · ${month} per month`,
-    fits: "Fits your scope",
+      `= ${test} tokens per test · ${month} per month`,
+    fits: "Fits you",
     empty: "Enter your scope to see the matching plan.",
 
     month: "/ month",
