@@ -1,82 +1,121 @@
-import {
-  cleanup,
-  fireEvent,
-  render,
-  screen,
-  within,
-} from "@testing-library/react";
-import { afterEach, expect, it } from "vitest";
-import Pricing from "./Pricing";
+import { fireEvent, render, screen, within } from "@testing-library/react";
+import { describe, expect, it, vi } from "vitest";
 import { LanguageProvider } from "../../i18n/Language";
+import { setupLandingTestEnv } from "../home/test-utils";
 
-afterEach(cleanup);
+vi.mock("gsap", async () => (await import("../home/test-utils")).gsapModule());
+vi.mock("gsap/ScrollTrigger", async () =>
+  (await import("../home/test-utils")).scrollTriggerModule(),
+);
+vi.mock("next/navigation", async () =>
+  (await import("../home/test-utils")).navigationModule(),
+);
+vi.mock("lenis", async () =>
+  (await import("../home/test-utils")).lenisModule(),
+);
 
-it("shows the proposed prices and preserves the pricing route when switching language", () => {
-  render(<Pricing />);
-  expect(screen.getAllByText(/99\s*€/).length).toBeGreaterThan(0);
-  expect(screen.getAllByText(/249\s*€/).length).toBeGreaterThan(0);
-  expect(screen.getAllByText(/699\s*€/).length).toBeGreaterThan(0);
-  expect(screen.getByRole("link", { name: "English" })).toHaveAttribute(
-    "href",
-    "/en/pricing",
-  );
-  expect(screen.getByText(/Volumes de tokens indicatifs/)).toBeInTheDocument();
-  fireEvent.click(
-    screen.getByRole("link", { name: "Comparer cette offre Starter" }),
-  );
-  expect(screen.getByRole("button", { name: /Starter/ })).toHaveAttribute(
-    "aria-pressed",
-    "true",
-  );
-});
-it("recommends only published volumes and handles requirements above the largest plan", () => {
-  render(
-    <LanguageProvider locale="en">
-      <Pricing />
-    </LanguageProvider>,
-  );
-  const slider = screen.getByRole("slider", {
-    name: "Your monthly token requirement",
+import Pricing from "./Pricing";
+import { recommend, tokensPerTest } from "./pricingContent";
+
+setupLandingTestEnv();
+
+describe("token model", () => {
+  it("prices a test like the platform does: IP 1, API 3, web app 5", () => {
+    expect(tokensPerTest({ ip: 10, api: 5, webapp: 1 })).toBe(30);
+    expect(tokensPerTest({ ip: 25, api: 20, webapp: 3 })).toBe(100);
   });
-  fireEvent.change(slider, { target: { value: "150" } });
-  expect(
-    screen.getByText("Plan matching this volume").parentElement,
-  ).toHaveTextContent("Starter");
-  fireEvent.change(slider, { target: { value: "1000" } });
-  expect(
-    screen.getByText("Plan matching this volume").parentElement,
-  ).toHaveTextContent("Scale / Business");
-  fireEvent.change(slider, { target: { value: "2500" } });
-  expect(screen.getByText("Beyond the proposed plans")).toBeInTheDocument();
-  fireEvent.click(screen.getByRole("button", { name: "Reduce animations" }));
-  expect(
-    screen.getByRole("button", { name: "Enable animations" }),
-  ).toHaveAttribute("aria-pressed", "true");
-  expect(
-    screen.getByRole("link", { name: "Explore the demo" }),
-  ).toHaveAttribute("href", "/en#console");
+
+  it("recommends a plan from the tokens of one daily test", () => {
+    expect(recommend(0)).toBeNull();
+    expect(recommend(30)).toBe("starter");
+    expect(recommend(31)).toBe("pro");
+    expect(recommend(100)).toBe("pro");
+    expect(recommend(101)).toBe("entreprise");
+  });
 });
 
-it("closes the navigation when moving back to the product", () => {
-  render(<Pricing />);
-  fireEvent.click(screen.getByRole("button", { name: "Ouvrir le menu" }));
-  const nav = screen.getByRole("navigation", { name: "Navigation principale" });
-  const platform = within(nav).getByRole("link", { name: "Technologie" });
-  platform.addEventListener("click", (event) => event.preventDefault(), {
-    once: true,
+describe("pricing page", () => {
+  it("shows the validated offers and nothing internal", () => {
+    const { container } = render(<Pricing />);
+    const main = within(container.querySelector("main") as HTMLElement);
+    expect(main.getAllByText(/99\s*€/).length).toBeGreaterThan(0);
+    expect(main.getAllByText(/249\s*€/).length).toBeGreaterThan(0);
+    expect(main.getByText("Gratuit")).toBeInTheDocument();
+    expect(main.getByText("Sur devis")).toBeInTheDocument();
+    expect(main.getAllByText(/900 tokens/).length).toBeGreaterThan(0);
+    expect(main.getAllByText(/3 000 tokens/).length).toBeGreaterThan(0);
+    for (const gone of [/699/, /Scale/, /marge/i, /break-even/i])
+      expect(main.queryAllByText(gone)).toHaveLength(0);
+    expect(
+      container.querySelectorAll("main .surface, main .chip"),
+    ).toHaveLength(0);
   });
-  fireEvent.click(platform);
-  expect(
-    screen.getByRole("button", { name: "Ouvrir le menu" }),
-  ).toHaveAttribute("aria-expanded", "false");
-  fireEvent.click(screen.getByRole("button", { name: "Ouvrir le menu" }));
-  const pricing = within(nav).getByRole("link", { name: "Tarifs" });
-  expect(pricing).toHaveAttribute("aria-current", "page");
-  pricing.addEventListener("click", (event) => event.preventDefault(), {
-    once: true,
+
+  it("explains the token rule", () => {
+    const { container } = render(<Pricing />);
+    const rule = container.querySelector(".token-rule") as HTMLElement;
+    expect(rule).toHaveTextContent(/IP.*1/);
+    expect(rule).toHaveTextContent(/API.*3/);
+    expect(rule).toHaveTextContent(/Application web.*5/);
+    expect(screen.getAllByText(/reportés/).length).toBeGreaterThan(0);
   });
-  fireEvent.click(pricing);
-  expect(
-    screen.getByRole("button", { name: "Ouvrir le menu" }),
-  ).toHaveAttribute("aria-expanded", "false");
+
+  it("estimates the plan from the perimeter", () => {
+    render(<Pricing />);
+    const result = screen.getByRole("status");
+    expect(result).toHaveTextContent(/30 tokens par test/);
+    expect(result).toHaveTextContent(/900 tokens par mois/);
+    expect(result).toHaveTextContent("Starter");
+    const api = screen.getByRole("spinbutton", { name: "API" });
+    fireEvent.change(api, { target: { value: "30" } });
+    expect(screen.getByRole("status")).toHaveTextContent("Entreprise");
+    fireEvent.change(api, { target: { value: "-5" } });
+    expect(api).toHaveValue(0);
+    for (const name of ["Adresses IP", "API", "Applications web"])
+      fireEvent.change(screen.getByRole("spinbutton", { name }), {
+        target: { value: "0" },
+      });
+    expect(screen.getByRole("status")).toHaveTextContent(
+      /Indiquez votre périmètre/,
+    );
+  });
+
+  it("puts the free pilot first and last", () => {
+    const { container } = render(<Pricing />);
+    const hero = within(
+      container.querySelector(".pricing-hero") as HTMLElement,
+    );
+    expect(
+      hero.getByRole("link", { name: /Démarrer un pilote/ }),
+    ).toHaveAttribute("href", "/fr/candidature/pilot");
+    const pilot = within(container.querySelector("#pilote") as HTMLElement);
+    expect(
+      pilot.getByRole("link", { name: /Démarrer un pilote/ }),
+    ).toHaveAttribute("href", "/fr/candidature/pilot");
+  });
+
+  it("keeps the pricing route when switching language", () => {
+    render(<Pricing />);
+    expect(screen.getByRole("link", { name: "English" })).toHaveAttribute(
+      "href",
+      "/en/pricing",
+    );
+    expect(screen.getAllByRole("link", { name: "Tarifs" })[0]).toHaveAttribute(
+      "aria-current",
+      "page",
+    );
+  });
+
+  it("has an English version", () => {
+    const { container } = render(
+      <LanguageProvider locale="en">
+        <Pricing />
+      </LanguageProvider>,
+    );
+    const main = within(container.querySelector("main") as HTMLElement);
+    expect(main.getByText("Free")).toBeInTheDocument();
+    expect(main.getByText("On quote")).toBeInTheDocument();
+    expect(screen.getByRole("status")).toHaveTextContent(/30 tokens per test/);
+    expect(main.queryAllByText(/Sur devis|Gratuit|reportés/)).toHaveLength(0);
+  });
 });

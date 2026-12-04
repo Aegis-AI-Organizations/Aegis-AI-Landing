@@ -1,192 +1,268 @@
 import type { Locale } from "../../i18n/Language";
 
-export const plans = [
-  { name: "Starter", price: 99, tokens: 200 },
-  { name: "Pro", price: 249, tokens: 600 },
-  { name: "Scale / Business", price: 699, tokens: 2000 },
-] as const;
+/**
+ * Coût d'un test, en tokens, par type de cible. Reflète la règle de la plateforme
+ * (Aegis-AI-Brain, grpc_services/billing.py, PRICING_MATRIX) : à garder synchronisé.
+ */
+export const TOKEN_COST = { ip: 1, api: 3, webapp: 5 } as const;
+
+/** Les offres promettent un test du périmètre chaque jour. */
+export const DAYS_PER_MONTH = 30;
+
+export type Perimeter = { ip: number; api: number; webapp: number };
+
+export const tokensPerTest = ({ ip, api, webapp }: Perimeter) =>
+  ip * TOKEN_COST.ip + api * TOKEN_COST.api + webapp * TOKEN_COST.webapp;
+
+export type PlanId = "pilote" | "starter" | "pro" | "entreprise";
+
+/** Source unique des montants : la slide « Modèle commercial » validée. */
+export const plans: {
+  id: PlanId;
+  price: number | null;
+  tokens: number | null;
+  perTest: number | null;
+}[] = [
+  { id: "pilote", price: 0, tokens: null, perTest: null },
+  { id: "starter", price: 99, tokens: 900, perTest: 30 },
+  { id: "pro", price: 249, tokens: 3000, perTest: 100 },
+  { id: "entreprise", price: null, tokens: null, perTest: null },
+];
+
+/** Offre adaptée au coût d'un test quotidien ; null si le périmètre est vide. */
+export function recommend(perTest: number): Exclude<PlanId, "pilote"> | null {
+  if (perTest <= 0) return null;
+  if (perTest <= 30) return "starter";
+  if (perTest <= 100) return "pro";
+  return "entreprise";
+}
 
 export const pricingContent = {
   fr: {
-    label: "OFFRES & TARIFS",
-    title: "À chaque infrastructure,",
-    accent: "son rythme.",
+    label: "Tarifs",
+    title: "Votre infrastructure,",
+    accent: "attaquée chaque jour.",
     intro:
-      "Un premier périmètre à explorer. Des environnements à suivre. Une infrastructure qui grandit. Choisissez le volume adapté à votre équipe.",
-    status: "Offres proposées · facturation mensuelle",
+      "Voici les tarifs prévus à l'ouverture des souscriptions. Aujourd'hui, Aegis se découvre avec un pilote gratuit de 90 jours.",
+    pilotCta: "Démarrer un pilote",
+    seePlans: "Voir les offres",
+
+    tokensLabel: "Le token",
+    tokensTitle: "Un token,",
+    tokensAccent: "une cible testée une fois.",
+    tokensSide:
+      "C'est la règle que la plateforme applique avant chaque test : vous savez toujours ce qu'un test va consommer.",
+    targets: { ip: "Adresse IP", api: "API", webapp: "Application web" },
+    tokenUnit: (n: number) => (n > 1 ? `${n} tokens` : `${n} token`),
+    rolloverTitle: "Les tokens non utilisés sont reportés.",
+    rolloverText:
+      "Un mois calme ne vous fait rien perdre : le solde passe au mois suivant.",
+    exampleTitle: "Exemple",
+    exampleLine: "1 application web, 5 API et 10 adresses IP",
+    exampleMath: "5 + 15 + 10 = 30 tokens par test",
+    exampleMonth: "× 30 jours = 900 tokens par mois, soit l'offre Starter.",
+
+    calcLabel: "Estimer",
+    calcTitle: "Quelle offre",
+    calcAccent: "pour votre périmètre ?",
+    calcSide:
+      "Indiquez ce que vous voulez faire tester chaque jour. Le calcul suit la règle des tokens.",
+    inputs: {
+      ip: "Adresses IP",
+      api: "API",
+      webapp: "Applications web",
+    },
+    perTest: (n: string) => `${n} tokens par test`,
+    perMonth: (n: string) => `${n} tokens par mois en test quotidien`,
+    fits: "Offre adaptée",
+    empty: "Indiquez votre périmètre pour voir l'offre adaptée.",
+    beyond:
+      "Au-delà de 100 tokens par test, nous construisons l'offre avec vous.",
+
+    plansLabel: "Les offres",
+    plansTitle: "Quatre offres,",
+    plansAccent: "un même produit.",
+    plansSide:
+      "Toutes les offres donnent accès au produit complet. Seul le périmètre testé chaque jour change.",
     month: "/ mois",
-    tokens: "tokens / mois",
-    approx: "environ",
-    focus: "POUR LES ÉQUIPES TECH",
-    details: "Comparer cette offre",
-    compare: "Comparer les offres",
-    note: "Volumes de tokens indicatifs. Les modalités de souscription restent à confirmer.",
-    descriptions: [
-      "Pour une petite startup et une première application web.",
-      "Pour les PME tech qui suivent plusieurs environnements.",
-      "Pour les scale-ups et les infrastructures riches en API.",
-    ],
-    features: [
-      [
-        "Un premier périmètre",
-        "Une application web simple",
-        "Un rythme de tests ponctuel",
+    tokensMonth: (n: string) => `${n} tokens / mois`,
+    names: {
+      pilote: "Pilote",
+      starter: "Starter",
+      pro: "Pro",
+      entreprise: "Entreprise",
+    },
+    prices: { free: "Gratuit", quote: "Sur devis" },
+    volumes: {
+      pilote: "90 jours · 3 places",
+      entreprise: "Au-delà de 100 tokens par test",
+    },
+    features: {
+      pilote: [
+        "Sans engagement",
+        "Volume défini avec vous",
+        "Accès complet au produit",
       ],
-      [
-        "Plusieurs environnements",
-        "Un rythme de tests régulier",
-        "Un volume adapté à une équipe tech",
+      starter: [
+        "Test quotidien jusqu'à 30 tokens",
+        "Ex. 1 app · 5 API · 10 IP",
+        "Socle complet inclus",
       ],
-      [
-        "Une infrastructure en croissance",
-        "De nombreuses API",
-        "Un volume supérieur à Pro",
+      pro: [
+        "Test quotidien jusqu'à 100 tokens",
+        "Ex. 3 apps · 20 API · 25 IP",
+        "Socle complet inclus",
       ],
+      entreprise: [
+        "Multi-cluster",
+        "Accompagnement dédié",
+        "Revente MSP / MSSP",
+      ],
+    },
+    planned: "Tarifs prévus à l'ouverture des souscriptions, hors taxes.",
+    baseTitle: "Inclus dans toutes les offres",
+    base: [
+      "Agent Rust en lecture seule",
+      "Clone automatique",
+      "Attaques IA",
+      "Rapports de failles et correctifs",
+      "Console Aegis",
     ],
-    modelLabel: "01 / UN VOLUME, VOTRE RYTHME",
-    modelTitle: "Le bon plan commence",
-    modelAccent: "par votre périmètre.",
-    modelText:
-      "Les tokens constituent le budget de consommation de votre offre. Le nombre de scans dépend du périmètre et de la consommation de chaque analyse.",
-    simulator: "ESTIMER SON VOLUME",
-    budget: "Votre besoin mensuel en tokens",
-    suggestion: "Offre correspondant au volume",
-    beyond: "Besoin supérieur aux offres proposées",
-    beyondText:
-      "Le volume choisi dépasse les quelque 2 000 tokens de Scale / Business. Un dimensionnement spécifique reste à définir.",
-    simulatorNote:
-      "Repère indicatif basé sur les volumes proposés. Ce n’est pas une estimation du coût d’un scan.",
-    tableLabel: "02 / LES OFFRES EN DÉTAIL",
-    tableTitle: "Trois volumes.",
-    tableAccent: "Une lecture claire.",
-    selected: "Offre sélectionnée",
-    monthly: "Prix mensuel",
-    volume: "Tokens mensuels indicatifs",
-    audience: "Pour qui ?",
-    scope: "Périmètre type",
-    cadence: "Rythme envisagé*",
-    audiences: ["Petite startup", "PME tech", "Scale-up / ETI"],
-    scopes: [
-      "Une application simple",
-      "Plusieurs environnements",
-      "De nombreuses API",
-    ],
-    cadences: ["1 à 2 fois par mois", "Hebdomadaire", "Selon le périmètre"],
-    tableNote:
-      "* Profils d’usage visés, pas des quotas de scans inclus ou garantis. Les volumes de tokens restent indicatifs.",
-    faqLabel: "03 / AVANT DE CHOISIR",
-    faqTitle: "Les bonnes questions.",
+
+    faqLabel: "Questions",
+    faqTitle: "Avant de",
+    faqAccent: "choisir.",
     faqs: [
       [
-        "À quoi servent les tokens ?",
-        "Ils représentent le budget de consommation mensuel associé à l’offre. Le coût d’une analyse dépend de son périmètre. Un nombre de tokens ne correspond donc pas à un nombre fixe de scans.",
+        "Qu'est-ce qu'un token ?",
+        "L'unité de consommation d'Aegis. Tester une cible une fois coûte 1 token pour une adresse IP, 3 pour une API et 5 pour une application web. La plateforme calcule le coût avant chaque test.",
       ],
       [
-        "Les prix et volumes sont-ils définitifs ?",
-        "Cette page présente la stratégie d’abonnement proposée : 99 €, 249 € et 699 € par mois, pour environ 200, 600 et 2 000 tokens. Les conditions commerciales définitives, notamment fiscales, seront précisées lors de l’ouverture des souscriptions.",
+        "Que deviennent les tokens non utilisés ?",
+        "Ils sont reportés sur le mois suivant. Vous ne perdez rien si votre infrastructure change moins que prévu.",
       ],
       [
-        "Que se passe-t-il si je dépasse mon volume ?",
-        "Scale / Business est prévu pour accompagner les besoins qui dépassent le volume de Pro. Les modalités de dépassement, de recharge et de report des tokens ne sont pas encore précisées.",
+        "Que se passe-t-il si je manque de tokens ?",
+        "La plateforme vérifie votre solde avant chaque test et ne lance pas un test que vous ne pouvez pas couvrir. Les modalités de recharge seront précisées à l'ouverture des souscriptions.",
+      ],
+      [
+        "Ces prix sont-ils définitifs ?",
+        "Ce sont les tarifs prévus à l'ouverture des souscriptions. Les conditions définitives, dont la fiscalité, seront précisées à ce moment-là.",
       ],
       [
         "Puis-je déjà souscrire ?",
-        "La plateforme est en développement. Aucun paiement ni abonnement n’est déclenché depuis cette page. Vous pouvez explorer la démonstration pour découvrir le fonctionnement d’Aegis AI.",
+        "Pas encore. Aegis est en bêta privée : la seule offre ouverte est le pilote gratuit de 90 jours, pour 3 équipes.",
       ],
     ],
-    closing: "Avant de choisir,",
-    closingAccent: "voyez Aegis en action.",
-    demo: "Explorer la démonstration",
-    back: "Retour à la plateforme",
-    reduce: "Réduire les animations",
-    enable: "Activer les animations",
-    skip: "Aller aux offres",
   },
   en: {
-    label: "PLANS & PRICING",
-    title: "Your infrastructure.",
-    accent: "Your pace.",
+    label: "Pricing",
+    title: "Your infrastructure,",
+    accent: "attacked every day.",
     intro:
-      "A first scope to explore. Environments to monitor. Infrastructure that keeps growing. Choose the volume that fits your team.",
-    status: "Proposed plans · monthly billing",
+      "These are the prices planned for when subscriptions open. Today, Aegis starts with a free 90-day pilot.",
+    pilotCta: "Start a pilot",
+    seePlans: "See the plans",
+
+    tokensLabel: "The token",
+    tokensTitle: "One token,",
+    tokensAccent: "one target tested once.",
+    tokensSide:
+      "This is the rule the platform applies before every test: you always know what a test will consume.",
+    targets: { ip: "IP address", api: "API", webapp: "Web application" },
+    tokenUnit: (n: number) => (n > 1 ? `${n} tokens` : `${n} token`),
+    rolloverTitle: "Unused tokens roll over.",
+    rolloverText:
+      "A quiet month costs you nothing: the balance carries over to the next one.",
+    exampleTitle: "Example",
+    exampleLine: "1 web application, 5 APIs and 10 IP addresses",
+    exampleMath: "5 + 15 + 10 = 30 tokens per test",
+    exampleMonth: "× 30 days = 900 tokens per month: the Starter plan.",
+
+    calcLabel: "Estimate",
+    calcTitle: "Which plan",
+    calcAccent: "for your scope?",
+    calcSide:
+      "Enter what you want tested every day. The estimate follows the token rule.",
+    inputs: {
+      ip: "IP addresses",
+      api: "APIs",
+      webapp: "Web applications",
+    },
+    perTest: (n: string) => `${n} tokens per test`,
+    perMonth: (n: string) => `${n} tokens per month with daily tests`,
+    fits: "Matching plan",
+    empty: "Enter your scope to see the matching plan.",
+    beyond: "Above 100 tokens per test, we build the plan with you.",
+
+    plansLabel: "Plans",
+    plansTitle: "Four plans,",
+    plansAccent: "one product.",
+    plansSide:
+      "Every plan gives access to the full product. Only the scope tested each day changes.",
     month: "/ month",
-    tokens: "tokens / month",
-    approx: "approximately",
-    focus: "FOR TECH TEAMS",
-    details: "Compare this plan",
-    compare: "Compare plans",
-    note: "Indicative token volumes. Subscription terms are still to be confirmed.",
-    descriptions: [
-      "For a small startup and its first web application.",
-      "For tech SMEs managing multiple environments.",
-      "For scale-ups and infrastructure with many APIs.",
-    ],
-    features: [
-      ["An initial scope", "One simple web application", "Occasional testing"],
-      [
-        "Multiple environments",
-        "Regular testing",
-        "Volume suited to a tech team",
+    tokensMonth: (n: string) => `${n} tokens / month`,
+    names: {
+      pilote: "Pilot",
+      starter: "Starter",
+      pro: "Pro",
+      entreprise: "Enterprise",
+    },
+    prices: { free: "Free", quote: "On quote" },
+    volumes: {
+      pilote: "90 days · 3 seats",
+      entreprise: "Above 100 tokens per test",
+    },
+    features: {
+      pilote: ["No commitment", "Volume set with you", "Full product access"],
+      starter: [
+        "Daily test up to 30 tokens",
+        "E.g. 1 app · 5 APIs · 10 IPs",
+        "Full product included",
       ],
-      ["Growing infrastructure", "Multiple APIs", "More capacity than Pro"],
+      pro: [
+        "Daily test up to 100 tokens",
+        "E.g. 3 apps · 20 APIs · 25 IPs",
+        "Full product included",
+      ],
+      entreprise: ["Multi-cluster", "Dedicated support", "MSP / MSSP resale"],
+    },
+    planned: "Prices planned for when subscriptions open, excluding tax.",
+    baseTitle: "Included in every plan",
+    base: [
+      "Read-only Rust agent",
+      "Automatic clone",
+      "AI attacks",
+      "Findings and fixes",
+      "Aegis console",
     ],
-    modelLabel: "01 / YOUR VOLUME, YOUR PACE",
-    modelTitle: "The right plan starts",
-    modelAccent: "with your scope.",
-    modelText:
-      "Tokens are the usage budget included in your plan. The number of scans depends on the scope and consumption of each analysis.",
-    simulator: "EXPLORE YOUR VOLUME",
-    budget: "Your monthly token requirement",
-    suggestion: "Plan matching this volume",
-    beyond: "Beyond the proposed plans",
-    beyondText:
-      "Your selected volume exceeds the approximately 2,000 tokens in Scale / Business. A tailored scope would need to be defined.",
-    simulatorNote:
-      "An indicative guide based on proposed volumes, not an estimate of scan costs.",
-    tableLabel: "02 / A CLOSER LOOK",
-    tableTitle: "Three volumes.",
-    tableAccent: "A clear comparison.",
-    selected: "Selected plan",
-    monthly: "Monthly price",
-    volume: "Indicative monthly tokens",
-    audience: "Who is it for?",
-    scope: "Typical scope",
-    cadence: "Intended frequency*",
-    audiences: ["Small startup", "Tech SME", "Scale-up / mid-market"],
-    scopes: [
-      "One simple application",
-      "Multiple environments",
-      "Multiple APIs",
-    ],
-    cadences: ["1–2 times per month", "Weekly", "Depending on scope"],
-    tableNote:
-      "* Intended usage profiles, not included or guaranteed scan quotas. Token volumes are indicative.",
-    faqLabel: "03 / BEFORE YOU CHOOSE",
-    faqTitle: "The right questions.",
+
+    faqLabel: "Questions",
+    faqTitle: "Before you",
+    faqAccent: "choose.",
     faqs: [
       [
-        "What are tokens used for?",
-        "They represent the monthly usage budget associated with your plan. An analysis consumes tokens according to its scope, so tokens do not equate to a fixed number of scans.",
+        "What is a token?",
+        "The unit Aegis consumes. Testing a target once costs 1 token for an IP address, 3 for an API and 5 for a web application. The platform computes the cost before every test.",
       ],
       [
-        "Are these final prices and volumes?",
-        "This page presents the proposed subscription strategy: €99, €249 and €699 per month for approximately 200, 600 and 2,000 tokens. Final commercial terms, including tax treatment, will be specified when subscriptions open.",
+        "What happens to unused tokens?",
+        "They roll over to the next month. You lose nothing if your infrastructure changes less than expected.",
       ],
       [
-        "What if I need more tokens?",
-        "Scale / Business is intended for requirements beyond the Pro volume. Overage, top-up and token rollover terms have not yet been specified.",
+        "What if I run out of tokens?",
+        "The platform checks your balance before every test and does not start a test you cannot cover. Top-up terms will be set when subscriptions open.",
+      ],
+      [
+        "Are these prices final?",
+        "They are the prices planned for when subscriptions open. Final terms, including tax, will be set at that point.",
       ],
       [
         "Can I subscribe now?",
-        "The platform is under development. This page does not initiate any payment or subscription. Explore the demo to see how Aegis AI works.",
+        "Not yet. Aegis is in private beta: the only open offer is the free 90-day pilot, for 3 teams.",
       ],
     ],
-    closing: "Before you choose,",
-    closingAccent: "see Aegis in action.",
-    demo: "Explore the demo",
-    back: "Back to the platform",
-    reduce: "Reduce animations",
-    enable: "Enable animations",
-    skip: "Skip to plans",
   },
 } satisfies Record<Locale, unknown>;
+
+export type PricingCopy = (typeof pricingContent)[Locale];
