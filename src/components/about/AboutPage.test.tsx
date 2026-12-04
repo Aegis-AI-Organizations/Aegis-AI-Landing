@@ -38,7 +38,7 @@ describe("about page", () => {
     );
   });
 
-  it("is linked from the footer and translated", () => {
+  it("is linked from the navigation and footer, and translated", () => {
     render(
       <LanguageProvider locale="en">
         <AboutPage />
@@ -47,9 +47,9 @@ describe("about page", () => {
     expect(
       screen.getByRole("heading", { level: 1, name: /Students/ }),
     ).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: "About" })).toHaveAttribute(
-      "href",
-      "/en/a-propos",
-    );
+    const links = screen.getAllByRole("link", { name: "About" });
+    expect(links).toHaveLength(2);
+    for (const link of links)
+      expect(link).toHaveAttribute("href", "/en/a-propos");
   });
 });
