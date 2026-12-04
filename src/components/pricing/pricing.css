@@ -267,6 +267,7 @@
   }
   .lp .scope-fields {
     display: grid;
+    justify-content: stretch;
     gap: var(--space-3);
   }
   .lp .scope-field {
