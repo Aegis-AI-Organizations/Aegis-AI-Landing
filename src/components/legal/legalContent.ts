@@ -3,23 +3,15 @@ import { CONTACT_EMAIL } from "../site/Chrome";
 
 /**
  * Informations d'identification exigées par la loi (LCEN, art. 6 ; RGPD, art. 13).
- * Une valeur `null` s'affiche comme un emplacement « à compléter » : ne jamais
- * inventer ces informations, les remplir à partir des statuts et du contrat d'hébergement.
+ * Aegis AI est un projet étudiant, sans société immatriculée : l'éditeur est l'équipe
+ * projet. Une valeur `null` s'affiche comme un emplacement « à compléter » : ne jamais
+ * inventer ces informations. À la création de la société, ajouter raison sociale,
+ * forme juridique, SIREN et siège.
  */
 export const LEGAL_INFO: Record<
-  | "publisher"
-  | "legalForm"
-  | "registration"
-  | "address"
-  | "director"
-  | "hostName"
-  | "hostAddress",
+  "director" | "hostName" | "hostAddress",
   string | null
 > = {
-  publisher: null,
-  legalForm: null,
-  registration: null,
-  address: null,
   director: null,
   hostName: null,
   hostAddress: null,
@@ -56,11 +48,7 @@ export const legalContent: Record<
     updated: "Dernière mise à jour",
     todo: "À compléter",
     keys: {
-      publisher: "raison sociale ou nom de l'éditeur",
-      legalForm: "forme juridique et capital",
-      registration: "SIREN et ville du RCS",
-      address: "adresse du siège",
-      director: "nom du directeur de la publication",
+      director: "prénom et nom du directeur de la publication",
       hostName: "nom de l'hébergeur",
       hostAddress: "adresse de l'hébergeur",
     },
@@ -74,9 +62,9 @@ export const legalContent: Record<
         {
           title: "Éditeur",
           blocks: [
-            "Le site aegis-ai.fr est édité par {publisher}, {legalForm}, immatriculée sous le numéro {registration}, dont le siège est situé {address}.",
+            "Le site aegis-ai.fr est édité par l'équipe du projet Aegis AI, un projet étudiant mené dans le cadre du programme EIP d'Epitech Lyon.",
+            "Aegis AI n'est pas encore une société : aucun abonnement ne peut être souscrit ni facturé avant sa création. Ces mentions seront complétées à ce moment-là.",
             `Contact : ${mail}.`,
-            "Aegis AI est un projet d'innovation mené dans le cadre du programme EIP d'Epitech Lyon.",
           ],
         },
         {
@@ -120,7 +108,7 @@ export const legalContent: Record<
         {
           title: "Responsable du traitement",
           blocks: [
-            `{publisher}, {address}. Pour toute question sur vos données : ${mail}.`,
+            `L'équipe du projet étudiant Aegis AI (Epitech Lyon), représentée par {director}. Pour toute question sur vos données : ${mail}.`,
           ],
         },
         {
@@ -182,11 +170,7 @@ export const legalContent: Record<
     updated: "Last updated",
     todo: "To be completed",
     keys: {
-      publisher: "company or publisher name",
-      legalForm: "legal form and share capital",
-      registration: "company registration number",
-      address: "registered office address",
-      director: "publication director's name",
+      director: "publication director's full name",
       hostName: "hosting provider",
       hostAddress: "hosting provider's address",
     },
@@ -200,9 +184,9 @@ export const legalContent: Record<
         {
           title: "Publisher",
           blocks: [
-            "The aegis-ai.fr website is published by {publisher}, {legalForm}, registered under number {registration}, with its registered office at {address}.",
+            "The aegis-ai.fr website is published by the Aegis AI project team, a student project run within the EIP programme at Epitech Lyon.",
+            "Aegis AI is not a company yet: no subscription can be taken out or invoiced until it is incorporated. This notice will be completed then.",
             `Contact: ${mail}.`,
-            "Aegis AI is an innovation project run within the EIP programme at Epitech Lyon.",
           ],
         },
         {
@@ -246,7 +230,7 @@ export const legalContent: Record<
         {
           title: "Data controller",
           blocks: [
-            `{publisher}, {address}. For any question about your data: ${mail}.`,
+            `The Aegis AI student project team (Epitech Lyon), represented by {director}. For any question about your data: ${mail}.`,
           ],
         },
         {
