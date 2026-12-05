@@ -15,12 +15,13 @@ vi.mock("lenis", async () =>
 );
 
 import { AboutPage } from "./AboutPage";
+import { PROJECT_START, monthsSince } from "./aboutContent";
 
 setupLandingTestEnv();
 
 describe("about page", () => {
   it("presents the project, the team and what we look for", () => {
-    const { container } = render(<AboutPage />);
+    const { container } = render(<AboutPage months={10} />);
     const main = within(container.querySelector("main") as HTMLElement);
     expect(
       main.getByRole("heading", { level: 1, name: /Des étudiants/ }),
@@ -51,7 +52,7 @@ describe("about page", () => {
   it("is linked from the navigation and footer, and translated", () => {
     render(
       <LanguageProvider locale="en">
-        <AboutPage />
+        <AboutPage months={10} />
       </LanguageProvider>,
     );
     expect(
@@ -61,5 +62,16 @@ describe("about page", () => {
     expect(links).toHaveLength(2);
     for (const link of links)
       expect(link).toHaveAttribute("href", "/en/a-propos");
+  });
+
+  it("counts the months of development from the first commit", () => {
+    const at = (iso: string) => monthsSince(PROJECT_START, new Date(iso));
+    expect(at("2026-02-20")).toBe(1);
+    expect(at("2026-12-05")).toBe(10);
+    expect(at("2027-02-17")).toBe(12);
+    const { container } = render(<AboutPage months={11} />);
+    expect(container.querySelector(".figures li b")).toHaveTextContent(
+      /^11\s*mois$/,
+    );
   });
 });

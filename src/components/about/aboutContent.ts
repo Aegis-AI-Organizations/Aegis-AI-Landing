@@ -1,5 +1,17 @@
 import type { Locale } from "../../i18n/Language";
 
+/** Premier commit du projet : point de départ du compteur de mois. */
+export const PROJECT_START = new Date("2026-02-17T00:00:00Z");
+
+/** Mois écoulés depuis le début du projet, arrondis au plus proche (au moins 1). */
+export function monthsSince(start: Date, now: Date) {
+  const days = (now.getTime() - start.getTime()) / 86_400_000;
+  return Math.max(1, Math.round(days / 30.44));
+}
+
+/** Valeur remplacée à l'affichage par le nombre de mois depuis PROJECT_START. */
+export const MONTHS = "{months}";
+
 /**
  * Membres de l'équipe, dans l'ordre d'affichage. `photo` : chemin sous /public
  * (ex. "/team/enzo.jpg") ; à `null`, les initiales s'affichent à la place.
@@ -122,9 +134,9 @@ export const aboutContent: Record<
     statusLabel: "Aujourd'hui",
     statusTitle: "Où nous",
     statusAccent: "en sommes.",
-    statusSide: "Dix mois de développement, un produit qui tourne déjà.",
+    statusSide: "Un produit qui tourne déjà, construit depuis février 2026.",
     figures: [
-      { n: "10", unit: "mois", text: "De développement, depuis février 2026." },
+      { n: MONTHS, unit: "mois", text: "De développement continu." },
       { n: "14", unit: "dépôts", text: "Agent, cerveau, workers, console." },
       {
         n: "2\u00a0600+",
@@ -193,9 +205,9 @@ export const aboutContent: Record<
     statusLabel: "Today",
     statusTitle: "Where",
     statusAccent: "we are.",
-    statusSide: "Ten months of development, a product that already runs.",
+    statusSide: "A product that already runs, built since February 2026.",
     figures: [
-      { n: "10", unit: "months", text: "Of development, since February 2026." },
+      { n: MONTHS, unit: "months", text: "Of continuous development." },
       {
         n: "14",
         unit: "repositories",

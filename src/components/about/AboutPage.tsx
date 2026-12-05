@@ -5,7 +5,7 @@ import { SiteFooter, SiteNav, contactHref } from "../site/Chrome";
 import { Reveal, ScrollText, SmoothScroll, SplitTitle } from "../site/motion";
 import "../home/home.css";
 import "./about.css";
-import { TEAM, aboutContent } from "./aboutContent";
+import { MONTHS, TEAM, aboutContent } from "./aboutContent";
 
 /** Logo LinkedIn (Simple Icons, CC0). */
 function LinkedInMark() {
@@ -33,7 +33,7 @@ const askHref = (href: string, locale: string) =>
     ? contactHref(href.slice("mailto:".length))
     : `/${locale}${href}`;
 
-export function AboutPage() {
+export function AboutPage({ months }: { months: number }) {
   const { locale } = useLanguage();
   const c = aboutContent[locale];
   return (
@@ -146,7 +146,12 @@ export function AboutPage() {
                 {c.figures.map((f) => (
                   <li key={f.unit}>
                     <b>
-                      {f.n} <small>{f.unit}</small>
+                      {f.n === MONTHS ? months : f.n}{" "}
+                      <small>
+                        {f.n === MONTHS && months === 1
+                          ? f.unit.replace(/s$/, "")
+                          : f.unit}
+                      </small>
                     </b>
                     <span>{f.text}</span>
                   </li>

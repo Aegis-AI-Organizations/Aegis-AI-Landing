@@ -1,5 +1,12 @@
 import type { Metadata } from "next";
 import { AboutPage } from "../../../components/about/AboutPage";
+import {
+  PROJECT_START,
+  monthsSince,
+} from "../../../components/about/aboutContent";
+
+/** Régénérée chaque jour : le nombre de mois de développement se met à jour seul. */
+export const revalidate = 86400;
 
 export async function generateMetadata({
   params,
@@ -17,5 +24,5 @@ export async function generateMetadata({
   };
 }
 export default function Page() {
-  return <AboutPage />;
+  return <AboutPage months={monthsSince(PROJECT_START, new Date())} />;
 }
