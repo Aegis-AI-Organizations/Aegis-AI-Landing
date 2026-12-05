@@ -58,6 +58,33 @@ export function AboutPage({ months }: { months: number }) {
             </div>
           </section>
 
+          <section className="sec about-origin">
+            <div className="wrap">
+              <div className="head">
+                <ScrollText
+                  className="h2 two-tone"
+                  parts={[c.originTitle, { text: c.originAccent, tone: "em" }]}
+                />
+                <div className="side">
+                  <span className="label">{c.originLabel}</span>
+                  <p>{c.originSide}</p>
+                </div>
+              </div>
+              <ol className="origin">
+                {c.origin.map((o, i) => (
+                  <Reveal as="li" key={o.title} delay={i * 0.06}>
+                    <span className="label acc">
+                      {String(i + 1).padStart(2, "0")}
+                    </span>
+                    <b>{o.title}</b>
+                    <p>{o.text}</p>
+                    <span className="src">{o.src}</span>
+                  </Reveal>
+                ))}
+              </ol>
+            </div>
+          </section>
+
           <section className="sec about-team">
             <div className="wrap">
               <div className="head">

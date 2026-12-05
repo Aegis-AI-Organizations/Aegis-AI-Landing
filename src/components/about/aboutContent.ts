@@ -94,6 +94,11 @@ export const aboutContent: Record<
     title: string;
     accent: string;
     intro: string;
+    originLabel: string;
+    originTitle: string;
+    originAccent: string;
+    originSide: string;
+    origin: { title: string; text: string; src?: string }[];
     teamLabel: string;
     teamTitle: string;
     teamAccent: string;
@@ -121,6 +126,32 @@ export const aboutContent: Record<
     accent: "un vrai produit.",
     intro:
       "Aegis AI est un projet étudiant d'Epitech Lyon, mené dans le cadre du programme EIP, avec un objectif : devenir une entreprise.",
+    originLabel: "L'origine",
+    originTitle: "D'où vient",
+    originAccent: "l'idée.",
+    originSide:
+      "Donner aux équipes sans service sécurité la même arme que les attaquants\u00a0: une IA qui attaque, mais une copie de leur infrastructure.",
+    origin: [
+      {
+        title: "L'IA arrive partout",
+        text: "Y compris chez les attaquants\u00a0: hameçonnage, reconnaissance, code malveillant.",
+        src: "ANSSI, CERTFR-2026-CTI-001",
+      },
+      {
+        title: "Un combat inégal",
+        text: "L'attaquant n'a besoin de réussir qu'une fois. Le défenseur, lui, doit avoir bon à chaque fois.",
+      },
+      {
+        title: "Les PME exposées",
+        text: "Peu de moyens pour la sécurité, et 48\u00a0% des victimes de rançongiciels en 2025, contre 37\u00a0% en 2024.",
+        src: "ANSSI, Panorama 2025",
+      },
+      {
+        title: "NIS2 arrive",
+        text: "En cours de transposition, la directive va imposer des mesures de cybersécurité à des milliers d'entreprises dès 50 salariés.",
+        src: "Projet de loi Résilience, 2026",
+      },
+    ],
     teamLabel: "L'équipe",
     teamTitle: "Ceux qui",
     teamAccent: "construisent Aegis.",
@@ -193,6 +224,32 @@ export const aboutContent: Record<
     accent: "a real product.",
     intro:
       "Aegis AI is a student project at Epitech Lyon, built within the EIP programme, with one goal: becoming a company.",
+    originLabel: "The origin",
+    originTitle: "Where the idea",
+    originAccent: "came from.",
+    originSide:
+      "Give teams without a security department the same weapon attackers have: an AI that attacks, but a copy of their infrastructure.",
+    origin: [
+      {
+        title: "AI is everywhere",
+        text: "Including among attackers: phishing, reconnaissance, malicious code.",
+        src: "ANSSI, CERTFR-2026-CTI-001",
+      },
+      {
+        title: "An unfair fight",
+        text: "An attacker only needs to succeed once. A defender has to get it right every time.",
+      },
+      {
+        title: "SMEs exposed",
+        text: "Little to spend on security, and 48% of ransomware victims in 2025, up from 37% in 2024.",
+        src: "ANSSI, Threat Overview 2025",
+      },
+      {
+        title: "NIS2 is coming",
+        text: "Being transposed into French law, the directive will require security measures from thousands of companies with 50+ employees.",
+        src: "French Resilience bill, 2026",
+      },
+    ],
     teamLabel: "The team",
     teamTitle: "The people",
     teamAccent: "building Aegis.",
