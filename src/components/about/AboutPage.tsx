@@ -55,6 +55,11 @@ export function AboutPage({ months }: { months: number }) {
               <Reveal as="p" className="lead" delay={0.3}>
                 {c.intro}
               </Reveal>
+              <Reveal as="span" delay={0.45}>
+                <a className="about-hero-link" href={`/${locale}#console`}>
+                  {c.demo} →
+                </a>
+              </Reveal>
             </div>
           </section>
 

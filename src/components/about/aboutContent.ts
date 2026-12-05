@@ -93,6 +93,7 @@ export const aboutContent: Record<
     title: string;
     accent: string;
     intro: string;
+    demo: string;
     originLabel: string;
     originTitle: string;
     originAccent: string;
@@ -116,10 +117,11 @@ export const aboutContent: Record<
 > = {
   fr: {
     label: "À propos",
-    title: "Des étudiants,",
-    accent: "un vrai produit.",
+    title: "Rendre l'attaque continue",
+    accent: "accessible à tous.",
     intro:
       "Aegis AI est un projet étudiant d'Epitech Lyon, mené dans le cadre du programme EIP, avec un objectif : devenir une entreprise.",
+    demo: "Voir la console en démonstration",
     originLabel: "L'origine",
     originTitle: "D'où vient",
     originAccent: "l'idée.",
@@ -141,9 +143,9 @@ export const aboutContent: Record<
         src: "ANSSI, Panorama 2025",
       },
       {
-        title: "NIS2 arrive",
-        text: "En cours de transposition, la directive va imposer des mesures de cybersécurité à des milliers d'entreprises dès 50 salariés.",
-        src: "Projet de loi Résilience, 2026",
+        title: "NIS2 élargit le périmètre",
+        text: "La directive européenne étend les obligations de cybersécurité à des milliers d'entreprises dès 50 salariés.",
+        src: "Directive (UE) 2022/2555",
       },
     ],
     teamLabel: "L'équipe",
@@ -165,23 +167,27 @@ export const aboutContent: Record<
     statusSide: "Un produit qui tourne déjà, construit depuis février 2026.",
     figures: [
       { n: MONTHS, unit: "mois", text: "De développement continu." },
-      { n: "14", unit: "dépôts", text: "Agent, cerveau, workers, console." },
       {
-        n: "2\u00a0600+",
-        unit: "commits",
-        text: "À cinq, sur tous les dépôts.",
+        n: "0",
+        unit: "écriture",
+        text: "Chez vous\u00a0: l'agent est en lecture seule.",
+      },
+      {
+        n: "1",
+        unit: "jour",
+        text: "Pour vos premières failles, dès le pilote.",
       },
     ],
     roadmap: [
       {
         state: "done",
         label: "Fait",
-        text: "L'agent Rust, le clone isolé, les attaques IA, les correctifs et les rapports PDF.",
+        text: "L'agent Rust, le clone isolé, les attaques IA et les rapports PDF.",
       },
       {
         state: "now",
         label: "En cours",
-        text: "La bêta privée, avec nos premiers pilotes.",
+        text: "Les correctifs en pull request, et la bêta privée avec nos premiers pilotes.",
       },
       {
         state: "next",
@@ -192,10 +198,11 @@ export const aboutContent: Record<
   },
   en: {
     label: "About",
-    title: "Students,",
-    accent: "a real product.",
+    title: "Continuous attacks,",
+    accent: "for every team.",
     intro:
       "Aegis AI is a student project at Epitech Lyon, built within the EIP programme, with one goal: becoming a company.",
+    demo: "See the console in demo mode",
     originLabel: "The origin",
     originTitle: "Where the idea",
     originAccent: "came from.",
@@ -217,9 +224,9 @@ export const aboutContent: Record<
         src: "ANSSI, Threat Overview 2025",
       },
       {
-        title: "NIS2 is coming",
-        text: "Being transposed into French law, the directive will require security measures from thousands of companies with 50+ employees.",
-        src: "French Resilience bill, 2026",
+        title: "NIS2 widens the net",
+        text: "The European directive extends cybersecurity obligations to thousands of companies with 50+ employees.",
+        src: "Directive (EU) 2022/2555",
       },
     ],
     teamLabel: "The team",
@@ -242,26 +249,26 @@ export const aboutContent: Record<
     figures: [
       { n: MONTHS, unit: "months", text: "Of continuous development." },
       {
-        n: "14",
-        unit: "repositories",
-        text: "Agent, brain, workers, console.",
+        n: "0",
+        unit: "writes",
+        text: "On your side: the agent is read-only.",
       },
       {
-        n: "2,600+",
-        unit: "commits",
-        text: "By five people, across every repository.",
+        n: "1",
+        unit: "day",
+        text: "To your first findings, from the pilot.",
       },
     ],
     roadmap: [
       {
         state: "done",
         label: "Done",
-        text: "The Rust agent, the isolated clone, AI attacks, fixes and PDF reports.",
+        text: "The Rust agent, the isolated clone, AI attacks and PDF reports.",
       },
       {
         state: "now",
         label: "In progress",
-        text: "The private beta, with our first pilots.",
+        text: "Fixes as pull requests, and the private beta with our first pilots.",
       },
       {
         state: "next",

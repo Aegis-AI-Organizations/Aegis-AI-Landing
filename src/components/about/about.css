@@ -19,6 +19,14 @@
 .lp .about-hero-copy .lead {
   max-width: 52ch;
 }
+.lp .about-hero-link {
+  color: var(--accent-ink);
+  text-decoration: none;
+}
+.lp .about-hero-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
 
 /* 1,5 × --sec-pad entre deux sections (96 px sur ordinateur, 72 px sur mobile). */
 .lp.about main .sec {

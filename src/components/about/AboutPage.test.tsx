@@ -24,7 +24,10 @@ describe("about page", () => {
     const { container } = render(<AboutPage months={10} />);
     const main = within(container.querySelector("main") as HTMLElement);
     expect(
-      main.getByRole("heading", { level: 1, name: /Des étudiants/ }),
+      main.getByRole("heading", {
+        level: 1,
+        name: /Rendre l.attaque continue/,
+      }),
     ).toBeInTheDocument();
     expect(
       main.getByText(/projet étudiant d'Epitech Lyon/),
@@ -64,7 +67,7 @@ describe("about page", () => {
       </LanguageProvider>,
     );
     expect(
-      screen.getByRole("heading", { level: 1, name: /Students/ }),
+      screen.getByRole("heading", { level: 1, name: /Continuous attacks/ }),
     ).toBeInTheDocument();
     const links = screen.getAllByRole("link", { name: "About" });
     expect(links).toHaveLength(2);
