@@ -69,16 +69,25 @@
   gap: var(--space-4);
   align-content: start;
 }
+/* Listes à tirets « — », comme le reste du site. */
 .lp .flow-col ul {
   display: grid;
   gap: var(--space-2);
-  padding-left: var(--space-5);
-  list-style: disc;
+  margin: 0;
+  padding: 0;
+  list-style: none;
   color: var(--muted);
   font-size: var(--fs-body);
 }
-.lp .flow-col li::marker {
-  color: var(--faint);
+.lp .flow-col li {
+  position: relative;
+  padding-left: var(--space-5);
+}
+.lp .flow-col li::before {
+  content: "—";
+  position: absolute;
+  left: 0;
+  color: var(--accent-ink);
 }
 .lp .flow-foot {
   display: grid;
