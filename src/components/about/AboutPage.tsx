@@ -7,6 +7,18 @@ import "../home/home.css";
 import "./about.css";
 import { TEAM, aboutContent } from "./aboutContent";
 
+/** Logo LinkedIn (Simple Icons, CC0). */
+function LinkedInMark() {
+  return (
+    <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true">
+      <path
+        fill="currentColor"
+        d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 1 1 0-4.125 2.062 2.062 0 0 1 0 4.125zM7.119 20.452H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"
+      />
+    </svg>
+  );
+}
+
 const initials = (name: string) =>
   name
     .split(/\s+/)
@@ -58,7 +70,7 @@ export function AboutPage() {
                   <p>{c.teamSide}</p>
                 </div>
               </div>
-              <ol className="team">
+              <ul className="team">
                 {TEAM.map((m, i) => (
                   <Reveal
                     as="li"
@@ -66,41 +78,39 @@ export function AboutPage() {
                     className="member"
                     delay={i * 0.06}
                   >
-                    <div className="member-id">
-                      {m.photo ? (
-                        // eslint-disable-next-line @next/next/no-img-element
-                        <img
-                          className="member-face"
-                          src={m.photo}
-                          alt=""
-                          width={56}
-                          height={56}
-                          loading="lazy"
-                        />
-                      ) : (
-                        <span className="member-face" aria-hidden="true">
-                          {initials(m.name)}
-                        </span>
-                      )}
-                      <div className="member-name">
-                        <b>{m.name}</b>
-                        <span className="member-role">{m.role[locale]}</span>
-                      </div>
-                    </div>
-                    <div className="member-text">
-                      {m.bio && <p>{m.bio[locale]}</p>}
+                    {m.photo ? (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img
+                        className="member-face"
+                        src={m.photo}
+                        alt=""
+                        width={96}
+                        height={96}
+                        loading="lazy"
+                      />
+                    ) : (
+                      <span className="member-face" aria-hidden="true">
+                        {initials(m.name)}
+                      </span>
+                    )}
+                    <div className="member-name">
+                      <b>{m.name}</b>
                       <a
+                        className="member-in"
                         href={m.link}
                         target="_blank"
                         rel="noreferrer"
                         aria-label={`${c.profile} — ${m.name}`}
+                        title={c.profile}
                       >
-                        {c.profile} ↗
+                        <LinkedInMark />
                       </a>
                     </div>
+                    <span className="member-role">{m.role[locale]}</span>
+                    {m.bio && <p className="member-bio">{m.bio[locale]}</p>}
                   </Reveal>
                 ))}
-              </ol>
+              </ul>
             </div>
           </section>
 

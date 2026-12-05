@@ -17,6 +17,10 @@ export const TEAM: {
       fr: "Pilotage, DevOps et infrastructure",
       en: "Project lead, DevOps and infrastructure",
     },
+    bio: {
+      fr: "Fait tourner la plateforme de bout en bout\u00a0: cluster Kubernetes, déploiements et serveur du campus.",
+      en: "Keeps the platform running end to end: Kubernetes cluster, deployments and the campus server.",
+    },
     link: "https://fr.linkedin.com/in/enzo-gaggiotti-867a0229a",
     photo: "/team/enzo-gaggiotti.jpg",
   },
@@ -52,6 +56,10 @@ export const TEAM: {
       fr: "Sécurité offensive et pentest",
       en: "Offensive security and pentesting",
     },
+    bio: {
+      fr: "Les outils d'attaque\u00a0: reconnaissance, découverte de paramètres, injections SQL et de commandes.",
+      en: "The attack tooling: reconnaissance, parameter discovery, SQL and command injection.",
+    },
     link: "https://fr.linkedin.com/in/charly-palliere-4b2b59297",
     photo: null,
   },
@@ -60,6 +68,10 @@ export const TEAM: {
     role: {
       fr: "Produit, UX et développement full-stack",
       en: "Product, UX and full-stack development",
+    },
+    bio: {
+      fr: "La console Aegis, de l'interface à l'API\u00a0: navigation, administration des utilisateurs, réglages d'entreprise.",
+      en: "The Aegis console, from interface to API: navigation, user administration, company settings.",
     },
     link: "https://fr.linkedin.com/in/no%C3%A9-merle-506bb62a8",
     photo: null,
