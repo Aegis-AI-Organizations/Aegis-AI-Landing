@@ -72,7 +72,7 @@ describe("ApplicationForm", () => {
     );
     expect(
       await screen.findByRole("heading", { name: "Demande reçue." }),
-    ).toBeInTheDocument();
+    ).toHaveFocus();
   });
 
   it("renders English UX copy", () => {
@@ -82,7 +82,7 @@ describe("ApplicationForm", () => {
       </LanguageProvider>,
     );
     expect(
-      screen.getByRole("heading", { name: "Join an UX research round." }),
+      screen.getByRole("heading", { name: "Join a UX research round." }),
     ).toBeInTheDocument();
   });
 });

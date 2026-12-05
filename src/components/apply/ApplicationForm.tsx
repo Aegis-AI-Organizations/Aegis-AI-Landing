@@ -6,7 +6,7 @@ import { CheckCircle2 } from "lucide-react";
 import { useLanguage } from "../../i18n/Language";
 import { attributionFieldsForSubmission } from "@/lib/attribution";
 import type { ApplicationType } from "@/lib/application-forms";
-import { Mark, SiteFooter, SiteNav } from "../site/Chrome";
+import { SiteFooter, SiteNav } from "../site/Chrome";
 import "../home/home.css";
 import "./application-form.css";
 
@@ -14,7 +14,8 @@ const COPY = {
   fr: {
     beta: {
       eyebrow: "Bêta Aegis",
-      title: "Manifeste ton intérêt.",
+      title: "Manifeste",
+      accent: "ton intérêt.",
       intro:
         "La bêta n’est pas encore ouverte. Présente-nous ton contexte : nous te recontacterons lorsqu’un accès adapté sera disponible.",
       motivation: "Qu’aimerais-tu tester ou résoudre avec Aegis ?",
@@ -22,7 +23,8 @@ const COPY = {
     },
     ux: {
       eyebrow: "Recherche utilisateur",
-      title: "Participe aux tests UX.",
+      title: "Participe aux",
+      accent: "tests UX.",
       intro:
         "Nous sélectionnons cinq professionnels par session pour tester les parcours Aegis pendant 45 minutes et nous faire un retour direct.",
       motivation: "Pourquoi souhaites-tu participer à un test ?",
@@ -30,7 +32,8 @@ const COPY = {
     },
     pilot: {
       eyebrow: "Programme pilote",
-      title: "Candidate au programme pilote.",
+      title: "Candidate au",
+      accent: "programme pilote.",
       intro:
         "Décris ton infrastructure et ton besoin. Nous étudierons ensemble si un pilote Aegis est pertinent pour ton équipe.",
       motivation:
@@ -49,10 +52,13 @@ const COPY = {
       availability: "Quelles sont tes disponibilités ?",
       contact:
         "J’accepte d’être recontacté par l’équipe Aegis au sujet de cette demande.",
-      privacy: "J’accepte le traitement de ces informations conformément à la ",
+      privacy: "J’ai pris connaissance de la ",
       privacyLink: "politique de confidentialité",
       privacyNote:
-        "Aucune prospection automatique. Données accessibles à l’équipe Aegis et supprimées sur simple demande.",
+        "Ces informations servent au suivi de ta demande. Aucune prospection automatique. Tu peux demander leur suppression à tout moment.",
+      details: "Tes coordonnées",
+      infrastructure: "Ton infrastructure",
+      request: "Ta demande",
       required: "Tous les champs sont obligatoires.",
       sending: "Envoi…",
       error:
@@ -66,7 +72,8 @@ const COPY = {
   en: {
     beta: {
       eyebrow: "Aegis beta",
-      title: "Register your interest.",
+      title: "Register",
+      accent: "your interest.",
       intro:
         "The beta is not open yet. Tell us about your context and we will contact you when a suitable access slot becomes available.",
       motivation: "What would you like to test or solve with Aegis?",
@@ -74,7 +81,8 @@ const COPY = {
     },
     ux: {
       eyebrow: "User research",
-      title: "Join an UX research round.",
+      title: "Join a",
+      accent: "UX research round.",
       intro:
         "We select five professionals per round for a 45-minute Aegis usability session and direct feedback.",
       motivation: "Why would you like to take part in a test?",
@@ -82,7 +90,8 @@ const COPY = {
     },
     pilot: {
       eyebrow: "Pilot programme",
-      title: "Apply for the pilot programme.",
+      title: "Apply for the",
+      accent: "pilot programme.",
       intro:
         "Describe your infrastructure and needs. We will assess together whether an Aegis pilot is a good fit for your team.",
       motivation: "Which security problem do you need to address first?",
@@ -99,10 +108,13 @@ const COPY = {
       responsibility: "What is your responsibility for the infrastructure?",
       availability: "When are you available?",
       contact: "I agree to be contacted by the Aegis team about this request.",
-      privacy: "I agree to the processing of this information under the ",
+      privacy: "I have read the ",
       privacyLink: "privacy policy",
       privacyNote:
-        "No automated marketing. Data is limited to the Aegis team and deleted upon request.",
+        "This information is used to follow up on your request. No automated marketing. You can ask for deletion at any time.",
+      details: "Your details",
+      infrastructure: "Your infrastructure",
+      request: "Your request",
       required: "All fields are required.",
       sending: "Sending…",
       error: "The request could not be submitted. Please try again shortly.",
@@ -151,12 +163,18 @@ export default function ApplicationForm({ type }: { type: ApplicationType }) {
     return (
       <div className="lp application-page">
         <SiteNav page="home" pathOverride={`/candidature/${type}`} />
-        <main className="application-wrap">
+        <main className="wrap application-wrap">
           <section className="application-success" aria-live="polite">
             <CheckCircle2 size={54} />
             <span className="label acc">{formCopy.eyebrow}</span>
-            <h1>{copy.common.successTitle}</h1>
-            <p>{copy.common.success}</p>
+            <h1
+              className="h1 display"
+              tabIndex={-1}
+              ref={(heading) => heading?.focus()}
+            >
+              {copy.common.successTitle}
+            </h1>
+            <p className="lead">{copy.common.success}</p>
             <Link className="btn primary" href={`/${locale}`}>
               {copy.common.back}
             </Link>
@@ -170,14 +188,13 @@ export default function ApplicationForm({ type }: { type: ApplicationType }) {
   return (
     <div className="lp application-page">
       <SiteNav page="home" pathOverride={`/candidature/${type}`} />
-      <main className="application-wrap">
+      <main className="wrap application-wrap">
         <section className="application-heading">
-          <Link className="brand application-brand" href={`/${locale}`}>
-            <Mark /> AEGIS AI
-          </Link>
           <span className="label acc">{formCopy.eyebrow}</span>
-          <h1>{formCopy.title}</h1>
-          <p>{formCopy.intro}</p>
+          <h1 className="h1 display">
+            {formCopy.title} <span className="em">{formCopy.accent}</span>
+          </h1>
+          <p className="lead">{formCopy.intro}</p>
           <div className="application-response-time">
             <b>{locale === "fr" ? "Réponse" : "Response"}</b>
             <span>
@@ -187,125 +204,136 @@ export default function ApplicationForm({ type }: { type: ApplicationType }) {
             </span>
           </div>
         </section>
-        <form className="application-form surface" onSubmit={submit}>
+        <form className="application-form" onSubmit={submit}>
           <p className="application-required">{copy.common.required}</p>
-          <div className="application-grid two">
+          <fieldset className="application-section">
+            <legend className="h3">{copy.common.details}</legend>
+            <div className="application-grid two">
+              <label>
+                {copy.common.firstName}
+                <input
+                  name="firstName"
+                  autoComplete="given-name"
+                  maxLength={120}
+                  required
+                />
+              </label>
+              <label>
+                {copy.common.lastName}
+                <input
+                  name="lastName"
+                  autoComplete="family-name"
+                  maxLength={120}
+                  required
+                />
+              </label>
+            </div>
+            <div className="application-grid two">
+              <label>
+                {copy.common.email}
+                <input
+                  name="workEmail"
+                  type="email"
+                  autoComplete="email"
+                  maxLength={120}
+                  required
+                />
+              </label>
+              <label>
+                {copy.common.role}
+                <input
+                  name="role"
+                  autoComplete="organization-title"
+                  maxLength={120}
+                  required
+                />
+              </label>
+            </div>
+            <div className="application-grid two">
+              <label>
+                {copy.common.company}
+                <input
+                  name="company"
+                  autoComplete="organization"
+                  maxLength={120}
+                  required
+                />
+              </label>
+              <label>
+                {copy.common.companySize}
+                <select name="companySize" required defaultValue="">
+                  <option value="" disabled>
+                    —
+                  </option>
+                  <option value="1-10">1–10</option>
+                  <option value="11-50">11–50</option>
+                  <option value="51-250">51–250</option>
+                  <option value="251-1000">251–1,000</option>
+                  <option value="1000+">1,000+</option>
+                </select>
+              </label>
+            </div>
+          </fieldset>
+          <fieldset className="application-section">
+            <legend className="h3">{copy.common.infrastructure}</legend>
             <label>
-              {copy.common.firstName}
-              <input
-                name="firstName"
-                autoComplete="given-name"
-                maxLength={120}
+              {copy.common.kubernetes}
+              <textarea
+                name="kubernetesUsage"
+                rows={3}
+                maxLength={500}
                 required
               />
             </label>
             <label>
-              {copy.common.lastName}
-              <input
-                name="lastName"
-                autoComplete="family-name"
-                maxLength={120}
-                required
-              />
+              {copy.common.responsibility}
+              <textarea name="responsibility" rows={3} maxLength={500} required />
             </label>
-          </div>
-          <div className="application-grid two">
+          </fieldset>
+          <fieldset className="application-section">
+            <legend className="h3">{copy.common.request}</legend>
             <label>
-              {copy.common.email}
-              <input
-                name="workEmail"
-                type="email"
-                autoComplete="email"
-                maxLength={120}
-                required
-              />
+              {copy.common.availability}
+              <textarea name="availability" rows={3} maxLength={500} required />
             </label>
             <label>
-              {copy.common.role}
-              <input
-                name="role"
-                autoComplete="organization-title"
-                maxLength={120}
-                required
-              />
+              {formCopy.motivation}
+              <textarea name="motivation" rows={5} maxLength={2000} required />
             </label>
-          </div>
-          <div className="application-grid two">
-            <label>
-              {copy.common.company}
-              <input
-                name="company"
-                autoComplete="organization"
-                maxLength={120}
-                required
-              />
-            </label>
-            <label>
-              {copy.common.companySize}
-              <select name="companySize" required defaultValue="">
-                <option value="" disabled>
-                  —
-                </option>
-                <option value="1-10">1–10</option>
-                <option value="11-50">11–50</option>
-                <option value="51-250">51–250</option>
-                <option value="251-1000">251–1,000</option>
-                <option value="1000+">1,000+</option>
-              </select>
-            </label>
-          </div>
-          <label>
-            {copy.common.kubernetes}
-            <textarea
-              name="kubernetesUsage"
-              rows={3}
-              maxLength={500}
-              required
-            />
-          </label>
-          <label>
-            {copy.common.responsibility}
-            <textarea name="responsibility" rows={3} maxLength={500} required />
-          </label>
-          <label>
-            {copy.common.availability}
-            <textarea name="availability" rows={3} maxLength={500} required />
-          </label>
-          <label>
-            {formCopy.motivation}
-            <textarea name="motivation" rows={5} maxLength={2000} required />
-          </label>
+          </fieldset>
           <label className="application-honeypot" aria-hidden="true">
             Website
             <input name="website" tabIndex={-1} autoComplete="off" />
           </label>
-          <label className="application-consent">
-            <input name="acceptedContact" type="checkbox" required />
-            <span>{copy.common.contact}</span>
-          </label>
-          <label className="application-consent">
-            <input name="acceptedPrivacy" type="checkbox" required />
-            <span>
-              {copy.common.privacy}
-              <a href={`/${locale}/confidentialite`} target="_blank">
-                {copy.common.privacyLink}
-              </a>
-              .
-            </span>
-          </label>
-          <p className="application-privacy">{copy.common.privacyNote}</p>
-          {state === "error" && (
-            <p className="application-error" role="alert">
-              {copy.common.error}
-            </p>
-          )}
-          <button
-            className="btn primary application-submit"
-            type="submit"
-            disabled={state === "sending"}
-          >
-            {state === "sending" ? copy.common.sending : formCopy.submit}
-          </button>
+          <div className="application-send">
+            <label className="application-consent">
+              <input name="acceptedContact" type="checkbox" required />
+              <span>{copy.common.contact}</span>
+            </label>
+            <label className="application-consent">
+              <input name="acceptedPrivacy" type="checkbox" required />
+              <span>
+                {copy.common.privacy}
+                <a href={`/${locale}/confidentialite`} target="_blank">
+                  {copy.common.privacyLink}
+                </a>
+                .
+              </span>
+            </label>
+            <p className="application-privacy">{copy.common.privacyNote}</p>
+            {state === "error" && (
+              <p className="application-error" role="alert">
+                {copy.common.error}
+              </p>
+            )}
+            <button
+              className="btn primary application-submit"
+              type="submit"
+              disabled={state === "sending"}
+            >
+              {state === "sending" ? copy.common.sending : formCopy.submit}
+            </button>
+          </div>
         </form>
       </main>
       <SiteFooter />

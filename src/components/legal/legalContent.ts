@@ -19,7 +19,7 @@ export const LEGAL_INFO: Record<
 
 export type LegalKey = keyof typeof LEGAL_INFO;
 
-export const LAST_UPDATE = { fr: "4 décembre 2026", en: "4 December 2026" };
+export const LAST_UPDATE = { fr: "5 décembre 2026", en: "5 December 2026" };
 
 /** Un paragraphe, ou une liste à tirets. `{clé}` insère une valeur de LEGAL_INFO. */
 export type Block = string | { list: string[] };
@@ -114,13 +114,14 @@ export const legalContent: Record<
         {
           title: "Ce que nous collectons",
           blocks: [
-            "Uniquement ce que vous envoyez par les formulaires de candidature (programme pilote, intérêt bêta, tests UX) :",
+            "Les formulaires de candidature (programme pilote, intérêt bêta, tests UX) recueillent les informations suivantes :",
             {
               list: [
                 "identité : prénom, nom, fonction et entreprise ;",
                 "contact : adresse e-mail professionnelle ;",
                 "contexte : taille de l'entreprise, usage de Kubernetes, rôle dans la sécurité, disponibilités et motivation ;",
                 "la langue du formulaire et la provenance de votre visite (paramètres de campagne UTM), si elle est connue.",
+                "votre accord pour être recontacté et votre acceptation de l'information de confidentialité, ainsi que les dates de création et de mise à jour de la candidature.",
               ],
             },
           ],
@@ -128,32 +129,36 @@ export const legalContent: Record<
         {
           title: "Pourquoi",
           blocks: [
-            "Pour étudier votre candidature et vous recontacter à son sujet, sur la base de votre consentement, donné en cochant les deux cases du formulaire. Aucune prospection automatique, aucune revente, aucun profilage.",
+            "Pour étudier votre candidature et vous recontacter à son sujet, sur la base de votre consentement à être recontacté. La seconde case atteste que vous avez pris connaissance de la politique de confidentialité. Vous pouvez retirer votre consentement en nous écrivant. Aucune prospection automatique ni revente de vos données.",
           ],
         },
         {
           title: "Mesure de provenance",
           blocks: [
-            "Quand vous arrivez par un lien de campagne, le site enregistre la campagne (paramètres UTM), la page visitée et la langue. Ces données ne contiennent ni adresse IP ni identifiant : elles ne permettent pas de vous identifier.",
-            "La campagne est gardée dans le stockage de session de votre navigateur, effacé à la fermeture de l'onglet.",
+            "Quand des paramètres de campagne UTM sont présents, le site enregistre des événements de visite et de clic sur les appels à candidater au pilote, avec l'adresse de la page (paramètres URL compris), la date, la langue, la destination du clic et le domaine de provenance lorsqu'il est disponible. L'objectif est de comprendre quelles campagnes conduisent à des visites et à des candidatures.",
+            "Ces événements n'enregistrent pas explicitement votre adresse IP ni d'identifiant de visiteur dans la base de provenance. Cela ne garantit pas leur anonymat : des paramètres de campagne peuvent contenir des informations identifiantes et sont également associés à votre candidature si vous envoyez un formulaire.",
+            "La campagne est conservée dans le stockage de session de votre navigateur pendant la session de l'onglet. Les événements et les informations joints à une candidature sont aussi enregistrés côté serveur : fermer l'onglet ne les supprime pas.",
           ],
         },
         {
           title: "Cookies",
           blocks: [
-            "Ce site ne dépose aucun cookie publicitaire ni de mesure d'audience, et n'utilise aucun outil d'analyse tiers. Il n'y a donc pas de bandeau de consentement.",
+            "Le site n'utilise pas d'outil d'analyse tiers ni de cookie publicitaire. La mesure de provenance utilise le stockage de session du navigateur et notre propre base de données. Le stockage de session est un traceur, même s'il ne s'agit pas d'un cookie.",
           ],
         },
         {
           title: "Qui y a accès",
           blocks: [
-            "Seule l'équipe Aegis, depuis son espace d'administration. Les données sont stockées sur notre propre serveur, au campus Epitech Lyon, en France ; elles ne sortent pas de l'Union européenne.",
+            "Les candidatures sont accessibles aux membres de l'équipe disposant des droits d'administration nécessaires. La base du site est hébergée sur notre serveur au campus Epitech Lyon, en France.",
+            "Lorsque l'envoi d'e-mails est configuré, le site vous adresse un accusé de réception et peut envoyer à l'équipe une notification contenant vos coordonnées et des éléments de votre candidature. Des copies sont donc également traitées par les services de messagerie concernés, et pas uniquement dans l'administration du site.",
+            "L'hébergement de la base en France ne garantit pas à lui seul l'absence de transfert hors de l'Union européenne : les services de messagerie et les sauvegardes doivent aussi être pris en compte. Contactez-nous pour connaître les modalités applicables à votre demande.",
           ],
         },
         {
           title: "Combien de temps",
           blocks: [
-            "Trois ans après notre dernier échange, puis elles sont supprimées. Vous pouvez demander leur suppression à tout moment.",
+            "La durée maximale prévue pour les candidatures est de trois ans après le dernier échange lié à la demande. La suppression doit également prendre en compte les copies de suivi par e-mail ; la fermeture de votre onglet n'efface pas votre candidature. Vous pouvez demander la suppression de vos données ou retirer votre consentement à tout moment.",
+            "Les événements de provenance enregistrés séparément des candidatures nécessitent une durée de conservation distincte. Leur durée, celle des journaux techniques éventuels et le cycle d'effacement des sauvegardes restent à préciser ; la durée de trois ans ne doit pas être interprétée comme une suppression automatique de toutes ces données.",
           ],
         },
         {
@@ -236,13 +241,14 @@ export const legalContent: Record<
         {
           title: "What we collect",
           blocks: [
-            "Only what you send through the application forms (pilot programme, beta interest, UX tests):",
+            "The application forms (pilot programme, beta interest, UX tests) collect the following information:",
             {
               list: [
                 "identity: first name, last name, job title and company;",
                 "contact: work email address;",
                 "context: company size, Kubernetes usage, security role, availability and motivation;",
                 "the form language and where your visit came from (UTM campaign parameters), if known.",
+                "your consent to be contacted and acknowledgement of the privacy information, along with the application's creation and update dates.",
               ],
             },
           ],
@@ -250,32 +256,36 @@ export const legalContent: Record<
         {
           title: "Why",
           blocks: [
-            "To review your application and get back to you about it, based on your consent, given by ticking the two boxes of the form. No automated marketing, no resale, no profiling.",
+            "To review your application and contact you about it, based on your consent to be contacted. The second checkbox acknowledges that you have read the privacy policy. You can withdraw your consent by writing to us. No automated marketing or resale of your data.",
           ],
         },
         {
           title: "Campaign tracking",
           blocks: [
-            "When you arrive through a campaign link, the site records the campaign (UTM parameters), the page visited and the language. This data contains no IP address or identifier: it cannot identify you.",
-            "The campaign is kept in your browser's session storage, cleared when you close the tab.",
+            "When UTM campaign parameters are present, the site records page visits and clicks on pilot application calls to action, including the page address (URL parameters included), date, language, click destination and referring domain when available. The purpose is to understand which campaigns lead to visits and applications.",
+            "These events do not explicitly store your IP address or a visitor identifier in the attribution database. This does not guarantee anonymity: campaign parameters may contain identifying information and are also attached to your application if you submit a form.",
+            "The campaign is kept in your browser's session storage for the tab's session. Events and information attached to an application are also stored on the server: closing the tab does not delete them.",
           ],
         },
         {
           title: "Cookies",
           blocks: [
-            "This site sets no advertising or analytics cookies and uses no third-party analytics tool, so there is no consent banner.",
+            "The site uses no third-party analytics tool or advertising cookie. Campaign attribution uses browser session storage and our own database. Session storage is a tracker even though it is not a cookie.",
           ],
         },
         {
           title: "Who can access it",
           blocks: [
-            "Only the Aegis team, from its admin area. The data is stored on our own server, at the Epitech Lyon campus, in France; it does not leave the European Union.",
+            "Applications are accessible to team members with the necessary administration permissions. The site's database is hosted on our server at the Epitech Lyon campus in France.",
+            "When email delivery is configured, the site sends you a receipt and may send the team a notification containing your contact details and information from your application. Copies are therefore also processed by the email services involved, not just in the site administration.",
+            "Hosting the database in France does not by itself guarantee the absence of transfers outside the European Union: email services and backups must also be considered. Contact us for the arrangements applicable to your request.",
           ],
         },
         {
           title: "How long",
           blocks: [
-            "Three years after our last exchange, then it is deleted. You can ask us to delete it at any time.",
+            "The planned maximum retention period for applications is three years after the last exchange about the request. Deletion must also cover email follow-up copies; closing your tab does not delete your application. You can request deletion of your data or withdraw your consent at any time.",
+            "Campaign events stored separately from applications need their own retention period. This period, the retention of any technical logs and backup deletion cycles remain to be specified; the three-year period must not be interpreted as automatic deletion of all this data.",
           ],
         },
         {

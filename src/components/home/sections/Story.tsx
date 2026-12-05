@@ -107,7 +107,7 @@ export function Story() {
             ))}
           </div>
         </div>
-        <div style={{ position: "relative" }}>
+        <div className="story-visual">
           <PrismScene
             ref={scene}
             attackEvery={step === 1 || (step === 2 && !fix) ? 160 : 0}

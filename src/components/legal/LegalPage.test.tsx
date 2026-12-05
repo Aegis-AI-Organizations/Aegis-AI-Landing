@@ -42,13 +42,15 @@ describe("legal pages", () => {
     expect(main.getByText(/Charles Appleton, 69007 Lyon/)).toBeInTheDocument();
   });
 
-  it("describes the form data, rights and the absence of cookies", () => {
+  it("describes the form data, browser storage and rights", () => {
     const { container } = render(<LegalPage kind="privacy" />);
     const main = within(container.querySelector("main") as HTMLElement);
     expect(
       main.getByText(/adresse e-mail professionnelle/),
     ).toBeInTheDocument();
-    expect(main.getByText(/ne dépose aucun cookie/)).toBeInTheDocument();
+    expect(
+      main.getByText(/Le stockage de session est un traceur/),
+    ).toBeInTheDocument();
     expect(main.getByText(/saisir la CNIL/)).toBeInTheDocument();
   });
 

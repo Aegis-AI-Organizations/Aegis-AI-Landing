@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowUpRight, BookOpen } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { getBlog, categoryLabel } from "@/cms/blog";
 import { BlogShell } from "@/components/blog/BlogShell";
 import styles from "@/components/blog/Blog.module.css";
@@ -64,62 +64,60 @@ export default async function BlogPage({
           </span>
         </div>
         {posts.docs.length ? (
-          <div className={styles.grid}>
-            {posts.docs.map((post) => {
+          <ul className={styles.grid}>
+            {posts.docs.map((post, index) => {
               const cover = typeof post.cover === "object" ? post.cover : null;
               return (
-                <Link
-                  key={post.id}
-                  className={styles.card}
-                  href={`/${lang}/blog/${post.slug}`}
-                >
-                  <div className={styles.art}>
-                    {cover?.url ? (
-                      <Image
-                        src={cover.sizes?.card?.url || cover.url}
-                        alt={cover.alt}
-                        width={960}
-                        height={600}
-                        unoptimized
-                      />
-                    ) : (
-                      <span className={styles.fallback} aria-hidden="true">
-                        {categoryLabel(post.category, lang)}
-                      </span>
+                <li key={post.id}>
+                  <Link
+                    className={styles.card}
+                    href={`/${lang}/blog/${post.slug}`}
+                    data-has-cover={Boolean(cover?.url)}
+                  >
+                    {index === 0 && cover?.url && (
+                      <div className={styles.art}>
+                        <Image
+                          src={cover.sizes?.card?.url || cover.url}
+                          alt={cover.alt}
+                          width={960}
+                          height={600}
+                          unoptimized
+                        />
+                      </div>
                     )}
-                  </div>
-                  <div className={styles.meta}>
-                    <span>{categoryLabel(post.category, lang)}</span>
-                    {post.publishedAt && (
-                      <time dateTime={post.publishedAt}>
-                        {new Date(post.publishedAt).toLocaleDateString(
-                          fr ? "fr-FR" : "en-GB",
+                    <div className={styles.summary}>
+                      <div className={styles.meta}>
+                        <span>{categoryLabel(post.category, lang)}</span>
+                        {post.publishedAt && (
+                          <time dateTime={post.publishedAt}>
+                            {new Date(post.publishedAt).toLocaleDateString(
+                              fr ? "fr-FR" : "en-GB",
+                            )}
+                          </time>
                         )}
-                      </time>
-                    )}
-                  </div>
-                  <h2>{post.title}</h2>
-                  <p>{post.excerpt}</p>
-                  <span className={styles.read}>
-                    {fr ? "Lire l’article" : "Read story"}{" "}
-                    <ArrowUpRight size={15} />
-                  </span>
-                </Link>
+                      </div>
+                      <h2>{post.title}</h2>
+                      <p>{post.excerpt}</p>
+                      <span className={styles.author}>{post.authorName}</span>
+                      <span className={styles.read}>
+                        {fr ? "Lire l’article" : "Read story"}{" "}
+                        <ArrowUpRight size={15} aria-hidden="true" />
+                      </span>
+                    </div>
+                  </Link>
+                </li>
               );
             })}
-          </div>
+          </ul>
         ) : (
-          <div className={`surface ${styles.empty}`}>
-            <span className={styles.emptyIcon} aria-hidden="true">
-              <BookOpen size={20} strokeWidth={1.5} />
-            </span>
+          <div className={styles.empty}>
             <h2 className="h3">
               {fr ? "Le journal s’ouvre bientôt." : "The journal opens soon."}
             </h2>
             <p className="small">
               {fr
-                ? "Les premiers articles sont en préparation. En attendant, voyez comment Aegis met votre infrastructure à l’épreuve, sans jamais toucher à la production."
-                : "The first stories are in progress. In the meantime, see how Aegis puts your infrastructure to the test without ever touching production."}
+                ? "Les premiers articles sont en préparation. En attendant, découvrez comment Aegis analyse une copie isolée de votre infrastructure."
+                : "The first stories are in progress. In the meantime, discover how Aegis assesses an isolated copy of your infrastructure."}
             </p>
             <Link className="btn ghost sm" href={`/${lang}#console`}>
               {fr ? "Découvrir la console" : "Explore the console"}{" "}

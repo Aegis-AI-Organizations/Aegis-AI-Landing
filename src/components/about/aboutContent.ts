@@ -47,7 +47,7 @@ export const TEAM: {
       en: "With Axel, the models and their integration into Aegis workflows.",
     },
     link: "https://www.linkedin.com/in/antoine-b%C3%A9al-7b1565296",
-    photo: null,
+    photo: "/team/antoine-beal.jpg",
   },
   {
     name: "Axel Deliaud",
@@ -57,7 +57,7 @@ export const TEAM: {
       en: "With Antoine, the prompts, metrics and quality of the results.",
     },
     link: "https://fr.linkedin.com/in/axel-deliaud-69858a2a1",
-    photo: null,
+    photo: "/team/axel-deliaud.jpg",
   },
   {
     name: "Charly Palliere",

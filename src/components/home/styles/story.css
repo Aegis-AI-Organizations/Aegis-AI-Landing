@@ -23,8 +23,13 @@
   gap: 56px;
   align-items: center;
 }
+.lp .story-visual {
+  position: relative;
+  height: min(560px, 100svh);
+  min-width: 0;
+}
 .lp .story .scene {
-  height: 100vh;
+  height: 100%;
 }
 .lp .caps {
   position: relative;
@@ -111,17 +116,25 @@
   font-size: 13px;
   color: var(--muted);
 }
+.lp .story .card {
+  height: max-content;
+  align-content: start;
+  bottom: auto;
+}
 .lp .story .callout {
-  right: -4%;
-  top: 40%;
+  right: 0;
+  top: calc(50% - 150px);
 }
 .lp .story .prcard {
-  right: 2%;
-  bottom: 18%;
+  right: 0;
+  top: calc(50% + 30px);
 }
 .lp .story .prodok {
-  left: 8%;
-  bottom: 14%;
+  left: 50%;
+  top: min(calc(50% + 200px), calc(100% - 44px));
+  bottom: auto;
+  translate: -50% 0;
+  white-space: nowrap;
 }
 /* Mouvement réduit : rien n'est épinglé, les trois étapes se lisent à la suite à côté du prisme. */
 @media (prefers-reduced-motion: reduce) {
@@ -137,7 +150,7 @@
     height: auto;
     padding-block: var(--sec-pad);
   }
-  .lp .story .scene {
+  .lp .story-visual {
     height: 560px;
   }
   .lp .caps {
@@ -170,7 +183,7 @@
     padding: var(--sec-pad) max(20px, 4vw);
     gap: 24px;
   }
-  .lp .story .scene {
+  .lp .story-visual {
     height: 460px;
   }
   .lp .caps {

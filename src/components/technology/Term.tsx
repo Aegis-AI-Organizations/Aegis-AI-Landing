@@ -14,7 +14,7 @@ export const DEFINITIONS = {
   cilium:
     "Outil qui applique des règles réseau dans Kubernetes : il décide qui a le droit de parler à qui.",
   gvisor:
-    "Bac à sable créé par Google : chaque attaque tourne avec son propre noyau simulé, isolé de la vraie machine.",
+    "Bac à sable créé par Google : un noyau en espace utilisateur réduit les interactions des charges isolées avec le noyau de l'hôte.",
   temporal:
     "Moteur qui enchaîne les étapes d'une analyse et mémorise où elle en est : une panne n'oblige pas à tout recommencer.",
   zerotrust:

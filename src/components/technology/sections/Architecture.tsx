@@ -18,12 +18,12 @@ export function Architecture() {
           <Term id="docker">Docker</Term>
         </>
       ),
-      text: t("Elle n'est jamais attaquée ni modifiée."),
+      text: t("Les attaques visent le clone, pas votre production."),
     },
     {
       name: t("Agent Rust"),
-      tech: t("lecture seule"),
-      text: t("Un agent en lecture seule chez vous, écrit en Rust."),
+      tech: t("collecte de structure"),
+      text: t("Un agent Rust chez vous, avec des accès adaptés au mode de déploiement."),
     },
   ];
   const aegis: Layer[] = [
@@ -38,7 +38,7 @@ export function Architecture() {
       name: t("Isolation gVisor"),
       tech: <Term id="gvisor">gVisor</Term>,
       text: t(
-        "Chaque attaque tourne dans son propre noyau en espace utilisateur. Rien n'atteint l'hôte.",
+        "gVisor fournit un noyau en espace utilisateur aux charges isolées pour réduire leur exposition au noyau de l'hôte.",
       ),
     },
     {

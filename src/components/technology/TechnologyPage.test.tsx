@@ -113,7 +113,7 @@ describe("technology page", () => {
       expect(main.queryByText(gone)).toBeNull();
   });
 
-  it("shows how to install the agent, one tab per method", () => {
+  it("switches installation methods by click and keyboard", () => {
     render(<TechnologyPage />);
     const tabs = within(
       screen.getByRole("tablist", { name: "Méthode d'installation" }),
@@ -133,7 +133,11 @@ describe("technology page", () => {
     expect(linux).toHaveTextContent(
       'curl -fsSL "https://api.aegis-ai.fr/install.sh?token=<VOTRE_JETON>" | sudo bash',
     );
-    expect(linux).toHaveTextContent(/jeton de déploiement \(ag_…\)/);
+    expect(tabs[2]).toHaveFocus();
+    expect(linux).toHaveAttribute("aria-labelledby", tabs[2].id);
+    fireEvent.keyDown(tabs[2], { key: "ArrowRight" });
+    expect(tabs[0]).toHaveFocus();
+    expect(tabs[0]).toHaveAttribute("aria-selected", "true");
   });
 
   it("shows what the agent masks before sending", () => {
@@ -145,13 +149,6 @@ describe("technology page", () => {
     expect(mask.getByText("S3cr3t")).toHaveClass("mask-secret");
     expect(mask.getByText("aegis-mock-secret")).toHaveClass("mask-out");
     expect(mask.getByText("inchangé")).toBeInTheDocument();
-  });
-
-  it("lists why the agent cannot break anything", () => {
-    const { container } = render(<TechnologyPage />);
-    const facts = container.querySelectorAll(".harmless li");
-    expect(facts).toHaveLength(4);
-    expect(facts[2]).toHaveTextContent("cap-drop=ALL");
   });
 
   it("explains the three AI agents and their only target", () => {

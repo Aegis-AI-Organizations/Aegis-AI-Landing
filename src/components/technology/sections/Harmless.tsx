@@ -2,17 +2,17 @@
 import { useLanguage } from "../../../i18n/Language";
 import { Reveal, ScrollText } from "../../site/motion";
 
-/** Pourquoi l'agent ne peut rien casser chez vous. */
+/** Le rôle de l'agent et les accès à examiner avant son installation. */
 export function Harmless() {
   const { t } = useLanguage();
   const facts = [
     [
-      "non-root",
-      t("Il tourne sous un utilisateur sans droits d'administration."),
+      t("Collecte"),
+      t("Il collecte la structure de votre infrastructure ; les attaques sont exécutées sur le clone."),
     ],
-    ["read-only", t("Son système de fichiers est en lecture seule.")],
-    ["cap-drop=ALL", t("Aucun privilège système, aucune capacité Linux.")],
-    ["1 binaire", t("Un seul binaire statique, sans dépendance à installer.")],
+    [t("Permissions"), t("Les droits dépendent du déploiement. L'accès au socket Docker donne des droits étendus sur l'hôte, même monté en lecture seule.")],
+    [t("État local"), t("L'agent conserve ses identifiants localement : un emplacement accessible en écriture reste nécessaire.")],
+    ["Rust", t("Un binaire compilé, sans interpréteur à installer.")],
   ];
   return (
     <section className="sec">
@@ -22,14 +22,14 @@ export function Harmless() {
             className="h2 two-tone"
             parts={[
               t("Un agent qui observe."),
-              { text: t("Et qui ne peut rien casser."), tone: "em" },
+              { text: t("Des accès à examiner."), tone: "em" },
             ]}
           />
           <div className="side">
             <span className="label">{t("Chez vous")}</span>
             <p>
               {t(
-                "Écrit en Rust, pensé pour la plus petite surface d'attaque possible.",
+                "La collecte est conçue pour lire votre infrastructure. Les permissions et protections sont à vérifier pour chaque mode d'installation.",
               )}
             </p>
           </div>

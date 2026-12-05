@@ -8,12 +8,12 @@ const METHODS = [
   {
     id: "k8s",
     name: "Kubernetes",
-    cmd: "helm install aegis-agent ./chart --set token=<VOTRE_JETON>",
+    cmd: 'helm install aegis-agent ./Aegis-AI-Agent/chart --set-string token="<VOTRE_JETON>"',
   },
   {
     id: "docker",
     name: "Docker",
-    cmd: "docker run -d --read-only --cap-drop=ALL --user 1000:1000 ghcr.io/aegis-ai/aegis-agent",
+    cmd: 'docker run -d --read-only --cap-drop=ALL -e DEPLOYMENT_TOKEN="<VOTRE_JETON>" -e AGENT_SECRET_FILE_OVERRIDE=/var/lib/aegis-agent/agent_secret.json --mount type=volume,src=aegis-agent-state,dst=/var/lib/aegis-agent --mount type=bind,src=/var/run/docker.sock,dst=/var/run/docker.sock,readonly ghcr.io/aegis-ai-organizations/aegis-ai-agent:latest',
   },
   {
     id: "linux",
@@ -28,16 +28,17 @@ export function Install() {
   const notes = [
     <>
       {t("Un")} <Term id="daemonset">DaemonSet</Term>{" "}
-      {t("sur chaque nœud, installé par")} <Term id="helm">Helm</Term>.
+      {t("sur chaque nœud, installé par")} <Term id="helm">Helm</Term>.{" "}
+      {t("Prérequis : récupérer le dépôt Aegis-AI-Agent dans le dossier courant, disposer des droits Kubernetes nécessaires et adapter les valeurs du chart à votre environnement.")}
     </>,
     <>
       {t(
-        "Un conteneur sans privilèges, au système de fichiers en lecture seule.",
+        "Exemple pour un hôte Docker Linux : le volume conserve les identifiants de l'agent. Le socket Docker permet la découverte, mais donne des droits étendus sur l'hôte ; son montage en lecture seule ne limite pas les opérations de l'API Docker.",
       )}
     </>,
     <>
       {t("Un service")} <Term id="systemd">systemd</Term>{" "}
-      {t("isolé, sur une machine Linux.")}
+      {t("sur une machine Linux avec systemd. L'installation nécessite sudo ; le service s'exécute ensuite sous un utilisateur dédié. Ce mode ne signifie pas que la découverte des VM et Linux classiques est déjà disponible.")}
     </>,
   ];
   const onKey = (e: KeyboardEvent, i: number) => {
@@ -56,8 +57,8 @@ export function Install() {
           <ScrollText
             className="h2 two-tone"
             parts={[
-              t("Une commande pour installer,"),
-              { text: t("rien d'autre à ouvrir."), tone: "em" },
+              t("Installer l'agent,"),
+              { text: t("selon votre environnement."), tone: "em" },
             ]}
           />
           <div className="side">
@@ -96,6 +97,7 @@ export function Install() {
           role="tabpanel"
           aria-labelledby={`install-tab-${m.id}`}
         >
+          <p className="label">{t("Exemple à adapter avant exécution")}</p>
           <code className="install-cmd">
             <span className="install-prompt" aria-hidden="true">
               $
@@ -105,7 +107,7 @@ export function Install() {
           <p>{notes[active]}</p>
           <p className="install-token">
             {t(
-              "Votre jeton de déploiement (ag_…) est généré dans la console Aegis, à l'ajout d'un agent. Sans lui, l'installation est refusée.",
+              "Votre jeton de déploiement (ag_…) est généré dans la console Aegis à l'ajout d'un agent. Remplacez le jeton d'exemple et vérifiez les prérequis avant l'installation.",
             )}
           </p>
         </div>
