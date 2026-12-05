@@ -7,6 +7,11 @@
 .lp .legal-hero .head {
   margin-bottom: 0;
 }
+/* Titre toujours sur deux lignes (la partie grise commence la seconde), sinon il
+   tombe seul au bas de l'en-tête quand le texte de droite est plus haut que lui. */
+.lp .legal-hero .head h1 > .em {
+  display: block;
+}
 .lp .legal-date {
   font-size: var(--fs-small);
   color: var(--muted);
