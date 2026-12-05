@@ -94,7 +94,8 @@ export const aboutContent: Record<
     statusTitle: string;
     statusAccent: string;
     statusSide: string;
-    status: Column[];
+    figures: { n: string; unit: string; text: string }[];
+    roadmap: { state: "done" | "now" | "next"; label: string; text: string }[];
     askLabel: string;
     askTitle: string;
     askAccent: string;
@@ -121,19 +122,31 @@ export const aboutContent: Record<
     statusLabel: "Aujourd'hui",
     statusTitle: "Où nous",
     statusAccent: "en sommes.",
-    statusSide: "Ce qui est déjà en place, et où le produit tourne.",
-    status: [
+    statusSide: "Dix mois de développement, un produit qui tourne déjà.",
+    figures: [
+      { n: "10", unit: "mois", text: "De développement, depuis février 2026." },
+      { n: "14", unit: "dépôts", text: "Agent, cerveau, workers, console." },
       {
-        title: "Projet EIP",
-        text: "Construit dans le programme d'innovation d'Epitech Lyon, pour devenir une entreprise.",
+        n: "2\u00a0600+",
+        unit: "commits",
+        text: "À cinq, sur tous les dépôts.",
+      },
+    ],
+    roadmap: [
+      {
+        state: "done",
+        label: "Fait",
+        text: "L'agent Rust, le clone isolé, les attaques IA, les correctifs et les rapports PDF.",
       },
       {
-        title: "Bêta privée",
-        text: "Trois places de pilote gratuit, pendant 90 jours.",
+        state: "now",
+        label: "En cours",
+        text: "La bêta privée\u00a0: trois places de pilote gratuit, pendant 90 jours.",
       },
       {
-        title: "Hébergé en France",
-        text: "Notre serveur est au campus Epitech Lyon.",
+        state: "next",
+        label: "Ensuite",
+        text: "La création de la société et l'ouverture des souscriptions.",
       },
     ],
     askLabel: "Nous rejoindre",
@@ -180,19 +193,35 @@ export const aboutContent: Record<
     statusLabel: "Today",
     statusTitle: "Where",
     statusAccent: "we are.",
-    statusSide: "What is already in place, and where the product runs.",
-    status: [
+    statusSide: "Ten months of development, a product that already runs.",
+    figures: [
+      { n: "10", unit: "months", text: "Of development, since February 2026." },
       {
-        title: "EIP project",
-        text: "Built within Epitech Lyon's innovation programme, to become a company.",
+        n: "14",
+        unit: "repositories",
+        text: "Agent, brain, workers, console.",
       },
       {
-        title: "Private beta",
-        text: "Three free pilot seats, for 90 days.",
+        n: "2,600+",
+        unit: "commits",
+        text: "By five people, across every repository.",
+      },
+    ],
+    roadmap: [
+      {
+        state: "done",
+        label: "Done",
+        text: "The Rust agent, the isolated clone, AI attacks, fixes and PDF reports.",
       },
       {
-        title: "Hosted in France",
-        text: "Our server is on the Epitech Lyon campus.",
+        state: "now",
+        label: "In progress",
+        text: "The private beta: three free pilot seats, for 90 days.",
+      },
+      {
+        state: "next",
+        label: "Next",
+        text: "Incorporating the company and opening subscriptions.",
       },
     ],
     askLabel: "Join us",

@@ -142,14 +142,24 @@ export function AboutPage() {
                   <p>{c.statusSide}</p>
                 </div>
               </div>
-              <ul className="facts-row">
-                {c.status.map((s) => (
-                  <li key={s.title}>
-                    <b>{s.title}</b>
-                    <span>{s.text}</span>
+              <ul className="figures">
+                {c.figures.map((f) => (
+                  <li key={f.unit}>
+                    <b>
+                      {f.n} <small>{f.unit}</small>
+                    </b>
+                    <span>{f.text}</span>
                   </li>
                 ))}
               </ul>
+              <ol className="roadmap">
+                {c.roadmap.map((r) => (
+                  <li key={r.label} className={r.state}>
+                    <span className="label">{r.label}</span>
+                    <p>{r.text}</p>
+                  </li>
+                ))}
+              </ol>
             </div>
           </section>
 
