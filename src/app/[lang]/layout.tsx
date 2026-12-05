@@ -49,8 +49,8 @@ export async function generateMetadata({
         : "Aegis AI — Attaquez le clone. Jamais la production.",
     description:
       lang === "en"
-        ? "AI agents continuously test an isolated copy of your infrastructure. Find your vulnerabilities before attackers do, with the fix ready to apply."
-        : "Des agents IA testent en continu une copie isolée de votre infrastructure. Trouvez vos failles avant les attaquants, avec la correction prête à appliquer.",
+        ? "AI agents test an isolated copy of your infrastructure every day. Find your vulnerabilities before attackers do, with the fix ready to apply."
+        : "Des agents IA testent chaque jour une copie isolée de votre infrastructure. Trouvez vos failles avant les attaquants, avec la correction prête à appliquer.",
     alternates: { languages: { fr: "/fr", en: "/en" } },
   };
 }

@@ -1,0 +1,44 @@
+/* Problème */
+.lp .manifesto {
+  font: 500 var(--fs-h1) / 1.18 var(--display);
+  letter-spacing: -0.028em;
+  max-width: 24ch;
+  margin: 0 auto;
+  text-align: center;
+}
+.lp .facts {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-6);
+  margin-top: var(--space-8);
+}
+.lp .fact {
+  display: grid;
+  gap: var(--space-2);
+  align-content: start;
+  text-align: center;
+  justify-items: center;
+}
+/* Chiffre clé dans l'accent du site ; l'unité reste grise. */
+.lp .fact .n {
+  font: 500 var(--fs-h2) / 1 var(--display);
+  letter-spacing: -0.035em;
+  font-variant-numeric: tabular-nums;
+  color: var(--accent-ink);
+}
+.lp .fact .n small {
+  font-size: var(--fs-lead);
+  color: var(--muted);
+  margin-left: 6px;
+  letter-spacing: -0.01em;
+}
+.lp .fact p {
+  font-size: var(--fs-body);
+  color: var(--fg-2);
+  max-width: 28ch;
+}
+@media (max-width: 860px) {
+  .lp .facts {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getPost } from "@/cms/blog";
-import { BlogShell } from "@/components/BlogShell";
-import { BlogArticle } from "@/components/BlogArticle";
+import { BlogShell } from "@/components/blog/BlogShell";
+import { BlogArticle } from "@/components/blog/BlogArticle";
 export const dynamic = "force-dynamic";
 export const dynamicParams = true;
 type Args = { params: Promise<{ lang: string; slug: string }> };

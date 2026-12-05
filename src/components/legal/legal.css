@@ -1,0 +1,75 @@
+/* Pages légales : en-tête .head des autres pages, puis une ligne par rubrique
+   (titre à gauche, texte à droite) séparée par un filet, comme les faits de la page Technologie. */
+.lp .legal-hero {
+  padding-top: 156px;
+  padding-bottom: 0;
+}
+.lp .legal-hero .head {
+  margin-bottom: 0;
+}
+/* Titre toujours sur deux lignes (la partie grise commence la seconde), sinon il
+   tombe seul au bas de l'en-tête quand le texte de droite est plus haut que lui. */
+.lp .legal-hero .head h1 > .em {
+  display: block;
+}
+.lp .legal-date {
+  font-size: var(--fs-small);
+  color: var(--muted);
+}
+.lp .legal-row {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+  gap: var(--space-8);
+  padding: var(--space-6) 0;
+  border-top: 1px solid var(--line);
+}
+.lp .legal-row:last-child {
+  border-bottom: 1px solid var(--line);
+}
+.lp .legal-row h2 {
+  margin: 0;
+  font: 500 var(--fs-h3) / 1.3 var(--display);
+  color: var(--fg);
+}
+.lp .legal-text {
+  display: grid;
+  gap: var(--space-3);
+  max-width: 62ch;
+  color: var(--fg-2);
+}
+.lp .legal-text p {
+  margin: 0;
+}
+.lp .legal-text ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--space-2);
+}
+.lp .legal-text li {
+  position: relative;
+  padding-left: var(--space-5);
+}
+.lp .legal-text li::before {
+  content: "—";
+  position: absolute;
+  left: 0;
+  color: var(--accent-ink);
+}
+/* Information obligatoire non encore fournie : visible pour ne pas être oubliée. */
+.lp .legal-todo {
+  padding: 0 0.3em;
+  border-radius: 4px;
+  background: color-mix(in oklch, #f5b400 18%, transparent);
+  color: #ffd166;
+}
+@media (max-width: 860px) {
+  .lp .legal-hero {
+    padding-top: 128px;
+  }
+  .lp .legal-row {
+    grid-template-columns: 1fr;
+    gap: var(--space-3);
+  }
+}

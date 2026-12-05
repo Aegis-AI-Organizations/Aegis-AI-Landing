@@ -3,8 +3,8 @@ import Link from "next/link";
 import Image from "next/image";
 import { ArrowUpRight, BookOpen } from "lucide-react";
 import { getBlog, categoryLabel } from "@/cms/blog";
-import { BlogShell } from "@/components/BlogShell";
-import styles from "@/components/Blog.module.css";
+import { BlogShell } from "@/components/blog/BlogShell";
+import styles from "@/components/blog/Blog.module.css";
 export const dynamic = "force-dynamic";
 export async function generateMetadata({
   params,

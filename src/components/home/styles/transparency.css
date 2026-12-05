@@ -1,0 +1,372 @@
+/* Transparence : frontière de confiance */
+.lp .td-grid {
+  display: grid;
+  grid-template-columns: 0.8fr 1.2fr;
+  gap: var(--space-7);
+  align-items: center;
+  margin-top: var(--space-6);
+}
+.lp .td-grid .zones {
+  grid-column: 1;
+  grid-row: 1;
+}
+.lp .td {
+  grid-column: 2;
+  grid-row: 1;
+  margin: 0;
+}
+.lp .zones {
+  display: grid;
+}
+.lp .zone {
+  position: relative;
+  display: grid;
+  gap: var(--space-4);
+  padding: var(--space-6) 0 var(--space-6) var(--space-5);
+}
+.lp .zone + .zone {
+  border-top: 1px solid var(--line);
+}
+.lp .zone.aegis::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: var(--space-5);
+  bottom: var(--space-5);
+  width: 2px;
+  background: var(--accent);
+}
+.lp .zone ol {
+  display: grid;
+  gap: var(--space-5);
+  list-style: none;
+}
+.lp .zone li {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr);
+  gap: var(--space-2) var(--space-4);
+  align-items: baseline;
+}
+.lp .zone .n {
+  font: 500 var(--fs-h3) / 1.2 var(--display);
+  color: var(--faint);
+}
+.lp .zone li p {
+  grid-column: 2;
+  color: var(--muted);
+  font-size: var(--fs-body);
+}
+.lp .flow-cols {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-7);
+  margin-top: var(--space-8);
+}
+.lp .flow-col {
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--line);
+  display: grid;
+  gap: var(--space-4);
+  align-content: start;
+}
+/* Listes à tirets « — », comme le reste du site. */
+.lp .flow-col ul {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--muted);
+  font-size: var(--fs-body);
+}
+.lp .flow-col li {
+  position: relative;
+  padding-left: var(--space-5);
+}
+.lp .flow-col li::before {
+  content: "—";
+  position: absolute;
+  left: 0;
+  color: var(--accent-ink);
+}
+.lp .flow-foot {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-4);
+  margin-top: var(--space-6);
+}
+.lp .flow-chips {
+  display: flex;
+  flex-wrap: wrap;
+  font-size: var(--fs-small);
+  color: var(--muted);
+}
+.lp .flow-chips li:not(:last-child)::after {
+  content: "·" / "";
+  margin: 0 var(--space-2);
+  color: var(--faint);
+}
+.lp .flow-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-5);
+}
+.lp .flow-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--fs-body);
+  color: var(--fg);
+  text-decoration: none;
+}
+.lp .flow-links a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.lp .flow-links a:hover .arr {
+  transform: translateX(3px);
+}
+.lp .ic-box {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: oklch(94% 0.008 250 / 0.06);
+  display: grid;
+  place-items: center;
+  color: var(--fg-2);
+  margin-bottom: 10px;
+}
+@media (max-width: 980px) {
+  .lp .flow-cols {
+    grid-template-columns: 1fr;
+  }
+  .lp .td-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-7);
+  }
+  .lp .td-grid .zones,
+  .lp .td {
+    grid-column: 1;
+  }
+  .lp .td {
+    grid-row: 1;
+  }
+  .lp .td-grid .zones {
+    grid-row: 2;
+  }
+}
+
+/* Schéma de la frontière de confiance */
+.lp .td-v {
+  position: relative;
+  width: 100%;
+  max-width: 640px;
+  margin: 0 auto;
+}
+.lp .td-v.tall {
+  display: none;
+  max-width: none;
+}
+.lp .td-v svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.lp .td-boundary {
+  stroke: color-mix(in oklch, var(--accent) 60%, transparent);
+  stroke-width: 2;
+}
+.lp .td-bword {
+  position: absolute;
+  transform: translateY(-50%);
+  padding-left: var(--space-3);
+  background: var(--bg);
+}
+.lp .td-zone {
+  position: absolute;
+  white-space: nowrap;
+}
+.lp .td-slab {
+  fill: oklch(94% 0.008 250 / 0.015);
+  stroke: var(--line-2);
+}
+.lp .td-slab.top {
+  stroke: color-mix(in oklch, var(--accent) 60%, transparent);
+  stroke-dasharray: 5 5;
+}
+.lp .td-tile {
+  fill: oklch(94% 0.008 250 / 0.04);
+  stroke: var(--line-2);
+}
+.lp .td-ok {
+  fill: var(--success);
+}
+.lp .td-chip {
+  fill: none;
+  stroke: var(--accent);
+}
+.lp .td-wire {
+  fill: none;
+  stroke: var(--line-3);
+}
+.lp .td-glint {
+  --fall: 48px;
+  fill: var(--warn);
+  transform: translateY(var(--fall));
+}
+.lp .td-up {
+  fill: var(--accent-ink);
+  offset-path: path("M312 278 V150");
+  offset-distance: var(--s);
+  opacity: 0;
+}
+.lp .td-t {
+  position: absolute;
+  white-space: nowrap;
+  font: 500 11px / 1.3 var(--mono);
+  color: var(--faint);
+}
+.lp .td-t.acc {
+  color: var(--accent-ink);
+}
+.lp .td-t.mid {
+  transform: translateY(-50%);
+}
+.lp .td-t.end {
+  text-align: right;
+}
+.lp .td-t.wire {
+  white-space: normal;
+  max-width: 38%;
+  color: var(--muted);
+}
+/* Version portrait (écrans étroits) : formes plus grosses, textes ≥ 13px. */
+.lp .td-v.tall .td-up {
+  offset-path: path("M300 396 V240");
+}
+.lp .td-v.tall .td-t {
+  font-size: 12.5px;
+}
+.lp .td-v.tall .td-zone,
+.lp .td-v.tall .td-bword {
+  font-size: 13px;
+}
+.lp .td-v.tall .td-bword {
+  padding: 0 var(--space-2);
+}
+.lp .td-v.tall .td-t.wire {
+  max-width: 62%;
+}
+@media (max-width: 980px) {
+  .lp .td-v.wide {
+    display: none;
+  }
+  .lp .td-v.tall {
+    display: block;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lp .td-up {
+    opacity: 1;
+  }
+  .lp .td-tile.hit {
+    stroke: var(--warn);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  /* Ordre des étapes : (a) la production et l'agent, (b) la ligne et ses points,
+     (c) la copie, (d) les attaques qui tombent sur elle. */
+  .lp .td-box .s-a {
+    animation: td-fade 0.6s var(--out) both;
+  }
+  .lp .td-box .s-b {
+    animation: td-fade 0.5s var(--out) 1s both;
+  }
+  .lp .td-box .s-c {
+    animation: td-fade 0.6s var(--out) 1.8s both;
+  }
+  .lp .td-wire.s-b {
+    stroke-dasharray: 1;
+    animation: td-draw 0.8s var(--out) 0.8s both;
+  }
+  .lp .td-up {
+    animation: td-up 0.6s linear calc(0.8s + var(--i) * 0.2s) both;
+  }
+  .lp .td-glint {
+    animation: td-fall 3s var(--out) calc(2.6s + var(--i) * 1s) infinite
+      backwards;
+  }
+  .lp .td-tile.hit {
+    animation: td-hit 3s linear calc(2.6s + 1s) infinite backwards;
+  }
+  /* Pas d'animation tant que le schéma n'est pas à l'écran (si le JavaScript est actif). */
+  .lp .td-box.armed:not(.in) :is(*, svg *) {
+    animation-play-state: paused;
+  }
+}
+@keyframes td-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes td-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes td-up {
+  0% {
+    offset-distance: 0%;
+    opacity: 0;
+  }
+  15%,
+  85% {
+    opacity: 1;
+  }
+  100% {
+    offset-distance: 100%;
+    opacity: 0;
+  }
+}
+@keyframes td-fall {
+  0% {
+    transform: translateY(0);
+    opacity: 0;
+  }
+  8% {
+    opacity: 1;
+  }
+  30% {
+    transform: translateY(var(--fall));
+    opacity: 1;
+  }
+  38%,
+  100% {
+    transform: translateY(var(--fall));
+    opacity: 0;
+  }
+}
+@keyframes td-hit {
+  0%,
+  28% {
+    stroke: var(--line-2);
+    filter: none;
+  }
+  34% {
+    stroke: var(--warn);
+    filter: drop-shadow(0 0 6px var(--warn));
+  }
+  60%,
+  100% {
+    stroke: var(--line-2);
+    filter: none;
+  }
+}
