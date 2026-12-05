@@ -84,13 +84,7 @@ export const TEAM: {
   },
 ];
 
-type Ask = {
-  tag: string;
-  title: string;
-  points: string[];
-  cta: string;
-  href: string;
-};
+type Link = { label: string; href: string };
 
 export const aboutContent: Record<
   Locale,
@@ -111,18 +105,13 @@ export const aboutContent: Record<
     profile: string;
     youTitle: string;
     youText: string;
-    youCta: string;
+    youLinks: Link[];
     statusLabel: string;
     statusTitle: string;
     statusAccent: string;
     statusSide: string;
     figures: { n: string; unit: string; text: string }[];
     roadmap: { state: "done" | "now" | "next"; label: string; text: string }[];
-    askLabel: string;
-    askTitle: string;
-    askAccent: string;
-    askSide: string;
-    asks: Ask[];
   }
 > = {
   fr: {
@@ -164,9 +153,12 @@ export const aboutContent: Record<
       "Cinq étudiants d'Epitech Lyon, de l'agent Rust aux agents d'attaque.",
     profile: "LinkedIn",
     youTitle: "Et vous\u00a0?",
-    youText:
-      "Pilotes, partenaires, testeurs\u00a0: construisez Aegis avec nous.",
-    youCta: "Nous rejoindre",
+    youText: "Construisez Aegis avec nous.",
+    youLinks: [
+      { label: "Partenariat", href: "mailto:Partenariat Aegis AI" },
+      { label: "Tests UX", href: "/candidature/ux" },
+      { label: "Bêta", href: "/candidature/beta" },
+    ],
     statusLabel: "Aujourd'hui",
     statusTitle: "Où nous",
     statusAccent: "en sommes.",
@@ -189,55 +181,12 @@ export const aboutContent: Record<
       {
         state: "now",
         label: "En cours",
-        text: "La bêta privée\u00a0: trois places de pilote gratuit, pendant 90 jours.",
+        text: "La bêta privée, avec nos premiers pilotes.",
       },
       {
         state: "next",
         label: "Ensuite",
         text: "La création de la société et l'ouverture des souscriptions.",
-      },
-    ],
-    askLabel: "Nous rejoindre",
-    askTitle: "Construisons",
-    askAccent: "Aegis ensemble.",
-    askSide:
-      "Des équipes prêtes à essayer, critiquer et nous aider à faire mieux.",
-    asks: [
-      {
-        tag: "3 places · 90 jours",
-        title: "Des pilotes",
-        points: [
-          "Vos failles dès le 1er jour",
-          "Gratuit, sans engagement",
-          "En échange\u00a0: vos retours",
-        ],
-        cta: "Candidater au pilote",
-        href: "/candidature/pilot",
-      },
-      {
-        tag: "Intégrateurs · MSP/MSSP",
-        title: "Des partenaires",
-        points: [
-          "Proposer Aegis à vos clients",
-          "Une offre revente dédiée",
-          "Construire l'offre avec nous",
-        ],
-        cta: "Nous écrire",
-        href: "mailto:Partenariat Aegis AI",
-      },
-      {
-        tag: "45 min · 5 par session",
-        title: "Des testeurs",
-        points: ["La console en avant-première", "Un retour direct à l'équipe"],
-        cta: "Participer aux tests UX",
-        href: "/candidature/ux",
-      },
-      {
-        tag: "Bientôt",
-        title: "La bêta",
-        points: ["Un accès dès son ouverture", "Adapté à votre contexte"],
-        cta: "Être prévenu",
-        href: "/candidature/beta",
       },
     ],
   },
@@ -280,8 +229,12 @@ export const aboutContent: Record<
       "Five Epitech Lyon students, from the Rust agent to the attack agents.",
     profile: "LinkedIn",
     youTitle: "And you?",
-    youText: "Pilots, partners, testers: build Aegis with us.",
-    youCta: "Join us",
+    youText: "Build Aegis with us.",
+    youLinks: [
+      { label: "Partnership", href: "mailto:Aegis AI partnership" },
+      { label: "UX tests", href: "/candidature/ux" },
+      { label: "Beta", href: "/candidature/beta" },
+    ],
     statusLabel: "Today",
     statusTitle: "Where",
     statusAccent: "we are.",
@@ -308,54 +261,12 @@ export const aboutContent: Record<
       {
         state: "now",
         label: "In progress",
-        text: "The private beta: three free pilot seats, for 90 days.",
+        text: "The private beta, with our first pilots.",
       },
       {
         state: "next",
         label: "Next",
         text: "Incorporating the company and opening subscriptions.",
-      },
-    ],
-    askLabel: "Join us",
-    askTitle: "Let's build",
-    askAccent: "Aegis together.",
-    askSide: "Teams ready to try, challenge and help us do better.",
-    asks: [
-      {
-        tag: "3 seats · 90 days",
-        title: "Pilots",
-        points: [
-          "Findings from day one",
-          "Free, no commitment",
-          "In return: your feedback",
-        ],
-        cta: "Apply for the pilot",
-        href: "/candidature/pilot",
-      },
-      {
-        tag: "Integrators · MSP/MSSP",
-        title: "Partners",
-        points: [
-          "Offer Aegis to your clients",
-          "A dedicated resale offer",
-          "Shape the offer with us",
-        ],
-        cta: "Write to us",
-        href: "mailto:Aegis AI partnership",
-      },
-      {
-        tag: "45 min · 5 per session",
-        title: "Testers",
-        points: ["Early console access", "Direct feedback to the team"],
-        cta: "Join the UX tests",
-        href: "/candidature/ux",
-      },
-      {
-        tag: "Soon",
-        title: "The beta",
-        points: ["Access as soon as it opens", "Fitted to your context"],
-        cta: "Get notified",
-        href: "/candidature/beta",
       },
     ],
   },

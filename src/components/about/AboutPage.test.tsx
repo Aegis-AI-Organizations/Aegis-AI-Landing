@@ -41,11 +41,19 @@ describe("about page", () => {
       ).toHaveAttribute("href", expect.stringContaining("linkedin.com/in/"));
     expect(container.querySelectorAll(".legal-todo")).toHaveLength(0);
     expect(
-      main.getByRole("link", { name: /Candidater au pilote/ }),
+      main.getAllByRole("link", { name: /Démarrer un pilote/ })[0],
     ).toHaveAttribute("href", "/fr/candidature/pilot");
-    expect(main.getByRole("link", { name: /Nous écrire/ })).toHaveAttribute(
+    expect(main.getByRole("link", { name: /Partenariat/ })).toHaveAttribute(
       "href",
       expect.stringContaining("mailto:contact@aegis-ai.fr"),
+    );
+    expect(main.getByRole("link", { name: /Tests UX/ })).toHaveAttribute(
+      "href",
+      "/fr/candidature/ux",
+    );
+    expect(main.getByRole("link", { name: /Bêta/ })).toHaveAttribute(
+      "href",
+      "/fr/candidature/beta",
     );
   });
 

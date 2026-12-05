@@ -139,6 +139,18 @@
   border-style: dashed;
   font: 300 32px / 1 var(--display);
 }
+.lp .member-you .member-bio p {
+  margin: 0;
+}
+.lp .member-you .member-bio .member-links {
+  margin-top: var(--space-2);
+}
+.lp .member-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-4);
+  margin-top: var(--space-2);
+}
 .lp .member-you a {
   color: var(--accent-ink);
   text-decoration: none;
@@ -242,69 +254,12 @@
   }
 }
 
-/* Nous rejoindre : quatre colonnes ouvertes alignées sur celles de « D'où vient
-   l'idée » ; étiquette, titre, avantages en liste à tirets, action en bas. */
-.lp .asks {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  column-gap: var(--space-6);
-}
-.lp .asks > li {
-  display: grid;
-  grid-row: span 4;
-  grid-template-rows: subgrid;
-  row-gap: var(--space-3);
-  align-content: start;
-  padding-top: var(--space-5);
-  border-top: 1px solid var(--line-2);
-}
-.lp .asks b {
-  font: 500 var(--fs-h3) / 1.3 var(--display);
-  color: var(--fg);
-}
-.lp .asks ul {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  align-content: start;
-  gap: var(--space-2);
-}
-.lp .asks ul li {
-  position: relative;
-  padding-left: var(--space-5);
-  color: var(--fg-2);
-}
-.lp .asks ul li::before {
-  content: "—";
-  position: absolute;
-  left: 0;
-  color: var(--accent-ink);
-}
-.lp .asks > li > a {
-  align-self: end;
-  margin-top: var(--space-2);
-  color: var(--accent-ink);
-  text-decoration: none;
-}
-.lp .asks > li > a:hover {
-  text-decoration: underline;
-  text-underline-offset: 4px;
-}
-
 @media (max-width: 860px) {
   .lp .about-hero {
     padding-top: 128px;
   }
 }
 @media (max-width: 1000px) {
-  .lp .asks {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    row-gap: var(--space-6);
-  }
   .lp .origin {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     row-gap: var(--space-6);
@@ -318,8 +273,7 @@
 }
 @media (max-width: 600px) {
   .lp .team,
-  .lp .origin,
-  .lp .asks {
+  .lp .origin {
     grid-template-columns: 1fr;
   }
 }

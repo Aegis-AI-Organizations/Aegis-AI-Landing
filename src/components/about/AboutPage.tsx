@@ -28,7 +28,7 @@ const initials = (name: string) =>
     .toUpperCase();
 
 /** Lien d'action : `mailto:<objet>` ouvre un e-mail à l'adresse de contact, sinon chemin localisé. */
-const askHref = (href: string, locale: string) =>
+const linkHref = (href: string, locale: string) =>
   href.startsWith("mailto:")
     ? contactHref(href.slice("mailto:".length))
     : `/${locale}${href}`;
@@ -149,9 +149,16 @@ export function AboutPage({ months }: { months: number }) {
                     <b>{c.youTitle}</b>
                   </div>
                   <span className="member-role" aria-hidden="true" />
-                  <p className="member-bio">
-                    {c.youText} <a href="#nous-rejoindre">{c.youCta} →</a>
-                  </p>
+                  <div className="member-bio">
+                    <p>{c.youText}</p>
+                    <p className="member-links">
+                      {c.youLinks.map((l) => (
+                        <a key={l.label} href={linkHref(l.href, locale)}>
+                          {l.label} →
+                        </a>
+                      ))}
+                    </p>
+                  </div>
                 </Reveal>
               </ul>
             </div>
@@ -192,35 +199,6 @@ export function AboutPage({ months }: { months: number }) {
                   </li>
                 ))}
               </ol>
-            </div>
-          </section>
-
-          <section className="sec about-ask" id="nous-rejoindre">
-            <div className="wrap">
-              <div className="head">
-                <ScrollText
-                  className="h2 two-tone"
-                  parts={[c.askTitle, { text: c.askAccent, tone: "em" }]}
-                />
-                <div className="side">
-                  <span className="label">{c.askLabel}</span>
-                  <p>{c.askSide}</p>
-                </div>
-              </div>
-              <ul className="asks">
-                {c.asks.map((a, i) => (
-                  <Reveal as="li" key={a.title} delay={i * 0.06}>
-                    <span className="label acc">{a.tag}</span>
-                    <b>{a.title}</b>
-                    <ul>
-                      {a.points.map((pt) => (
-                        <li key={pt}>{pt}</li>
-                      ))}
-                    </ul>
-                    <a href={askHref(a.href, locale)}>{a.cta} →</a>
-                  </Reveal>
-                ))}
-              </ul>
             </div>
           </section>
 
