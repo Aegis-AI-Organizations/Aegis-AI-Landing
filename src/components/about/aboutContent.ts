@@ -76,6 +76,7 @@ export const aboutContent: Record<
     title: string;
     accent: string;
     intro: string;
+    whyLabel: string;
     whyTitle: string;
     whyAccent: string;
     why: string[];
@@ -102,6 +103,7 @@ export const aboutContent: Record<
     accent: "un vrai produit.",
     intro:
       "Aegis AI est un projet étudiant d'Epitech Lyon, mené dans le cadre du programme EIP, avec un objectif : devenir une entreprise.",
+    whyLabel: "Pourquoi Aegis",
     whyTitle: "Un audit par an.",
     whyAccent: "Des attaques tous les jours.",
     why: [
@@ -112,7 +114,7 @@ export const aboutContent: Record<
     teamTitle: "Ceux qui",
     teamAccent: "construisent Aegis.",
     teamSide:
-      "Une équipe d'étudiants d'Epitech Lyon, de l'agent Rust aux agents d'attaque.",
+      "Cinq étudiants d'Epitech Lyon, de l'agent Rust aux agents d'attaque.",
     profile: "LinkedIn",
     statusLabel: "Aujourd'hui",
     statusTitle: "Où nous",
@@ -165,6 +167,7 @@ export const aboutContent: Record<
     accent: "a real product.",
     intro:
       "Aegis AI is a student project at Epitech Lyon, built within the EIP programme, with one goal: becoming a company.",
+    whyLabel: "Why Aegis",
     whyTitle: "One audit a year.",
     whyAccent: "Attacks every day.",
     why: [
@@ -175,7 +178,7 @@ export const aboutContent: Record<
     teamTitle: "The people",
     teamAccent: "building Aegis.",
     teamSide:
-      "A team of Epitech Lyon students, from the Rust agent to the attack agents.",
+      "Five Epitech Lyon students, from the Rust agent to the attack agents.",
     profile: "LinkedIn",
     statusLabel: "Today",
     statusTitle: "Where",
