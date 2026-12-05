@@ -207,13 +207,18 @@ export function AboutPage({ months }: { months: number }) {
                   <p>{c.askSide}</p>
                 </div>
               </div>
-              <ul className="facts-row asks">
-                {c.asks.map((a) => (
-                  <li key={a.title}>
+              <ul className="asks">
+                {c.asks.map((a, i) => (
+                  <Reveal as="li" key={a.title} delay={i * 0.06}>
+                    <span className="label acc">{a.tag}</span>
                     <b>{a.title}</b>
-                    <span>{a.text}</span>
+                    <ul>
+                      {a.points.map((pt) => (
+                        <li key={pt}>{pt}</li>
+                      ))}
+                    </ul>
                     <a href={askHref(a.href, locale)}>{a.cta} →</a>
-                  </li>
+                  </Reveal>
                 ))}
               </ul>
             </div>

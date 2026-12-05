@@ -84,8 +84,13 @@ export const TEAM: {
   },
 ];
 
-type Column = { title: string; text: string };
-type Ask = Column & { cta: string; href: string };
+type Ask = {
+  tag: string;
+  title: string;
+  points: string[];
+  cta: string;
+  href: string;
+};
 
 export const aboutContent: Record<
   Locale,
@@ -193,28 +198,46 @@ export const aboutContent: Record<
       },
     ],
     askLabel: "Nous rejoindre",
-    askTitle: "Ce que",
-    askAccent: "nous cherchons.",
+    askTitle: "Construisons",
+    askAccent: "Aegis ensemble.",
     askSide:
-      "Vos retours façonnent le produit. Trois façons de construire Aegis avec nous.",
+      "Des équipes prêtes à essayer, critiquer et nous aider à faire mieux.",
     asks: [
       {
+        tag: "3 places · 90 jours",
         title: "Des pilotes",
-        text: "Des équipes qui font tester leur infrastructure gratuitement pendant 90 jours.",
+        points: [
+          "Vos failles dès le 1er jour",
+          "Gratuit, sans engagement",
+          "En échange\u00a0: vos retours",
+        ],
         cta: "Candidater au pilote",
         href: "/candidature/pilot",
       },
       {
+        tag: "Intégrateurs · MSP/MSSP",
         title: "Des partenaires",
-        text: "Intégrateurs, MSP/MSSP, acteurs de la cybersécurité : parlons-en.",
+        points: [
+          "Proposer Aegis à vos clients",
+          "Une offre revente dédiée",
+          "Construire l'offre avec nous",
+        ],
         cta: "Nous écrire",
         href: "mailto:Partenariat Aegis AI",
       },
       {
+        tag: "45 min · 5 par session",
         title: "Des testeurs",
-        text: "45 minutes pour tester nos parcours et nous faire un retour direct.",
+        points: ["La console en avant-première", "Un retour direct à l'équipe"],
         cta: "Participer aux tests UX",
         href: "/candidature/ux",
+      },
+      {
+        tag: "Bientôt",
+        title: "La bêta",
+        points: ["Un accès dès son ouverture", "Adapté à votre contexte"],
+        cta: "Être prévenu",
+        href: "/candidature/beta",
       },
     ],
   },
@@ -294,28 +317,45 @@ export const aboutContent: Record<
       },
     ],
     askLabel: "Join us",
-    askTitle: "What",
-    askAccent: "we are looking for.",
-    askSide:
-      "Your feedback shapes the product. Three ways to build Aegis with us.",
+    askTitle: "Let's build",
+    askAccent: "Aegis together.",
+    askSide: "Teams ready to try, challenge and help us do better.",
     asks: [
       {
+        tag: "3 seats · 90 days",
         title: "Pilots",
-        text: "Teams who get their infrastructure tested for free for 90 days.",
+        points: [
+          "Findings from day one",
+          "Free, no commitment",
+          "In return: your feedback",
+        ],
         cta: "Apply for the pilot",
         href: "/candidature/pilot",
       },
       {
+        tag: "Integrators · MSP/MSSP",
         title: "Partners",
-        text: "Integrators, MSPs/MSSPs, cybersecurity players: let's talk.",
+        points: [
+          "Offer Aegis to your clients",
+          "A dedicated resale offer",
+          "Shape the offer with us",
+        ],
         cta: "Write to us",
         href: "mailto:Aegis AI partnership",
       },
       {
+        tag: "45 min · 5 per session",
         title: "Testers",
-        text: "45 minutes to try our flows and give us direct feedback.",
+        points: ["Early console access", "Direct feedback to the team"],
         cta: "Join the UX tests",
         href: "/candidature/ux",
+      },
+      {
+        tag: "Soon",
+        title: "The beta",
+        points: ["Access as soon as it opens", "Fitted to your context"],
+        cta: "Get notified",
+        href: "/candidature/beta",
       },
     ],
   },
