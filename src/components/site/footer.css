@@ -38,6 +38,16 @@
   gap: var(--space-5);
   align-content: start;
 }
+/* Réseaux : icônes seules, discrètes, à côté de la marque. */
+.lp .foot-social {
+  display: flex;
+  gap: var(--space-4);
+}
+.lp .foot .foot-social a {
+  display: inline-grid;
+  padding: 0;
+  color: var(--muted);
+}
 .lp .foot a:hover {
   color: var(--fg);
 }

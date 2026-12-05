@@ -69,6 +69,14 @@ describe("about page", () => {
     expect(
       screen.getByRole("heading", { level: 1, name: /Continuous attacks/ }),
     ).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "LinkedIn" })).toHaveAttribute(
+      "href",
+      "https://www.linkedin.com/company/aegis-ai-cyber",
+    );
+    expect(screen.getByRole("link", { name: "Discord" })).toHaveAttribute(
+      "href",
+      "https://discord.gg/dFqWTb5PZd",
+    );
     const links = screen.getAllByRole("link", { name: "About" });
     expect(links).toHaveLength(2);
     for (const link of links)
