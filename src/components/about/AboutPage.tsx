@@ -110,6 +110,22 @@ export function AboutPage() {
                     {m.bio && <p className="member-bio">{m.bio[locale]}</p>}
                   </Reveal>
                 ))}
+                <Reveal
+                  as="li"
+                  className="member member-you"
+                  delay={TEAM.length * 0.06}
+                >
+                  <span className="member-face" aria-hidden="true">
+                    +
+                  </span>
+                  <div className="member-name">
+                    <b>{c.youTitle}</b>
+                  </div>
+                  <span className="member-role" aria-hidden="true" />
+                  <p className="member-bio">
+                    {c.youText} <a href="#nous-rejoindre">{c.youCta} →</a>
+                  </p>
+                </Reveal>
               </ul>
             </div>
           </section>
@@ -137,7 +153,7 @@ export function AboutPage() {
             </div>
           </section>
 
-          <section className="sec about-ask">
+          <section className="sec about-ask" id="nous-rejoindre">
             <div className="wrap">
               <div className="head">
                 <ScrollText

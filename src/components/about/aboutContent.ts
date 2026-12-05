@@ -14,12 +14,12 @@ export const TEAM: {
   {
     name: "Enzo Gaggiotti",
     role: {
-      fr: "Pilotage, DevOps et infrastructure",
-      en: "Project lead, DevOps and infrastructure",
+      fr: "Pilotage, DevOps, infrastructure",
+      en: "Lead, DevOps, infrastructure",
     },
     bio: {
-      fr: "Fait tourner la plateforme de bout en bout\u00a0: cluster Kubernetes, déploiements et serveur du campus.",
-      en: "Keeps the platform running end to end: Kubernetes cluster, deployments and the campus server.",
+      fr: "Fait tourner la plateforme\u00a0: cluster Kubernetes, déploiements, serveur du campus.",
+      en: "Keeps the platform running: Kubernetes cluster, deployments, campus server.",
     },
     link: "https://fr.linkedin.com/in/enzo-gaggiotti-867a0229a",
     photo: "/team/enzo-gaggiotti.jpg",
@@ -27,8 +27,8 @@ export const TEAM: {
   {
     name: "Antoine Béal",
     role: {
-      fr: "Intelligence artificielle, backend et orchestration",
-      en: "Artificial intelligence, backend and orchestration",
+      fr: "IA, backend, orchestration",
+      en: "AI, backend, orchestration",
     },
     bio: {
       fr: "Avec Axel, les modèles et leur intégration dans les workflows Aegis.",
@@ -39,13 +39,10 @@ export const TEAM: {
   },
   {
     name: "Axel Deliaud",
-    role: {
-      fr: "Intelligence artificielle et évaluation",
-      en: "Artificial intelligence and evaluation",
-    },
+    role: { fr: "IA et évaluation", en: "AI and evaluation" },
     bio: {
-      fr: "Avec Antoine, les modèles, les prompts, les métriques et la qualité des résultats.",
-      en: "With Antoine, the models, prompts, metrics and quality of results.",
+      fr: "Avec Antoine, les prompts, les métriques et la qualité des résultats.",
+      en: "With Antoine, the prompts, metrics and quality of the results.",
     },
     link: "https://fr.linkedin.com/in/axel-deliaud-69858a2a1",
     photo: null,
@@ -53,25 +50,22 @@ export const TEAM: {
   {
     name: "Charly Palliere",
     role: {
-      fr: "Sécurité offensive et pentest",
-      en: "Offensive security and pentesting",
+      fr: "Sécurité offensive, pentest",
+      en: "Offensive security, pentest",
     },
     bio: {
-      fr: "Les outils d'attaque\u00a0: reconnaissance, découverte de paramètres, injections SQL et de commandes.",
-      en: "The attack tooling: reconnaissance, parameter discovery, SQL and command injection.",
+      fr: "Les outils d'attaque\u00a0: reconnaissance, injections SQL et de commandes.",
+      en: "The attack tooling: reconnaissance, SQL and command injection.",
     },
     link: "https://fr.linkedin.com/in/charly-palliere-4b2b59297",
     photo: null,
   },
   {
     name: "Noé Merle",
-    role: {
-      fr: "Produit, UX et développement full-stack",
-      en: "Product, UX and full-stack development",
-    },
+    role: { fr: "Produit, UX, full-stack", en: "Product, UX, full-stack" },
     bio: {
-      fr: "La console Aegis, de l'interface à l'API\u00a0: navigation, administration des utilisateurs, réglages d'entreprise.",
-      en: "The Aegis console, from interface to API: navigation, user administration, company settings.",
+      fr: "La console Aegis\u00a0: navigation, utilisateurs et réglages d'entreprise.",
+      en: "The Aegis console: navigation, users and company settings.",
     },
     link: "https://fr.linkedin.com/in/no%C3%A9-merle-506bb62a8",
     photo: null,
@@ -93,6 +87,9 @@ export const aboutContent: Record<
     teamAccent: string;
     teamSide: string;
     profile: string;
+    youTitle: string;
+    youText: string;
+    youCta: string;
     statusLabel: string;
     statusTitle: string;
     statusAccent: string;
@@ -117,6 +114,10 @@ export const aboutContent: Record<
     teamSide:
       "Cinq étudiants d'Epitech Lyon, de l'agent Rust aux agents d'attaque.",
     profile: "LinkedIn",
+    youTitle: "Et vous\u00a0?",
+    youText:
+      "Pilotes, partenaires, testeurs\u00a0: construisez Aegis avec nous.",
+    youCta: "Nous rejoindre",
     statusLabel: "Aujourd'hui",
     statusTitle: "Où nous",
     statusAccent: "en sommes.",
@@ -173,6 +174,9 @@ export const aboutContent: Record<
     teamSide:
       "Five Epitech Lyon students, from the Rust agent to the attack agents.",
     profile: "LinkedIn",
+    youTitle: "And you?",
+    youText: "Pilots, partners, testers: build Aegis with us.",
+    youCta: "Join us",
     statusLabel: "Today",
     statusTitle: "Where",
     statusAccent: "we are.",
