@@ -7,18 +7,6 @@ import "../home/home.css";
 import "./about.css";
 import { TEAM, aboutContent } from "./aboutContent";
 
-/** Logo LinkedIn au trait. */
-function LinkedInMark() {
-  return (
-    <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
-      <path
-        fill="currentColor"
-        d="M12.001 9.55005C12.9181 8.61327 14.1121 8 15.501 8C18.5385 8 21.001 10.4624 21.001 13.5V21H19.001V13.5C19.001 11.567 17.434 10 15.501 10C13.568 10 12.001 11.567 12.001 13.5V21H10.001V8.5H12.001V9.55005ZM5.00098 6.5C4.17255 6.5 3.50098 5.82843 3.50098 5C3.50098 4.17157 4.17255 3.5 5.00098 3.5C5.8294 3.5 6.50098 4.17157 6.50098 5C6.50098 5.82843 5.8294 6.5 5.00098 6.5ZM4.00098 8.5H6.00098V21H4.00098V8.5Z"
-      />
-    </svg>
-  );
-}
-
 const initials = (name: string) =>
   name
     .split(/\s+/)
@@ -60,17 +48,24 @@ export function AboutPage() {
 
           <section className="sec about-team">
             <div className="wrap">
-              <div className="team-head">
-                <span className="label">{c.teamLabel}</span>
+              <div className="head">
                 <ScrollText
                   className="h2 two-tone"
                   parts={[c.teamTitle, { text: c.teamAccent, tone: "em" }]}
                 />
-                <p>{c.teamSide}</p>
+                <div className="side">
+                  <span className="label">{c.teamLabel}</span>
+                  <p>{c.teamSide}</p>
+                </div>
               </div>
-              <ul className="team">
-                {TEAM.map((m) => (
-                  <li key={m.name} className="member">
+              <ol className="team">
+                {TEAM.map((m, i) => (
+                  <Reveal
+                    as="li"
+                    key={m.name}
+                    className="member"
+                    delay={i * 0.06}
+                  >
                     <div className="member-id">
                       {m.photo ? (
                         // eslint-disable-next-line @next/next/no-img-element
@@ -78,8 +73,8 @@ export function AboutPage() {
                           className="member-face"
                           src={m.photo}
                           alt=""
-                          width={64}
-                          height={64}
+                          width={56}
+                          height={56}
                           loading="lazy"
                         />
                       ) : (
@@ -90,27 +85,22 @@ export function AboutPage() {
                       <div className="member-name">
                         <b>{m.name}</b>
                         <span className="member-role">{m.role[locale]}</span>
-                        <a
-                          className="member-in"
-                          href={m.link}
-                          target="_blank"
-                          rel="noreferrer"
-                          aria-label={`${c.profile} — ${m.name}`}
-                          title={c.profile}
-                        >
-                          <LinkedInMark />
-                        </a>
                       </div>
                     </div>
-                    {m.bio && <p className="member-bio">{m.bio[locale]}</p>}
-                  </li>
+                    <div className="member-text">
+                      {m.bio && <p>{m.bio[locale]}</p>}
+                      <a
+                        href={m.link}
+                        target="_blank"
+                        rel="noreferrer"
+                        aria-label={`${c.profile} — ${m.name}`}
+                      >
+                        {c.profile} ↗
+                      </a>
+                    </div>
+                  </Reveal>
                 ))}
-                <li className="member member-you">
-                  <b>{c.youTitle}</b>
-                  <p className="member-bio">{c.youText}</p>
-                  <a href="#nous-rejoindre">{c.youCta} →</a>
-                </li>
-              </ul>
+              </ol>
             </div>
           </section>
 
@@ -137,7 +127,7 @@ export function AboutPage() {
             </div>
           </section>
 
-          <section className="sec about-ask" id="nous-rejoindre">
+          <section className="sec about-ask">
             <div className="wrap">
               <div className="head">
                 <ScrollText
