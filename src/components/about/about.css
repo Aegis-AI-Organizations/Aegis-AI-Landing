@@ -37,12 +37,14 @@
   padding: 0;
   border-bottom: 1px solid var(--line);
 }
+/* Mêmes colonnes et même écart que l'en-tête (.head) : les noms tombent sous le
+   titre, la description et le lien sous le texte de droite. */
 .lp .member {
   display: grid;
   grid-template-columns: 1.2fr 1fr;
-  gap: var(--space-5);
+  gap: var(--space-8);
   align-items: center;
-  padding: var(--space-5) 0 var(--space-5) var(--space-5);
+  padding: var(--space-5) 0;
   border-top: 1px solid var(--line);
   position: relative;
   transition: background 0.3s;
@@ -50,7 +52,7 @@
 .lp .member::before {
   content: "";
   position: absolute;
-  left: 0;
+  left: calc(-1 * var(--space-4));
   top: var(--space-5);
   bottom: var(--space-5);
   width: 2px;
@@ -148,7 +150,9 @@
   .lp .member {
     grid-template-columns: 1fr;
     gap: var(--space-3);
-    padding-left: 0;
+  }
+  .lp .member::before {
+    left: -12px;
   }
   .lp .member-text {
     padding-left: calc(56px + var(--space-4));
