@@ -114,7 +114,16 @@ export function AboutPage() {
 
           <section className="sec about-status">
             <div className="wrap">
-              <span className="label">{c.statusLabel}</span>
+              <div className="head">
+                <ScrollText
+                  className="h2 two-tone"
+                  parts={[c.statusTitle, { text: c.statusAccent, tone: "em" }]}
+                />
+                <div className="side">
+                  <span className="label">{c.statusLabel}</span>
+                  <p>{c.statusSide}</p>
+                </div>
+              </div>
               <ul className="facts-row">
                 {c.status.map((s) => (
                   <li key={s.title}>

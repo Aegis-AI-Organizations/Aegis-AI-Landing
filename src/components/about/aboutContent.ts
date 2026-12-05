@@ -85,6 +85,9 @@ export const aboutContent: Record<
     teamSide: string;
     profile: string;
     statusLabel: string;
+    statusTitle: string;
+    statusAccent: string;
+    statusSide: string;
     status: Column[];
     askLabel: string;
     askTitle: string;
@@ -111,7 +114,11 @@ export const aboutContent: Record<
     teamSide:
       "Une équipe d'étudiants d'Epitech Lyon, de l'agent Rust aux agents d'attaque.",
     profile: "LinkedIn",
-    statusLabel: "Où nous en sommes",
+    statusLabel: "Aujourd'hui",
+    statusTitle: "Où nous",
+    statusAccent: "en sommes.",
+    statusSide:
+      "Un projet étudiant en bêta privée, avec un objectif\u00a0: devenir une entreprise.",
     status: [
       {
         title: "Projet EIP",
@@ -170,7 +177,11 @@ export const aboutContent: Record<
     teamSide:
       "A team of Epitech Lyon students, from the Rust agent to the attack agents.",
     profile: "LinkedIn",
-    statusLabel: "Where we are",
+    statusLabel: "Today",
+    statusTitle: "Where",
+    statusAccent: "we are.",
+    statusSide:
+      "A student project in private beta, with one goal: becoming a company.",
     status: [
       {
         title: "EIP project",
