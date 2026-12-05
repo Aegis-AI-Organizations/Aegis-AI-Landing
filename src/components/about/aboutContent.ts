@@ -81,6 +81,9 @@ export const aboutContent: Record<
     teamAccent: string;
     teamSide: string;
     profile: string;
+    youTitle: string;
+    youText: string;
+    youCta: string;
     statusLabel: string;
     statusTitle: string;
     statusAccent: string;
@@ -105,6 +108,10 @@ export const aboutContent: Record<
     teamSide:
       "Cinq étudiants d'Epitech Lyon, de l'agent Rust aux agents d'attaque.",
     profile: "LinkedIn",
+    youTitle: "Et vous\u00a0?",
+    youText:
+      "Pilotes, partenaires, testeurs\u00a0: construisez Aegis avec nous.",
+    youCta: "Nous rejoindre",
     statusLabel: "Aujourd'hui",
     statusTitle: "Où nous",
     statusAccent: "en sommes.",
@@ -161,6 +168,9 @@ export const aboutContent: Record<
     teamSide:
       "Five Epitech Lyon students, from the Rust agent to the attack agents.",
     profile: "LinkedIn",
+    youTitle: "And you?",
+    youText: "Pilots, partners, testers: build Aegis with us.",
+    youCta: "Join us",
     statusLabel: "Today",
     statusTitle: "Where",
     statusAccent: "we are.",

@@ -29,87 +29,118 @@
   padding-top: calc(var(--sec-pad) * 1.5);
 }
 
-/* Équipe : une ligne par membre, comme l'architecture en couches de la page
-   Technologie (filet, nom en grand, détail en mono, texte à droite). */
+/* Équipe : en-tête centré, puis une seule grille découpée par des filets de 1 px
+   (le fond de la grille sert de trait entre les cases). */
+.lp .team-head {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-4);
+  max-width: 620px;
+  margin: 0 auto var(--space-8);
+  text-align: center;
+}
+.lp .team-head p {
+  margin: 0;
+  color: var(--fg-2);
+}
 .lp .team {
   list-style: none;
   margin: 0;
   padding: 0;
-  border-bottom: 1px solid var(--line);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--line);
 }
 .lp .member {
-  display: grid;
-  grid-template-columns: 1.2fr 1fr;
-  gap: var(--space-5);
-  align-items: center;
-  padding: var(--space-5) 0 var(--space-5) var(--space-5);
-  border-top: 1px solid var(--line);
-  position: relative;
-  transition: background 0.3s;
-}
-.lp .member::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: var(--space-5);
-  bottom: var(--space-5);
-  width: 2px;
-  background: transparent;
-  transition: background 0.3s;
-}
-.lp .member:hover::before {
-  background: var(--accent);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: var(--space-5);
+  background: var(--bg);
+  transition: background 0.2s;
 }
 .lp .member:hover {
-  background: oklch(94% 0.008 250 / 0.02);
+  background: color-mix(in oklch, var(--fg) 3%, var(--bg));
 }
 .lp .member-id {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: var(--space-4);
 }
 .lp .member-face {
   flex: none;
   display: grid;
   place-items: center;
-  width: 56px;
-  height: 56px;
+  width: 64px;
+  height: 64px;
   border: 1px solid var(--line-2);
   border-radius: 50%;
   object-fit: cover;
   object-position: center 30%;
+  filter: grayscale(1);
+  transition: filter 0.3s;
   font: 400 13px / 1 var(--mono);
   color: var(--muted);
+  background: color-mix(in oklch, var(--fg) 4%, var(--bg));
+}
+.lp .member:hover img.member-face {
+  filter: none;
 }
 .lp .member-name {
   display: grid;
+  justify-items: start;
   gap: var(--space-1);
 }
-.lp .member-name b {
-  font: 500 clamp(20px, 1.8vw, 26px) / 1.25 var(--display);
-  letter-spacing: -0.01em;
+.lp .member-name b,
+.lp .member-you b {
+  font: 500 var(--fs-h3) / 1.25 var(--display);
   color: var(--fg);
 }
 .lp .member-role {
-  font: 400 var(--fs-small) / 1.5 var(--mono);
-  color: var(--fg-2);
-}
-.lp .member-text {
-  display: grid;
-  justify-items: start;
-  gap: var(--space-2);
-}
-.lp .member-text p {
-  margin: 0;
+  font-size: var(--fs-small);
   color: var(--muted);
 }
-.lp .member-text a,
-.lp .facts-row a {
+/* LinkedIn : petit bouton discret, logo au trait. */
+.lp .member-in {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  margin-top: var(--space-1);
+  border-radius: 7px;
+  background: color-mix(in oklch, var(--fg) 6%, transparent);
+  color: var(--muted);
+  transition:
+    color 0.2s,
+    background 0.2s;
+}
+.lp .member-in:hover {
+  color: var(--fg);
+  background: color-mix(in oklch, var(--fg) 12%, transparent);
+}
+.lp .member-in:focus-visible {
+  outline: 2px solid var(--accent-ink);
+  outline-offset: 2px;
+}
+.lp .member-bio {
+  margin: 0;
+  font-size: var(--fs-small);
+  line-height: 1.6;
+  color: var(--muted);
+}
+/* Dernière case : appel à rejoindre le projet, à la place d'une case vide. */
+.lp .member-you {
+  gap: var(--space-2);
+}
+.lp .member-you a {
   color: var(--accent-ink);
   text-decoration: none;
 }
-.lp .member-text a:hover,
-.lp .facts-row a:hover {
+.lp .member-you a:hover {
   text-decoration: underline;
   text-underline-offset: 4px;
 }
@@ -141,21 +172,23 @@
   margin-top: var(--space-2);
 }
 
+@media (max-width: 960px) {
+  .lp .team {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
 @media (max-width: 860px) {
   .lp .about-hero {
     padding-top: 128px;
   }
-  .lp .member {
-    grid-template-columns: 1fr;
-    gap: var(--space-3);
-    padding-left: 0;
-  }
-  .lp .member-text {
-    padding-left: calc(56px + var(--space-4));
-  }
 }
 @media (max-width: 760px) {
   .lp .facts-row {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 600px) {
+  .lp .team {
     grid-template-columns: 1fr;
   }
 }
