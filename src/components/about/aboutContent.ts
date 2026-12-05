@@ -18,7 +18,7 @@ export const TEAM: {
       en: "Project lead, DevOps and infrastructure",
     },
     link: "https://fr.linkedin.com/in/enzo-gaggiotti-867a0229a",
-    photo: null,
+    photo: "/team/enzo-gaggiotti.jpg",
   },
   {
     name: "Antoine Béal",
