@@ -19,10 +19,12 @@
   text-align: center;
   justify-items: center;
 }
+/* Chiffre clé dans l'accent du site ; l'unité reste grise. */
 .lp .fact .n {
   font: 500 var(--fs-h2) / 1 var(--display);
   letter-spacing: -0.035em;
   font-variant-numeric: tabular-nums;
+  color: var(--accent-ink);
 }
 .lp .fact .n small {
   font-size: var(--fs-lead);
