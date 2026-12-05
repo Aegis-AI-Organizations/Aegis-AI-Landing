@@ -93,7 +93,7 @@ describe("hero", () => {
     );
     expect(
       screen.getByText(
-        "Des agents IA testent en continu une copie isolée de votre infrastructure, et vous livrent la correction.",
+        "Des agents IA testent chaque jour une copie isolée de votre infrastructure, et vous livrent la correction.",
       ),
     ).toBeInTheDocument();
     const hero = within(container.querySelector(".hero") as HTMLElement);

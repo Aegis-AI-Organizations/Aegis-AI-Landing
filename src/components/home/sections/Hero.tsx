@@ -105,7 +105,7 @@ export function Hero() {
         />
         <Reveal as="p" className="lead" delay={0.35}>
           {t(
-            "Des agents IA testent en continu une copie isolée de votre infrastructure, et vous livrent la correction.",
+            "Des agents IA testent chaque jour une copie isolée de votre infrastructure, et vous livrent la correction.",
           )}
         </Reveal>
         <Reveal className="actions" delay={0.5}>

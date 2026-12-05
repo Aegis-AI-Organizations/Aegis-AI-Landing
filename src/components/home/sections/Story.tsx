@@ -58,15 +58,15 @@ export function Story() {
       text: t(
         "Vos services sont reproduits sur une copie isolée, hébergée chez Aegis, sans jamais toucher votre production.",
       ),
-      chip: <span className="chip">{t("Prête en quelques minutes")}</span>,
+      chip: <span className="chip">{t("Prête en moins d'une heure")}</span>,
     },
     {
       k: t("02 · Les attaques"),
-      title: t("Des agents IA l'attaquent, jour et nuit."),
+      title: t("Des agents IA l'attaquent, chaque jour."),
       text: t(
         "Ils testent des milliers de scénarios, exactement comme un pirate le ferait. Mais uniquement sur la copie.",
       ),
-      chip: <span className="chip">{t("24 h/24, 7 j/7")}</span>,
+      chip: <span className="chip">{t("Chaque jour")}</span>,
     },
     {
       k: t("03 · La correction"),

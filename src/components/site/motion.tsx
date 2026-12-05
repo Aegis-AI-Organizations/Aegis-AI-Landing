@@ -9,6 +9,7 @@ import {
   type ReactNode,
   type RefObject,
 } from "react";
+import { useLanguage } from "../../i18n/Language";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Lenis from "lenis";
@@ -235,6 +236,7 @@ export function CountUp({
   from?: number;
   duration?: number;
 }) {
+  const { locale } = useLanguage();
   const ref = useRef<HTMLSpanElement>(null);
   const seen = useInView(ref, 0.6);
   const [value, setValue] = useState(from);
@@ -253,7 +255,7 @@ export function CountUp({
   }, [seen, to, from, duration]);
   return (
     <span ref={ref}>
-      {value.toLocaleString("fr-FR", {
+      {value.toLocaleString(locale === "en" ? "en-GB" : "fr-FR", {
         minimumFractionDigits: decimals,
         maximumFractionDigits: decimals,
       })}

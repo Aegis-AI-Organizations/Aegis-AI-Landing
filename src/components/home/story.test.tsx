@@ -34,7 +34,7 @@ describe("story", () => {
     expect(container.querySelectorAll(".story .cap")).toHaveLength(3);
     act(() => story.onUpdate?.({ progress: 0.4 }));
     expect(container.querySelector(".story .cap.on")).toHaveTextContent(
-      "Des agents IA l'attaquent, jour et nuit.",
+      "Des agents IA l'attaquent, chaque jour.",
     );
     act(() => story.onUpdate?.({ progress: 0.75 }));
     expect(container.querySelector(".story .cap.on")).toHaveTextContent(

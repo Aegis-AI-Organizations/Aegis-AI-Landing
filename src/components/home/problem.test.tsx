@@ -26,9 +26,15 @@ describe("problem", () => {
     expect(container.querySelectorAll(".facts .fact")).toHaveLength(3);
     const facts = container.querySelector(".facts") as HTMLElement;
     expect(
-      within(facts).getAllByText("IBM Cost of a Data Breach, 2023"),
+      within(facts).getAllByText("IBM Cost of a Data Breach, 2025"),
     ).toHaveLength(2);
     expect(within(facts).getByText("Verizon DBIR, 2024")).toBeInTheDocument();
+    expect(
+      within(facts).getByText(/détecter et contenir une brèche/),
+    ).toBeInTheDocument();
+    expect(
+      within(facts).getByText(/erreur humaine ou un hameçonnage/),
+    ).toBeInTheDocument();
     expect(container.querySelector(".stat")).toBeNull();
   });
 });

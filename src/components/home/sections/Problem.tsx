@@ -6,22 +6,24 @@ export function Problem() {
   const { t } = useLanguage();
   const facts = [
     {
-      to: 277,
+      to: 241,
       unit: t("jours"),
-      text: t("en moyenne avant de détecter une intrusion."),
-      src: "IBM Cost of a Data Breach, 2023",
+      text: t("en moyenne pour détecter et contenir une brèche."),
+      src: "IBM Cost of a Data Breach, 2025",
     },
     {
-      to: 4.45,
+      to: 4.44,
       decimals: 2,
       unit: "M$",
       text: t("de coût moyen pour une brèche."),
-      src: "IBM Cost of a Data Breach, 2023",
+      src: "IBM Cost of a Data Breach, 2025",
     },
     {
       to: 68,
       unit: "%",
-      text: t("des violations viennent d'une simple erreur."),
+      text: t(
+        "des violations impliquent une erreur humaine ou un hameçonnage.",
+      ),
       src: "Verizon DBIR, 2024",
     },
   ];

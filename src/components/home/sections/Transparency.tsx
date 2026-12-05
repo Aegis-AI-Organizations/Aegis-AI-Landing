@@ -122,9 +122,8 @@ export function Transparency() {
         </div>
         <div className="flow-foot">
           <ul className="flow-chips">
-            <li>{t("Arrêt d'urgence en un clic")}</li>
+            <li>{t("Révocation de l'agent en un clic")}</li>
             <li>{t("Zero-trust de bout en bout")}</li>
-            <li>{t("Conforme RGPD")}</li>
             <li>{t("Hébergé en France")}</li>
           </ul>
           <div className="flow-links">
