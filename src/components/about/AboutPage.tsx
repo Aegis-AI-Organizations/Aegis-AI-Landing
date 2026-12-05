@@ -46,23 +46,6 @@ export function AboutPage() {
             </div>
           </section>
 
-          <section className="sec about-why">
-            <div className="wrap">
-              <div className="head">
-                <ScrollText
-                  className="h2 two-tone"
-                  parts={[c.whyTitle, { text: c.whyAccent, tone: "em" }]}
-                />
-                <div className="side">
-                  <span className="label">{c.whyLabel}</span>
-                  {c.why.map((p) => (
-                    <p key={p}>{p}</p>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </section>
-
           <section className="sec about-team">
             <div className="wrap">
               <div className="head">

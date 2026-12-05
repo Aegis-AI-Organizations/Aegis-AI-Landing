@@ -24,20 +24,9 @@
 .lp.about main .sec {
   padding-block: calc(var(--sec-pad) * 0.75);
 }
-.lp.about main .sec.about-why {
+/* Première section après l'en-tête : même écart que les autres. */
+.lp.about main .sec.about-team {
   padding-top: calc(var(--sec-pad) * 1.5);
-}
-/* Le texte de droite est long : le titre s'aligne en haut (sur le libellé) au lieu
-   de tomber au bas de la colonne, et passe sur deux lignes. */
-.lp.about .about-why .head {
-  margin-bottom: 0;
-  align-items: start;
-}
-.lp.about .about-why .head .h2 > .em {
-  display: block;
-}
-.lp.about .about-why .side p {
-  margin: 0;
 }
 
 /* Équipe : une ligne par membre, comme l'architecture en couches de la page

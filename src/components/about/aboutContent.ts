@@ -76,10 +76,6 @@ export const aboutContent: Record<
     title: string;
     accent: string;
     intro: string;
-    whyLabel: string;
-    whyTitle: string;
-    whyAccent: string;
-    why: string[];
     teamLabel: string;
     teamTitle: string;
     teamAccent: string;
@@ -103,13 +99,6 @@ export const aboutContent: Record<
     accent: "un vrai produit.",
     intro:
       "Aegis AI est un projet étudiant d'Epitech Lyon, mené dans le cadre du programme EIP, avec un objectif : devenir une entreprise.",
-    whyLabel: "Pourquoi Aegis",
-    whyTitle: "Un audit par an.",
-    whyAccent: "Des attaques tous les jours.",
-    why: [
-      "Un audit photographie votre infrastructure un jour par an. Les 364 autres, vous avancez sans filet.",
-      "Aegis crée une copie de votre infrastructure. Des agents IA l'attaquent, jour et nuit. Vous recevez la faille et sa correction, déjà testée, sans aucun impact sur votre production.",
-    ],
     teamLabel: "L'équipe",
     teamTitle: "Ceux qui",
     teamAccent: "construisent Aegis.",
@@ -119,8 +108,7 @@ export const aboutContent: Record<
     statusLabel: "Aujourd'hui",
     statusTitle: "Où nous",
     statusAccent: "en sommes.",
-    statusSide:
-      "Un projet étudiant en bêta privée, avec un objectif\u00a0: devenir une entreprise.",
+    statusSide: "Ce qui est déjà en place, et où le produit tourne.",
     status: [
       {
         title: "Projet EIP",
@@ -167,13 +155,6 @@ export const aboutContent: Record<
     accent: "a real product.",
     intro:
       "Aegis AI is a student project at Epitech Lyon, built within the EIP programme, with one goal: becoming a company.",
-    whyLabel: "Why Aegis",
-    whyTitle: "One audit a year.",
-    whyAccent: "Attacks every day.",
-    why: [
-      "An audit takes a snapshot of your infrastructure one day a year. The other 364, you move without a safety net.",
-      "Aegis creates a copy of your infrastructure. AI agents attack it, day and night. You get the finding and its fix, already tested, with no impact on your production.",
-    ],
     teamLabel: "The team",
     teamTitle: "The people",
     teamAccent: "building Aegis.",
@@ -183,8 +164,7 @@ export const aboutContent: Record<
     statusLabel: "Today",
     statusTitle: "Where",
     statusAccent: "we are.",
-    statusSide:
-      "A student project in private beta, with one goal: becoming a company.",
+    statusSide: "What is already in place, and where the product runs.",
     status: [
       {
         title: "EIP project",
