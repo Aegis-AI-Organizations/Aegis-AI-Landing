@@ -12,7 +12,7 @@ vi.mock("next/navigation", async () =>
 vi.mock("lenis", async () => (await import("./test-utils")).lenisModule());
 
 import LandingPage from "./LandingPage";
-import { apiDocsUrl, contactHref } from "../site/Chrome";
+import { apiDocsUrl, contactHref, docsUrl } from "../site/Chrome";
 
 setupLandingTestEnv();
 
@@ -64,13 +64,22 @@ describe("chrome", () => {
 });
 
 describe("links", () => {
+  it("takes generic documentation links to the localized documentation homepage", () => {
+    expect(docsUrl("fr")).toBe("https://docs.aegis-ai.fr/fr/");
+    expect(docsUrl("en")).toBe("https://docs.aegis-ai.fr/");
+    render(<LandingPage />);
+    for (const link of screen.getAllByRole("link", { name: "Documentation" })) {
+      expect(link).toHaveAttribute("href", "https://docs.aegis-ai.fr/fr/");
+    }
+  });
+
   it("points the API docs link at the French docs for fr and at the root for en", () => {
     expect(apiDocsUrl("fr")).toMatch(
-      /\/Aegis-AI-Documentation\/fr\/docs\/Swagger-API\/aegis-ai-gateway-api\/$/,
+      /^https:\/\/docs\.aegis-ai\.fr\/fr\/docs\/Swagger-API\/aegis-ai-gateway-api\/$/,
     );
     expect(apiDocsUrl("en")).not.toContain("/fr");
     expect(apiDocsUrl("en")).toMatch(
-      /\/Aegis-AI-Documentation\/docs\/Swagger-API\/aegis-ai-gateway-api\/$/,
+      /^https:\/\/docs\.aegis-ai\.fr\/docs\/Swagger-API\/aegis-ai-gateway-api\/$/,
     );
   });
 

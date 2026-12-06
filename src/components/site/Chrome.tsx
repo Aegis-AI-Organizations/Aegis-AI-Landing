@@ -14,15 +14,11 @@ import {
 export const DASHBOARD_URL = "https://app.aegis-ai.fr";
 
 export function docsUrl(locale: string) {
-  return `https://aegis-ai-organizations.github.io/Aegis-AI-Documentation${
-    locale === "fr" ? "/fr" : ""
-  }/docs/Agent/architecture/`;
+  return `https://docs.aegis-ai.fr/${locale === "fr" ? "fr/" : ""}`;
 }
 
 export function apiDocsUrl(locale: string) {
-  return `https://aegis-ai-organizations.github.io/Aegis-AI-Documentation${
-    locale === "fr" ? "/fr" : ""
-  }/docs/Swagger-API/aegis-ai-gateway-api/`;
+  return `${docsUrl(locale)}docs/Swagger-API/aegis-ai-gateway-api/`;
 }
 
 export const CONTACT_EMAIL = "contact@aegis-ai.fr";
