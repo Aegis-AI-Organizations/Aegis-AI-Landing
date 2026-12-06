@@ -8,10 +8,22 @@ export function Harmless() {
   const facts = [
     [
       t("Collecte"),
-      t("Il collecte la structure de votre infrastructure ; les attaques sont exécutées sur le clone."),
+      t(
+        "Il collecte la structure de votre infrastructure ; les attaques sont exécutées sur le clone.",
+      ),
     ],
-    [t("Permissions"), t("Les droits dépendent du déploiement. L'accès au socket Docker donne des droits étendus sur l'hôte, même monté en lecture seule.")],
-    [t("État local"), t("L'agent conserve ses identifiants localement : un emplacement accessible en écriture reste nécessaire.")],
+    [
+      t("Permissions"),
+      t(
+        "Les droits dépendent du déploiement. L'accès au socket Docker donne des droits étendus sur l'hôte, même monté en lecture seule.",
+      ),
+    ],
+    [
+      t("État local"),
+      t(
+        "L'agent conserve ses identifiants localement : un emplacement accessible en écriture reste nécessaire.",
+      ),
+    ],
     ["Rust", t("Un binaire compilé, sans interpréteur à installer.")],
   ];
   return (

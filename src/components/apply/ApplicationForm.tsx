@@ -287,7 +287,12 @@ export default function ApplicationForm({ type }: { type: ApplicationType }) {
             </label>
             <label>
               {copy.common.responsibility}
-              <textarea name="responsibility" rows={3} maxLength={500} required />
+              <textarea
+                name="responsibility"
+                rows={3}
+                maxLength={500}
+                required
+              />
             </label>
           </fieldset>
           <fieldset className="application-section">

@@ -29,7 +29,9 @@ export function Install() {
     <>
       {t("Un")} <Term id="daemonset">DaemonSet</Term>{" "}
       {t("sur chaque nœud, installé par")} <Term id="helm">Helm</Term>.{" "}
-      {t("Prérequis : récupérer le dépôt Aegis-AI-Agent dans le dossier courant, disposer des droits Kubernetes nécessaires et adapter les valeurs du chart à votre environnement.")}
+      {t(
+        "Prérequis : récupérer le dépôt Aegis-AI-Agent dans le dossier courant, disposer des droits Kubernetes nécessaires et adapter les valeurs du chart à votre environnement.",
+      )}
     </>,
     <>
       {t(
@@ -38,7 +40,9 @@ export function Install() {
     </>,
     <>
       {t("Un service")} <Term id="systemd">systemd</Term>{" "}
-      {t("sur une machine Linux avec systemd. L'installation nécessite sudo ; le service s'exécute ensuite sous un utilisateur dédié. Ce mode ne signifie pas que la découverte des VM et Linux classiques est déjà disponible.")}
+      {t(
+        "sur une machine Linux avec systemd. L'installation nécessite sudo ; le service s'exécute ensuite sous un utilisateur dédié. Ce mode ne signifie pas que la découverte des VM et Linux classiques est déjà disponible.",
+      )}
     </>,
   ];
   const onKey = (e: KeyboardEvent, i: number) => {

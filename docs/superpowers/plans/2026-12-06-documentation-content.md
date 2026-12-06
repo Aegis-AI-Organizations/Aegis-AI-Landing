@@ -11,12 +11,14 @@
 **Spec:** `docs/superpowers/specs/2026-12-06-documentation-design.md`
 
 ## Global Constraints
+
 - FR/EN, aucune capacité ou garantie de sécurité inventée.
 - Les fichiers importés sont modifiés dans leur dépôt propriétaire.
 - Ne pas éditer à la main la référence OpenAPI générée.
 - Ne pas déclarer vérifié un déploiement dont seule l'intention est visible dans le code.
 
 ## Review Focus
+
 - Instructions copiées : chemins, images, jeton et stockage persistent réellement utilisables.
 - Droits : installation administrateur distincte des permissions du service.
 - mTLS et isolation : distinguer configuration, couverture et garanties impossibles.
@@ -24,6 +26,7 @@
 - Traductions et liens relatifs : préserver les mêmes parcours dans les deux langues.
 
 ### Task 1: Pages transversales
+
 **Files:** `Aegis-AI-Documentation/docs/Overview/{introduction,system-architecture,lifecycle,digital-twin,security-model,project-status}.md` et leurs équivalents dans `i18n/fr/docusaurus-plugin-content-docs/current/Overview/`.
 
 **Interfaces:** liens documentaires existants et statuts étayés par les sources.
@@ -33,6 +36,7 @@
 - [ ] Vérifier les liens, le rendu des diagrammes et le build dans les deux langues.
 
 ### Task 2: Installation et sources propriétaires
+
 **Files:** `Aegis-AI-Documentation/docs/Agent/install-infrastructure.md` et traduction ; pages de service réellement concernées dans leurs dépôts `docs/{en,fr}/`, identifiées par `docusaurus.config.ts`.
 
 **Interfaces:** variables agent, image Docker, chart Helm, installateur et parcours dashboard existants.

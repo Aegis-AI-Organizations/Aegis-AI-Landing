@@ -23,7 +23,9 @@ export function Architecture() {
     {
       name: t("Agent Rust"),
       tech: t("collecte de structure"),
-      text: t("Un agent Rust chez vous, avec des accès adaptés au mode de déploiement."),
+      text: t(
+        "Un agent Rust chez vous, avec des accès adaptés au mode de déploiement.",
+      ),
     },
   ];
   const aegis: Layer[] = [

@@ -11,12 +11,14 @@
 **Spec:** `docs/superpowers/specs/2026-12-06-documentation-design.md`
 
 ## Global Constraints
+
 - FR/EN, DA existante, aucune nouvelle dépendance.
 - Aucun changement aux autres DNS, aucun contournement TLS, aucun déploiement automatique.
 - Ne pas confondre page importée et source propriétaire.
 - Préserver les données locales, le CMS de la landing et les routes documentaires.
 
 ## Review Focus
+
 - URLs FR/EN : racine correcte, pas de préfixe de dépôt.
 - Certificat non prêt : ne pas annoncer une migration publique terminée.
 - Navigation entre routes : absence de mélange de styles.
@@ -24,6 +26,7 @@
 - Documentation distante : ne pas écraser les sources par une ancienne copie importée.
 
 ### Task 1: Domaine et liens
+
 **Files:** `Aegis-AI-Documentation/docusaurus.config.ts`, `.github/workflows/documentation.yml`, `README.md`; `Aegis-AI-Landing/src/components/site/Chrome.tsx`, `src/components/home/chrome.test.tsx`.
 
 **Interfaces:** conserver `docsUrl(locale: string)` et `apiDocsUrl(locale: string)`.
@@ -34,6 +37,7 @@
 - [ ] Exécuter la suite landing et les vérifications de configuration du portail.
 
 ### Task 2: DA du portail
+
 **Files:** `Aegis-AI-Documentation/src/pages/index.tsx`, `src/pages/index.test.tsx`, `src/css/custom.css`, `i18n/fr/code.json`, `static/img/logo.svg`, `docusaurus.config.ts`.
 
 **Interfaces:** conserver les liens internes vers introduction, installation, architecture et API ; les composants Docusaurus gèrent le préfixe de langue.
@@ -46,4 +50,5 @@
 - [ ] Vérifier les ressources générées à la racine ; signaler toute limitation réseau ou TLS. Mettre à jour le graphe depuis `Repository`.
 
 ### Suite
+
 Exécuter séparément `2026-12-06-documentation-content.md`, puis présenter les résultats et les points nécessitant activation distante. Pas de push ou merge sans demande.
