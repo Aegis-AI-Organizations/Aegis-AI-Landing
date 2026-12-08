@@ -70,7 +70,7 @@ export const TEAM: {
       en: "The attack tooling: reconnaissance, SQL and command injection.",
     },
     link: "https://fr.linkedin.com/in/charly-palliere-4b2b59297",
-    photo: null,
+    photo: "/team/charly-palliere.jpg",
   },
   {
     name: "Noé Merle",
@@ -80,7 +80,7 @@ export const TEAM: {
       en: "The Aegis console: navigation, users and company settings.",
     },
     link: "https://fr.linkedin.com/in/no%C3%A9-merle-506bb62a8",
-    photo: null,
+    photo: "/team/noe-merle.jpg",
   },
 ];
 
