@@ -287,19 +287,19 @@ export function SiteFooter() {
             </div>
           </div>
           <div>
-            <h4>{t("Produit")}</h4>
+            <h3>{t("Produit")}</h3>
             <Link href={`${home}/technologie`}>{t("Technologie")}</Link>
             <Link href={`${home}/pricing`}>{t("Tarifs")}</Link>
           </div>
           <div>
-            <h4>{t("Ressources")}</h4>
+            <h3>{t("Ressources")}</h3>
             <a href={docsUrl(locale)} target="_blank" rel="noreferrer">
               Documentation
             </a>
             <Link href={`${home}/blog`}>{t("Journal")}</Link>
           </div>
           <div>
-            <h4>{t("Entreprise")}</h4>
+            <h3>{t("Entreprise")}</h3>
             <Link href={`${home}/a-propos`}>{t("À propos")}</Link>
             <Link href={`${home}/candidature/pilot`}>
               {t("Programme pilote")}

@@ -326,7 +326,6 @@
 }
 .lp .tech {
   color: var(--faint);
-  opacity: 0.75;
   font: 500 var(--fs-small) / 1 var(--display);
   white-space: nowrap;
   padding-right: 64px;

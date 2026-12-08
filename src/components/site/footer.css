@@ -12,7 +12,7 @@
   grid-template-columns: 1.4fr repeat(3, 1fr);
   gap: 32px;
 }
-.lp .foot h4 {
+.lp .foot h3 {
   margin: 0 0 var(--space-5);
   font: 500 13px/1 var(--ui);
   color: var(--fg-2);
@@ -56,6 +56,14 @@
   display: inline;
   padding: 0;
   font-size: inherit;
+  color: var(--fg-2);
+  text-decoration: underline;
+  text-decoration-color: var(--line-3);
+  text-underline-offset: 2px;
+  transition: text-decoration-color 0.2s;
+}
+.lp .foot-bottom a:hover {
+  text-decoration-color: var(--fg-2);
 }
 .lp .foot-bottom {
   display: flex;
