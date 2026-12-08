@@ -64,11 +64,13 @@
 }
 .lp .mailto a {
   color: var(--fg);
-  text-decoration: none;
+  text-decoration: underline;
+  text-decoration-color: var(--line-3);
+  text-underline-offset: 4px;
+  transition: text-decoration-color 0.2s;
 }
 .lp .mailto a:hover {
-  text-decoration: underline;
-  text-underline-offset: 4px;
+  text-decoration-color: var(--fg);
 }
 @media (max-width: 980px) {
   .lp .pilot-sec .wrap {

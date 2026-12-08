@@ -15,7 +15,7 @@ html.lenis body {
   --fg: oklch(94% 0.008 250);
   --fg-2: oklch(80% 0.014 252);
   --muted: oklch(64% 0.02 255);
-  --faint: oklch(48% 0.02 255);
+  --faint: oklch(58% 0.02 255);
   --accent: oklch(50% 0.27 270);
   --accent-hi: oklch(56% 0.27 270);
   --accent-ink: oklch(72% 0.16 270);

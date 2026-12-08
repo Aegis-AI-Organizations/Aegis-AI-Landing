@@ -407,7 +407,7 @@
   overflow-wrap: anywhere;
 }
 .lp .install-prompt {
-  color: var(--accent);
+  color: var(--accent-ink);
   margin-right: var(--space-3);
 }
 .lp .install-panel p {
@@ -598,7 +598,7 @@
 }
 .lp .crew-n {
   font: 500 var(--fs-label) / 1 var(--mono);
-  color: var(--accent);
+  color: var(--accent-ink);
 }
 .lp .crew p {
   color: var(--muted);

@@ -166,7 +166,7 @@ function Overview({ active }: { active: boolean }) {
     <>
       <div className="dv-h">
         <div>
-          <h5>{t("Vue d'ensemble")}</h5>
+          <h3>{t("Vue d'ensemble")}</h3>
           <p>{t("Votre niveau de risque · 30 derniers jours")}</p>
         </div>
         <span className="dbtn">
@@ -556,7 +556,7 @@ function Topology({ active }: { active: boolean }) {
     <>
       <div className="dv-h">
         <div>
-          <h5>{t("Votre infrastructure")}</h5>
+          <h3>{t("Votre infrastructure")}</h3>
           <p>{t("Copie isolée · 6 services")}</p>
         </div>
         <span className="dbtn">
@@ -652,7 +652,7 @@ function Pentest({ active }: { active: boolean }) {
     <>
       <div className="dv-h">
         <div>
-          <h5>{t("Tests en cours")}</h5>
+          <h3>{t("Tests en cours")}</h3>
           <p>{t("Démarrés il y a 12 min · sur la copie de staging")}</p>
         </div>
         <span className="dbtn">
@@ -773,7 +773,7 @@ function Findings({ active }: { active: boolean }) {
     <>
       <div className="dv-h">
         <div>
-          <h5>{t("Failles trouvées")}</h5>
+          <h3>{t("Failles trouvées")}</h3>
           <p>{t("3 ouvertes · 27 corrigées ce mois-ci")}</p>
         </div>
         <span className="dbtn">{t("Filtrer")}</span>
@@ -820,7 +820,7 @@ function Findings({ active }: { active: boolean }) {
         <div
           style={{ display: "flex", justifyContent: "space-between", gap: 8 }}
         >
-          <h6>{t("Base clients exposée")}</h6>
+          <h4>{t("Base clients exposée")}</h4>
           <span className="sev crit">{t("Critique")}</span>
         </div>
         <div className="dlabel">{t("Ce qu'un attaquant pourrait faire")}</div>
@@ -885,7 +885,7 @@ function Report({ active }: { active: boolean }) {
     <>
       <div className="dv-h">
         <div>
-          <h5>{t("Rapport mensuel")}</h5>
+          <h3>{t("Rapport mensuel")}</h3>
           <p>{t("Pour la direction · octobre 2026")}</p>
         </div>
         <span className="dbtn">
