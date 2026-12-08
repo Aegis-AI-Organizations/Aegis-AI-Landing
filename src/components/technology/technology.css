@@ -1,0 +1,781 @@
+/* Page Technologie : style de l'accueil, visuels propres. */
+/* Le texte d'en-tête à droite porte le message de la section : taille de chapeau, plus clair. */
+.lp.tech .head .side p {
+  font-size: var(--fs-lead);
+  line-height: 1.5;
+  color: var(--fg-2);
+  max-width: 40ch;
+}
+.lp.tech .head .side strong {
+  color: var(--fg);
+  font-weight: 500;
+}
+.lp .tech-hero {
+  padding: 156px 0 var(--space-6);
+}
+.lp .tech-hero-copy {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-5);
+  text-align: center;
+}
+.lp .tech-hero-copy .h1 {
+  max-width: 20ch;
+}
+.lp .tech-hero-copy .h1 .em {
+  color: var(--muted);
+}
+.lp .tech-hero-copy .lead {
+  max-width: 52ch;
+}
+
+/* La vie d'une session : un titre centré, puis une frise centrée qui se remplit. */
+.lp .session-block {
+  margin-top: calc(var(--space-9) + var(--space-5));
+  padding-top: var(--space-8);
+  border-top: 1px solid var(--line);
+}
+.lp .session-head {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-3);
+  text-align: center;
+  margin-bottom: var(--space-8);
+}
+.lp .session-title {
+  max-width: 30ch;
+  font: 500 clamp(22px, 2.2vw, 30px) / 1.25 var(--display);
+  letter-spacing: -0.015em;
+  color: var(--fg);
+}
+.lp .session {
+  list-style: none;
+  margin: 0 0 var(--space-6);
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  position: relative;
+}
+.lp .session::before,
+.lp .session::after {
+  content: "";
+  position: absolute;
+  left: calc(100% / 12);
+  right: calc(100% / 12);
+  top: 6px;
+  height: 1px;
+  background: var(--line-2);
+}
+.lp .session::after {
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 2.4s var(--out);
+}
+.lp .session.in::after {
+  transform: scaleX(1);
+}
+.lp .session li {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: var(--space-2);
+  justify-items: center;
+  text-align: center;
+  padding: 0 var(--space-2);
+}
+.lp .session-dot {
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: var(--bg);
+  border: 1px solid var(--line-2);
+  margin-bottom: var(--space-3);
+  position: relative;
+  z-index: 1;
+  transition:
+    background 0.4s,
+    border-color 0.4s;
+  transition-delay: calc(var(--i) * 0.4s);
+}
+.lp .session.in .session-dot {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+/* Le titre de chaque étape domine : numéro bleu, titre grand et blanc, détail discret. */
+.lp .session-n {
+  font: 500 var(--fs-label) / 1 var(--mono);
+  letter-spacing: 0.08em;
+  color: var(--accent-ink);
+}
+.lp .session b {
+  font: 600 clamp(22px, 2vw, 30px) / 1.15 var(--display);
+  letter-spacing: -0.02em;
+  color: var(--fg);
+  margin-bottom: var(--space-1);
+}
+.lp .session-detail {
+  font: 400 var(--fs-small) / 1.5 var(--ui);
+  color: var(--faint);
+  max-width: 18ch;
+}
+
+/* Terme technique : souligné en pointillés, définition dans une bulle. */
+.lp .term {
+  position: relative;
+  display: inline;
+}
+.lp .term-word {
+  display: inline;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  letter-spacing: inherit;
+  cursor: help;
+  text-decoration: underline dotted;
+  text-decoration-color: color-mix(in oklch, currentColor 55%, transparent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+}
+.lp .term-word:focus-visible {
+  outline: 2px solid var(--accent-ink);
+  outline-offset: 2px;
+  border-radius: 3px;
+}
+.lp .term-tip {
+  position: absolute;
+  z-index: 30;
+  left: 50%;
+  bottom: calc(100% + 10px);
+  width: max-content;
+  max-width: min(300px, calc(100vw - 24px));
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--line-2);
+  border-radius: 10px;
+  background: var(--bg-2);
+  box-shadow: 0 16px 40px -12px oklch(0% 0 0 / 0.6);
+  font: 400 var(--fs-small) / 1.5 var(--ui);
+  letter-spacing: 0;
+  text-transform: none;
+  text-align: left;
+  white-space: normal;
+  color: var(--fg-2);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    opacity 0.15s,
+    visibility 0.15s;
+}
+.lp .term.open .term-tip {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* L'anatomie d'un constat : l'extrait à gauche, les légendes à droite. */
+.lp .anatomy {
+  margin: 0;
+  display: grid;
+}
+/* Mêmes colonnes que l'en-tête (.head) : les légendes s'alignent sur « Chaque faille ». */
+.lp .anat-row {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  column-gap: var(--space-8);
+  align-items: start;
+  padding: var(--space-6) 0;
+}
+.lp .anat-left {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-5);
+  min-width: 0;
+}
+.lp .anat-row + .anat-row {
+  border-top: 1px dashed var(--line);
+}
+/* Un filet bleu devant chaque extrait, comme une citation de code dans un rapport. */
+.lp .anat-code {
+  flex: none;
+  max-width: 100%;
+  padding-left: var(--space-4);
+  border-left: 2px solid color-mix(in oklch, var(--accent) 70%, transparent);
+  display: grid;
+  gap: var(--space-1);
+  font: 400 14px / 1.7 var(--mono);
+  color: var(--fg-2);
+  overflow-wrap: anywhere;
+}
+.lp .anat-code .hl {
+  color: var(--fg);
+  font: 500 var(--fs-h3) / 1.3 var(--display);
+}
+.lp .anat-code .crit {
+  color: var(--danger-ink);
+}
+.lp .anat-code .warn {
+  color: var(--warn);
+}
+.lp .anat-code .del {
+  color: oklch(80% 0.07 25);
+}
+.lp .anat-code .add {
+  color: oklch(84% 0.09 142);
+}
+.lp .anat-code .ok {
+  color: var(--success-ink);
+}
+.lp .anat-note {
+  display: grid;
+  grid-template-columns: 28px 1fr;
+  gap: var(--space-1) 0;
+  align-items: baseline;
+}
+.lp .anat-note .h3 {
+  line-height: 1.3;
+}
+.lp .anat-n {
+  font: 500 var(--fs-label) / 1 var(--mono);
+  color: var(--accent-ink);
+}
+.lp .anat-note p {
+  grid-column: 2;
+  color: var(--muted);
+}
+.lp .anatomy figcaption {
+  margin-top: var(--space-3);
+}
+.lp .tech-link {
+  margin-top: var(--space-7);
+}
+.lp .tech-link a {
+  color: var(--fg);
+  text-decoration: none;
+}
+.lp .tech-link a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* L'architecture en couches. */
+.lp .layers {
+  margin: 0;
+  display: grid;
+}
+.lp .layers ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.lp .layers-zone {
+  margin: var(--space-4) 0 var(--space-2);
+}
+.lp .layer {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: var(--space-5);
+  align-items: baseline;
+  padding: var(--space-5) 0 var(--space-5) var(--space-5);
+  border-top: 1px solid var(--line);
+  position: relative;
+  transition: background 0.3s;
+}
+.lp .layer::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: var(--space-5);
+  bottom: var(--space-5);
+  width: 2px;
+  background: transparent;
+  transition: background 0.3s;
+}
+.lp .layer:hover::before {
+  background: var(--accent);
+}
+.lp .layer:hover {
+  background: oklch(94% 0.008 250 / 0.02);
+}
+.lp .layer-name {
+  display: grid;
+  gap: var(--space-1);
+}
+.lp .layer b {
+  font: 500 clamp(20px, 1.8vw, 26px) / 1.25 var(--display);
+  letter-spacing: -0.01em;
+}
+.lp .layer-tech {
+  font: 400 var(--fs-small) / 1.5 var(--mono);
+  color: var(--fg-2);
+}
+.lp .layer p {
+  margin: 0;
+  color: var(--muted);
+}
+.lp .layers-edge {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin: var(--space-6) 0 var(--space-4);
+  padding: var(--space-4) var(--space-5);
+  border-top: 1px solid var(--accent);
+  border-bottom: 1px solid var(--accent);
+  background: linear-gradient(
+    90deg,
+    color-mix(in oklch, var(--accent) 14%, transparent),
+    transparent
+  );
+}
+.lp .layers-edge-tech {
+  font: 400 var(--fs-small) / 1.5 var(--mono);
+  color: var(--fg-2);
+}
+
+/* Périmètre : deux colonnes, noms en grand. */
+.lp .scope {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-8);
+}
+.lp .scope-col {
+  display: grid;
+  gap: var(--space-4);
+  align-content: start;
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--line);
+}
+.lp .scope-col ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--space-5);
+}
+.lp .scope-col li {
+  display: grid;
+  gap: var(--space-1);
+}
+.lp .scope-col b {
+  font: 500 clamp(22px, 2.2vw, 30px) / 1.2 var(--display);
+  letter-spacing: -0.02em;
+}
+.lp .scope-col .scope-detail {
+  color: var(--muted);
+}
+.lp .scope-col.next b {
+  color: var(--muted);
+}
+
+/* Installation : onglets soulignés et une commande en grand. */
+.lp .install-tabs {
+  display: flex;
+  gap: var(--space-6);
+  border-bottom: 1px solid var(--line);
+}
+.lp .install-tabs button {
+  padding: var(--space-3) 0;
+  margin-bottom: -1px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: none;
+  color: var(--muted);
+  font: 500 var(--fs-body) / 1.2 var(--ui);
+  cursor: pointer;
+  transition:
+    color 0.25s,
+    border-color 0.25s;
+}
+.lp .install-tabs button:hover {
+  color: var(--fg);
+}
+.lp .install-tabs button.on {
+  color: var(--fg);
+  border-bottom-color: var(--accent);
+}
+.lp .install-panel {
+  display: grid;
+  gap: var(--space-4);
+  padding-top: var(--space-7);
+}
+.lp .install-cmd {
+  display: block;
+  font: 400 clamp(15px, 1.5vw, 20px) / 1.6 var(--mono);
+  color: var(--fg);
+  overflow-wrap: anywhere;
+}
+.lp .install-prompt {
+  color: var(--accent-ink);
+  margin-right: var(--space-3);
+}
+.lp .install-panel p {
+  color: var(--muted);
+}
+.lp .install-panel .install-token {
+  font-size: var(--fs-small);
+  color: var(--faint);
+}
+
+/* Masquage : avant / après, ligne par ligne, sur la grille de l'en-tête (.head). */
+.lp .mask {
+  margin: 0 0 var(--space-8);
+  display: grid;
+}
+.lp .mask-row {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  column-gap: var(--space-8);
+  position: relative;
+  padding: var(--space-5) 0;
+  border-top: 1px dashed var(--line);
+}
+.lp .mask-row.mask-head {
+  padding: 0 0 var(--space-4);
+  border-top: 0;
+}
+.lp .mask-cell {
+  display: grid;
+  gap: var(--space-1);
+  min-width: 0;
+}
+.lp .mask-k {
+  font: 500 var(--fs-label) / 1.4 var(--mono);
+  letter-spacing: 0.04em;
+  color: var(--faint);
+}
+.lp .mask-tag {
+  display: none;
+}
+.lp .mask-cell code {
+  font: 400 15px / 1.6 var(--mono);
+  color: var(--fg-2);
+  overflow-wrap: anywhere;
+}
+.lp .mask mark {
+  background: none;
+  padding: 0 2px;
+  border-radius: 4px;
+}
+.lp .mask-secret {
+  color: var(--danger-ink);
+  background: color-mix(
+    in oklch,
+    var(--danger-ink) 12%,
+    transparent
+  ) !important;
+}
+.lp .mask-out {
+  color: var(--success-ink);
+  background: color-mix(
+    in oklch,
+    var(--success-ink) 12%,
+    transparent
+  ) !important;
+}
+.lp .mask-same {
+  margin-left: var(--space-3);
+  font-size: var(--fs-label);
+  color: var(--faint);
+}
+/* Une flèche de longueur fixe dans la gouttière, à la hauteur de la valeur. */
+.lp .mask-val code {
+  display: block;
+}
+.lp .mask-arrow {
+  position: absolute;
+  /* rembourrage + nom de variable (12px × 1,4) + écart + demi-ligne de valeur (15px × 1,6 / 2) */
+  top: calc(var(--space-5) + 12px * 1.4 + var(--space-1) + 12px);
+  left: calc((100% - var(--space-8)) * 1.2 / 2.2 + var(--space-3));
+  width: calc(var(--space-8) - var(--space-3) * 2);
+  height: 1px;
+  background: linear-gradient(90deg, var(--line-2), var(--accent));
+}
+.lp .mask-arrow::after {
+  content: "";
+  position: absolute;
+  right: -1px;
+  top: -4px;
+  border: 4.5px solid transparent;
+  border-left: 7px solid var(--accent);
+  border-right: 0;
+}
+.lp .mask figcaption {
+  padding-top: var(--space-3);
+  border-top: 1px dashed var(--line);
+}
+/* Les deux listes partagent les mêmes lignes : chaque puce s'aligne avec sa voisine. */
+.lp .mask-lists {
+  grid-template-columns: 1.2fr 1fr;
+  grid-template-rows: repeat(4, auto);
+  column-gap: var(--space-8);
+  row-gap: 0;
+}
+.lp .mask-lists .flow-col {
+  grid-row: span 4;
+  display: grid;
+  grid-template-rows: subgrid;
+  gap: 0;
+}
+.lp .mask-lists .flow-col h3 {
+  margin-bottom: var(--space-4);
+}
+.lp .mask-lists ul {
+  display: contents;
+}
+/* Le texte des puces s'aligne sur le titre ; la puce est en retrait dans la marge. */
+.lp .mask-lists li {
+  display: block;
+  position: relative;
+  padding: 0 0 var(--space-2);
+  color: var(--muted);
+}
+.lp .mask-lists li::before {
+  content: "";
+  position: absolute;
+  left: calc(-1 * var(--space-4));
+  top: 0.7em;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--faint);
+}
+
+/* Un agent inoffensif : quatre faits. */
+.lp .harmless {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-6);
+}
+.lp .harmless li {
+  display: grid;
+  gap: var(--space-3);
+  align-content: start;
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--line);
+}
+.lp .harmless b {
+  font: 500 clamp(24px, 2.2vw, 32px) / 1.15 var(--mono);
+  letter-spacing: -0.02em;
+  color: var(--accent-ink);
+}
+.lp .harmless p {
+  font-size: var(--fs-small);
+  color: var(--muted);
+}
+
+/* Les attaques : trois rôles reliés. */
+.lp .crew {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-7);
+  position: relative;
+}
+.lp .crew li {
+  display: grid;
+  gap: var(--space-3);
+  align-content: start;
+  padding-top: var(--space-6);
+  border-top: 1px solid var(--accent);
+  position: relative;
+}
+.lp .crew li::before {
+  content: "";
+  position: absolute;
+  top: -5px;
+  left: 0;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+.lp .crew-n {
+  font: 500 var(--fs-label) / 1 var(--mono);
+  color: var(--accent-ink);
+}
+.lp .crew p {
+  color: var(--muted);
+}
+.lp .crew-target {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-4);
+  margin-top: var(--space-7);
+  font: 500 var(--fs-h3) / 1.4 var(--display);
+}
+
+@media (max-width: 980px) {
+  .lp .tech-hero {
+    padding-top: 128px;
+  }
+  .lp .session-block {
+    margin-top: var(--space-8);
+    padding-top: var(--space-7);
+  }
+  .lp .session-head {
+    margin-bottom: var(--space-6);
+  }
+  .lp .session li {
+    justify-items: start;
+    text-align: left;
+    padding: 0;
+  }
+  .lp .session {
+    grid-template-columns: 1fr;
+    gap: var(--space-5);
+    margin-top: 0;
+    margin-bottom: 0;
+    padding-left: var(--space-6);
+  }
+  .lp .session::before,
+  .lp .session::after {
+    left: 5px;
+    right: auto;
+    top: 6px;
+    bottom: 6px;
+    width: 1px;
+    height: auto;
+  }
+  .lp .session::after {
+    transform: scaleY(0);
+    transform-origin: top;
+  }
+  .lp .session.in::after {
+    transform: scaleY(1);
+  }
+  /* Sur mobile, le trait relie chaque point au suivant, sans dépasser. */
+  .lp .session::before,
+  .lp .session::after {
+    display: none;
+  }
+  .lp .session li:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    left: calc(-1 * var(--space-6) + 6px);
+    /* centre du point, aligné sur le titre */
+    top: calc(12px + var(--space-2) + 13px);
+    width: 1px;
+    height: calc(100% + var(--space-5));
+    background: var(--line-2);
+    transition: background 0.4s;
+    transition-delay: calc(var(--i) * 0.4s);
+  }
+  .lp .session.in li:not(:last-child)::after {
+    background: var(--accent);
+  }
+  .lp .session-dot {
+    position: absolute;
+    left: calc(-1 * var(--space-6));
+    /* numéro (12px) + écart + moitié du titre, moins la moitié du point */
+    top: calc(12px + var(--space-2) + 13px - 6.5px);
+    margin: 0;
+  }
+  .lp .anat-row {
+    grid-template-columns: 1fr;
+    gap: var(--space-4);
+  }
+  .lp .anat-code {
+    max-width: none;
+  }
+  .lp .layer {
+    grid-template-columns: 1fr;
+    gap: var(--space-2);
+  }
+  .lp .layers-edge {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .lp .mask-row {
+    grid-template-columns: 1fr;
+    row-gap: var(--space-3);
+  }
+  .lp .mask-row.mask-head {
+    display: none;
+  }
+  .lp .mask-row {
+    row-gap: var(--space-2);
+  }
+  .lp .mask-cell.sent .mask-k {
+    display: none;
+  }
+  .lp .mask-cell {
+    grid-template-columns: 1fr;
+  }
+  .lp .mask-tag {
+    display: block;
+    font: 500 var(--fs-label) / 1.4 var(--ui);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--faint);
+    margin-top: var(--space-2);
+  }
+  .lp .mask-tag.acc {
+    color: var(--accent-ink);
+  }
+  .lp .mask-cell code {
+    font-size: 13px;
+  }
+  .lp .mask-arrow {
+    display: none;
+  }
+  .lp .mask-lists {
+    grid-template-columns: 1fr;
+    grid-template-rows: none;
+    row-gap: var(--space-6);
+  }
+  .lp .mask-lists .flow-col {
+    grid-row: auto;
+    grid-template-rows: none;
+  }
+  .lp .mask-lists li {
+    padding-left: var(--space-4);
+  }
+  .lp .mask-lists li::before {
+    left: 2px;
+  }
+  .lp .harmless {
+    grid-template-columns: 1fr 1fr;
+  }
+  .lp .crew {
+    grid-template-columns: 1fr;
+    gap: var(--space-6);
+  }
+  .lp .crew-target {
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+  .lp .scope {
+    grid-template-columns: 1fr;
+    gap: var(--space-6);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lp *,
+  .lp *::before,
+  .lp *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+  }
+  .lp .split .w,
+  .lp .fade {
+    opacity: 1;
+    filter: none;
+    transform: none;
+  }
+}
+
+@media (max-width: 560px) {
+  .lp .harmless {
+    grid-template-columns: 1fr;
+  }
+}

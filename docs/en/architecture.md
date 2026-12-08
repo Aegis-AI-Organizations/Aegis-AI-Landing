@@ -1,46 +1,45 @@
-# 🌍 Landing Page Architecture: Marketing & Trust Center
+# Public website architecture
 
-The **Aegis AI Landing Page** is the public face of the platform. Built with **Next.js** and optimized for **Static Site Generation (SSG)**, it serves as the "Trust Center" for the enterprise security market.
+The public website presents Aegis AI, its technology, pricing, team and journal.
+It also receives pilot, beta and UX-test applications. It is not the authenticated
+Dashboard and does not run scans.
 
----
+## Stack and rendering
 
-## 🏗️ Core Design Principles
+- Next.js 16 App Router, React 19 and TypeScript.
+- Shared CSS design tokens, Space Grotesk/Inter typography and Lucide icons.
+- GSAP and Lenis for selected motion and scrolling interactions.
+- Payload CMS 3 with SQLite and Lexical for journal content and administration.
 
-The Landing Page is designed for **performance**, **surface reduction**, and **discoverability**:
+This is **not a static-only site**: CMS, application processing and attribution
+require server-side behavior. Rendering and cache behavior depend on the route.
+Performance must be measured; the framework alone guarantees neither a specific
+loading time nor search ranking.
 
-1. **Strategic Isolation**: The site is completely decoupled from the application domain (`app.aegis.ai`), providing physical separation between public traffic and the private orchestrator core.
-2. **Docs-as-Code Interface**: Serves as the primary public entry point for our technical documentation, pulling content dynamically from across the microservice ecosystem.
-3. **Extreme Performance**: Using **Static Site Generation (SSG)** to ensure sub-second Time-To-Interactive (TTI) and maximum SEO ranking.
+## Public routes and integrations
 
----
+Public content is available in French and English under `/fr` and `/en`.
+The shared navigation links to:
 
-## 🔐 Security & Surface Reduction
+- the Dashboard at `https://app.aegis-ai.fr`;
+- the documentation homepage at `https://docs.aegis-ai.fr/` or `/fr/`;
+- the separately labelled API reference within the documentation.
 
-Aegis implements a "Minimal Surface" strategy for all public-facing components:
+The documentation domain and root-path configuration are prepared for publication.
+Validate GitHub Pages DNS and HTTPS before releasing these links. Docusaurus,
+not the landing, imports the service repositories' documentation at build time.
 
-- **Zero Database Reliance**: The Landing site contains **no** runtime connections to the Aegis production databases or Kubernetes core. All data is pre-fetched at build time.
-- **Physical Domain Separation**: Hosted on `www.aegis.ai`, with no shared session state or cookies with the Dashboard.
-- **DDoS Immunity**: Leveraging globally distributed CDN Edge nodes to absorb high-intensity traffic without impacting the private analyst portal.
+## Data and trust boundaries
 
----
+The landing has its own CMS data and uploads. Application forms validate input
+and process personal data; attribution records visits/clicks and may link UTM
+parameters to applications. Check the privacy page and deployed email/storage
+configuration for actual recipients, retention and transfers.
 
-## 🛰️ Technical Stack
+Keep CMS credentials, email settings and the Payload secret outside Git. Protect
+CMS administration, maintain backups and apply the actual host's access controls.
+Domain separation is not physical isolation; a CDN or Cloudflare Tunnel does not
+make the site immune to DDoS or application vulnerabilities.
 
-| Component | Technology        | Version |
-| --------- | ----------------- | ------- |
-| Framework | **Next.js** (SSG) | 14.x    |
-| Styling   | **Tailwind CSS**  | 3.x     |
-| Animation | **Framer Motion** | 10.x    |
-| Hosting   | **Edge CDN**      | —       |
-
----
-
-## 🌊 Logic Flow: Entry Point
-
-1. **Conversion**: High-fidelity marketing copy and interactive demos funnel traffic toward the private portal login.
-2. **Documentation**: Transparently exposes the platform's security architecture via the `/docs` path.
-3. **Compliance**: Dedicated sections for SOC2/ISO audit transparency and uptime reporting.
-
----
-
-_Aegis AI Marketing & Trust Engineering — 2026_
+No SOC 2 or ISO certification is claimed by this page. Legal and privacy content
+requires verification against the real operating setup.

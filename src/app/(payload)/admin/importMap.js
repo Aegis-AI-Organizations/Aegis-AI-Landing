@@ -36,6 +36,7 @@ import { Sidebar as Sidebar_0fbb7f7c0d232060ed85daf205dbac71 } from "../../../..
 import { Icon as Icon_c35616ee775c5f52e841ac496254c19f } from "../../../../src/components/cms/Brand";
 import { Brand as Brand_c35616ee775c5f52e841ac496254c19f } from "../../../../src/components/cms/Brand";
 import { LoginIntro as LoginIntro_c35616ee775c5f52e841ac496254c19f } from "../../../../src/components/cms/Brand";
+import { AttributionDashboard as AttributionDashboard_66a835b909ba0d4b4d7a13a56d25bed6 } from "../../../../src/components/cms/AttributionDashboard";
 import { MediaView as MediaView_2526ce28f7b79a71c0570756ec40692b } from "../../../../src/components/cms/MediaView";
 import { EditorialHome as EditorialHome_9e7d841ae0cb41096e686473195cbd31 } from "../../../../src/components/cms/EditorialHome";
 import { CollectionCards as CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1 } from "@payloadcms/next/rsc";
@@ -116,6 +117,8 @@ export const importMap = {
   "/src/components/cms/Brand#Brand": Brand_c35616ee775c5f52e841ac496254c19f,
   "/src/components/cms/Brand#LoginIntro":
     LoginIntro_c35616ee775c5f52e841ac496254c19f,
+  "/src/components/cms/AttributionDashboard#AttributionDashboard":
+    AttributionDashboard_66a835b909ba0d4b4d7a13a56d25bed6,
   "/src/components/cms/MediaView#MediaView":
     MediaView_2526ce28f7b79a71c0570756ec40692b,
   "/src/components/cms/EditorialHome#EditorialHome":

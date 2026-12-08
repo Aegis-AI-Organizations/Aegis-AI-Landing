@@ -1,0 +1,208 @@
+/* Histoire épinglée */
+.lp .story {
+  height: 270vh;
+  position: relative;
+  /* Le texte épinglé est centré (320px de haut) : on remonte la section pour garder l'écart commun. */
+  margin-top: calc(var(--sec-pad) + 144px - 50vh);
+}
+/* Cible du lien « Fonctionnement » : là où le contenu épinglé commence vraiment. */
+.lp .story-anchor {
+  position: absolute;
+  top: calc(50vh - 120px);
+  left: 0;
+  width: 1px;
+  height: 1px;
+  pointer-events: none;
+}
+.lp .story-pin {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  display: grid;
+  grid-template-columns: 420px 1fr;
+  gap: 56px;
+  align-items: center;
+}
+.lp .story-visual {
+  position: relative;
+  height: min(560px, 100svh);
+  min-width: 0;
+}
+.lp .story .scene {
+  height: 100%;
+}
+.lp .caps {
+  position: relative;
+  height: 320px;
+}
+.lp .cap {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  align-content: start;
+  gap: 18px;
+  opacity: 0;
+  transform: translateY(16px);
+  filter: blur(6px);
+  transition:
+    opacity 0.6s var(--out),
+    transform 0.7s var(--out),
+    filter 0.6s var(--out);
+  pointer-events: none;
+}
+.lp .cap.on {
+  opacity: 1;
+  transform: none;
+  filter: none;
+  pointer-events: auto;
+}
+.lp .cap p {
+  color: var(--muted);
+  max-width: 40ch;
+  font-size: 16px;
+}
+.lp .prog {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 28px;
+}
+.lp .prog i {
+  height: 3px;
+  width: 36px;
+  border-radius: 2px;
+  background: var(--surface-2);
+  overflow: hidden;
+  position: relative;
+}
+.lp .prog i b {
+  position: absolute;
+  inset: 0;
+  background: var(--fg);
+  transform-origin: left;
+  transform: scaleX(0);
+}
+.lp .ov {
+  position: absolute;
+  z-index: 3;
+  opacity: 0;
+  transform: translateY(10px) scale(0.98);
+  transition:
+    opacity 0.5s var(--out),
+    transform 0.6s var(--spring);
+  pointer-events: none;
+}
+.lp .ov.on {
+  opacity: 1;
+  transform: none;
+}
+.lp .card {
+  background: oklch(11% 0.028 257 / 0.92);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-radius: 16px;
+  padding: 16px 18px;
+  box-shadow: 0 24px 60px -16px oklch(0% 0 0 / 0.8);
+  display: grid;
+  gap: 6px;
+  width: 280px;
+}
+.lp .card b {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 500;
+}
+.lp .card span {
+  font-size: 13px;
+  color: var(--muted);
+}
+.lp .story .card {
+  height: max-content;
+  align-content: start;
+  bottom: auto;
+}
+.lp .story .callout {
+  right: 0;
+  top: calc(50% - 150px);
+}
+.lp .story .prcard {
+  right: 0;
+  top: calc(50% + 30px);
+}
+.lp .story .prodok {
+  left: 50%;
+  top: min(calc(50% + 200px), calc(100% - 44px));
+  bottom: auto;
+  translate: -50% 0;
+  white-space: nowrap;
+}
+/* Mouvement réduit : rien n'est épinglé, les trois étapes se lisent à la suite à côté du prisme. */
+@media (prefers-reduced-motion: reduce) {
+  .lp .story {
+    height: auto;
+    margin-top: 0;
+  }
+  .lp .story-anchor {
+    top: 0;
+  }
+  .lp .story-pin {
+    position: relative;
+    height: auto;
+    padding-block: var(--sec-pad);
+  }
+  .lp .story-visual {
+    height: 560px;
+  }
+  .lp .caps {
+    height: auto;
+    display: grid;
+    gap: var(--space-7);
+  }
+  .lp .cap {
+    position: relative;
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+  .lp .prog {
+    display: none;
+  }
+}
+@media (max-width: 980px) {
+  .lp .story {
+    height: auto;
+    margin-top: 0;
+  }
+  .lp .story-anchor {
+    top: 0;
+  }
+  .lp .story-pin {
+    position: relative;
+    height: auto;
+    grid-template-columns: 1fr;
+    padding: var(--sec-pad) max(20px, 4vw);
+    gap: 24px;
+  }
+  .lp .story-visual {
+    height: 460px;
+  }
+  .lp .caps {
+    height: auto;
+    display: grid;
+    gap: 44px;
+  }
+  .lp .cap {
+    position: relative;
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+  .lp .prog {
+    display: none;
+  }
+  .lp .story .callout,
+  .lp .story .prcard {
+    right: 8px;
+    width: 220px;
+  }
+}

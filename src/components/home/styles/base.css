@@ -1,0 +1,412 @@
+/* Landing Aegis (charte v1.0). Tout est scopé sous .lp pour ne pas toucher aux pages Tarifs et Journal. */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lp {
+  --bg: oklch(7% 0.025 255);
+  --bg-2: oklch(10% 0.027 256);
+  --surface: oklch(13% 0.03 258);
+  --surface-2: oklch(16.5% 0.03 258);
+  --fg: oklch(94% 0.008 250);
+  --fg-2: oklch(80% 0.014 252);
+  --muted: oklch(64% 0.02 255);
+  --faint: oklch(58% 0.02 255);
+  --accent: oklch(50% 0.27 270);
+  --accent-hi: oklch(56% 0.27 270);
+  --accent-ink: oklch(72% 0.16 270);
+  --success: oklch(58% 0.15 142);
+  --success-ink: oklch(76% 0.13 142);
+  --warn: oklch(72% 0.17 65);
+  --danger: oklch(58% 0.18 25);
+  --danger-ink: oklch(72% 0.14 25);
+  --line: oklch(94% 0.008 250 / 0.07);
+  --line-2: oklch(94% 0.008 250 / 0.12);
+  --line-3: oklch(94% 0.008 250 / 0.2);
+  --display: var(--font-space-grotesk), system-ui, sans-serif;
+  --ui: var(--font-inter), system-ui, sans-serif;
+  --mono: var(--font-jetbrains-mono), ui-monospace, Menlo, monospace;
+  --out: cubic-bezier(0.16, 1, 0.3, 1);
+  --snap: cubic-bezier(0.2, 0, 0, 1);
+  --spring: cubic-bezier(0.34, 1.4, 0.64, 1);
+  /* Échelle typographique : chaque taille de texte de la landing part d'ici. */
+  --fs-display: clamp(44px, 6.4vw, 88px);
+  --fs-h1: clamp(36px, 3.8vw, 52px);
+  --fs-h2: clamp(30px, 3.4vw, 48px);
+  --fs-h3: clamp(18px, 1.4vw, 20px);
+  --fs-lead: clamp(17px, 1.3vw, 19px);
+  --fs-body: 15.5px;
+  --fs-small: 14px;
+  --fs-label: 12px;
+  /* Espacements sur une grille de 4px. */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-9: 80px;
+  --space-10: 96px;
+  --space-11: 120px;
+  --space-12: 160px;
+  /* Rythme vertical : chaque section non épinglée a --sec-pad en haut et en bas, soit 128px entre deux contenus. */
+  --sec-pad: var(--space-8);
+  background: var(--bg);
+  color: var(--fg);
+  font: 400 var(--fs-body) / 1.6 var(--ui);
+  letter-spacing: -0.006em;
+  overflow-x: clip;
+  min-height: 100vh;
+  color-scheme: dark;
+}
+.lp *,
+.lp *::before,
+.lp *::after {
+  box-sizing: border-box;
+}
+.lp h1,
+.lp h2,
+.lp h3,
+.lp h4 {
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 500;
+  text-wrap: balance;
+}
+.lp p {
+  margin: 0;
+  text-wrap: pretty;
+}
+.lp ::selection {
+  background: var(--accent);
+  color: #fff;
+}
+.lp :focus-visible {
+  outline: 2px solid var(--accent-ink);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+.lp .wrap {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding-inline: max(20px, 4vw);
+}
+.lp .mono {
+  font-family: var(--mono);
+  letter-spacing: 0;
+}
+
+/* Typographie */
+.lp .display {
+  font-size: var(--fs-display);
+  line-height: 1.02;
+  letter-spacing: -0.04em;
+}
+.lp .h1 {
+  font-size: var(--fs-h1);
+  line-height: 1.06;
+  letter-spacing: -0.032em;
+}
+.lp .h2 {
+  font-size: var(--fs-h2);
+  line-height: 1.1;
+  letter-spacing: -0.026em;
+}
+.lp .h3 {
+  font-size: var(--fs-h3);
+  line-height: 1.35;
+  letter-spacing: -0.014em;
+}
+.lp .lead {
+  font-size: var(--fs-lead);
+  line-height: 1.65;
+  color: var(--muted);
+  max-width: 54ch;
+}
+.lp .two-tone em {
+  font-style: normal;
+  color: var(--faint);
+}
+.lp .label {
+  font: 500 var(--fs-label) / 1.4 var(--ui);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.lp .label.acc {
+  color: var(--accent-ink);
+}
+.lp .small {
+  font-size: var(--fs-small);
+  color: var(--muted);
+}
+.lp .src {
+  font: 400 11px/1.4 var(--mono);
+  color: var(--faint);
+}
+
+/* Boutons */
+.lp .btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 44px;
+  padding: 0 18px;
+  border-radius: 11px;
+  font: 500 14.5px/1 var(--ui);
+  letter-spacing: -0.01em;
+  border: 1px solid transparent;
+  cursor: pointer;
+  white-space: nowrap;
+  text-decoration: none;
+  transition:
+    background 0.2s var(--snap),
+    border-color 0.2s,
+    transform 0.2s var(--snap),
+    color 0.2s;
+}
+.lp .btn:active {
+  transform: scale(0.97);
+}
+.lp .btn.sm {
+  height: 34px;
+  padding: 0 13px;
+  font-size: 13.5px;
+  border-radius: 9px;
+}
+.lp .btn.primary {
+  background: var(--accent);
+  color: #fff;
+  box-shadow:
+    inset 0 1px 0 oklch(100% 0 0 / 0.18),
+    0 1px 2px oklch(0% 0 0 / 0.4);
+}
+.lp .btn.primary:hover {
+  background: var(--accent-hi);
+}
+.lp .btn.ghost {
+  color: var(--fg-2);
+  background: oklch(94% 0.008 250 / 0.04);
+  border-color: var(--line-2);
+}
+.lp .btn.ghost:hover {
+  color: var(--fg);
+  background: oklch(94% 0.008 250 / 0.08);
+}
+.lp .btn.plain {
+  color: var(--muted);
+  padding: 0 8px;
+}
+.lp .btn.plain:hover {
+  color: var(--fg);
+}
+.lp .btn .arr {
+  transition: transform 0.25s var(--snap);
+}
+.lp .btn:hover .arr {
+  transform: translateX(3px);
+}
+
+/* Légendes de l'histoire : texte simple, sans pastille */
+.lp .cap > .chip,
+.lp .cap > .sev {
+  height: auto;
+  padding: 0;
+  border-radius: 0;
+  background: none;
+  font: 500 var(--fs-small) / 1.4 var(--ui);
+  color: var(--muted);
+}
+.lp .cap > .sev.ok {
+  color: var(--success-ink);
+}
+
+/* Petits éléments */
+.lp .chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 26px;
+  padding: 0 10px;
+  border-radius: 999px;
+  background: oklch(94% 0.008 250 / 0.06);
+  font: 500 12px/1 var(--ui);
+  color: var(--fg-2);
+  width: max-content;
+}
+.lp .sev {
+  display: inline-flex;
+  align-items: center;
+  height: 22px;
+  padding: 0 8px;
+  border-radius: 6px;
+  font: 500 11px/1 var(--ui);
+  letter-spacing: 0.02em;
+  width: max-content;
+}
+.lp .sev.crit {
+  color: var(--danger-ink);
+  background: oklch(58% 0.18 25 / 0.14);
+}
+.lp .sev.high {
+  color: var(--warn);
+  background: oklch(72% 0.17 65 / 0.12);
+}
+.lp .sev.ok {
+  color: var(--success-ink);
+  background: oklch(58% 0.15 142 / 0.14);
+}
+.lp .dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--success);
+  flex: none;
+  display: inline-block;
+}
+.lp .dot.live {
+  animation: lp-live 2s var(--out) infinite;
+}
+@keyframes lp-live {
+  0% {
+    box-shadow: 0 0 0 0 oklch(58% 0.15 142 / 0.5);
+  }
+  80%,
+  100% {
+    box-shadow: 0 0 0 7px oklch(58% 0.15 142 / 0);
+  }
+}
+.lp .surface {
+  background: var(--bg-2);
+  border-radius: 20px;
+  box-shadow: inset 0 1px 0 oklch(100% 0 0 / 0.04);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Spotlight au survol */
+.lp .spot::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.4s;
+  background: radial-gradient(
+    480px circle at var(--x, 50%) var(--y, 50%),
+    oklch(94% 0.008 250 / 0.05),
+    transparent 45%
+  );
+}
+.lp .spot:hover::before {
+  opacity: 1;
+}
+.lp .spot > * {
+  position: relative;
+}
+
+/* Révélations */
+.lp .split .w {
+  display: inline-block;
+  opacity: 0;
+  filter: blur(8px);
+  transform: translateY(0.32em);
+  transition:
+    opacity 0.9s var(--out),
+    filter 0.9s var(--out),
+    transform 0.9s var(--out);
+  transition-delay: calc(var(--i) * 45ms);
+}
+.lp .split.in .w {
+  opacity: 1;
+  filter: none;
+  transform: none;
+}
+.lp .fade {
+  opacity: 0;
+  transform: translateY(16px);
+  transition:
+    opacity 1s var(--out),
+    transform 1s var(--out);
+  transition-delay: var(--d, 0s);
+}
+.lp .fade.quick {
+  transform: translateY(10px);
+  transition-duration: 0.5s;
+}
+.lp .fade.in {
+  opacity: 1;
+  transform: none;
+}
+.lp .sc .w {
+  color: oklch(30% 0.02 255);
+  transition: color 0.35s linear;
+}
+.lp .sc .w.lit {
+  color: var(--fg);
+}
+.lp .sc .em .w.lit {
+  color: var(--faint);
+}
+.lp .sc .hl .w.lit {
+  color: var(--accent-ink);
+}
+
+/* Sections */
+.lp .sec {
+  padding: var(--sec-pad) 0;
+  position: relative;
+}
+.lp .head {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: var(--space-8);
+  align-items: end;
+  margin-bottom: var(--space-8);
+}
+.lp .head .side {
+  display: grid;
+  gap: 14px;
+  justify-items: start;
+}
+.lp .head .side p {
+  color: var(--muted);
+  max-width: 44ch;
+}
+@media (max-width: 860px) {
+  /* Sur mobile, 96px entre deux contenus suffisent ; un filet très léger marque le passage d'une section à l'autre. */
+  .lp {
+    --sec-pad: var(--space-7);
+  }
+  .lp :is(.sec, .story, .tour) {
+    position: relative;
+  }
+  .lp :is(.sec, .story, .tour):not(:first-child)::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: max(20px, 4vw);
+    right: max(20px, 4vw);
+    height: 1px;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      var(--line-2) 18%,
+      var(--line-2) 82%,
+      transparent
+    );
+    pointer-events: none;
+  }
+  .lp .head {
+    grid-template-columns: 1fr;
+    gap: var(--space-4);
+    margin-bottom: var(--space-7);
+  }
+}

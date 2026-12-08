@@ -1,0 +1,114 @@
+/* Header */
+.lp .hdr {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 50;
+  border-bottom: 1px solid transparent;
+  transition:
+    background 0.3s,
+    border-color 0.3s;
+}
+.lp .hdr.scrolled {
+  background: oklch(7% 0.025 255 / 0.72);
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  border-color: var(--line);
+}
+.lp .hdr .wrap {
+  height: 68px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+.lp .brand {
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font: 700 14px/1 var(--display);
+  letter-spacing: 0.07em;
+  color: var(--fg);
+  text-decoration: none;
+}
+.lp .links {
+  display: flex;
+  gap: 2px;
+  margin-right: auto;
+}
+.lp .links a {
+  white-space: nowrap;
+  font-size: 14px;
+  color: var(--muted);
+  padding: 8px 10px;
+  border-radius: 8px;
+  text-decoration: none;
+  transition: color 0.15s;
+}
+.lp .links a:hover,
+.lp .links a[aria-current="page"] {
+  color: var(--fg);
+}
+.lp .hdr-cta {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.lp .lang {
+  display: flex;
+  gap: 2px;
+  font: 500 12px var(--ui);
+}
+.lp .lang a {
+  padding: 6px 7px;
+  border-radius: 6px;
+  color: var(--faint);
+  text-decoration: none;
+}
+.lp .lang a[aria-current="page"] {
+  color: var(--fg);
+}
+.lp .menu-btn {
+  display: none;
+  background: none;
+  border: 0;
+  color: var(--fg);
+  padding: 8px;
+}
+/* La navigation complète (libellés français, les plus longs) ne tient plus sur une
+   ligne sous ~1080px : on passe au menu. */
+@media (max-width: 1080px) {
+  .lp .links {
+    position: fixed;
+    inset: 68px 0 auto;
+    flex-direction: column;
+    padding: 16px max(20px, 4vw) 24px;
+    background: oklch(7% 0.025 255 / 0.96);
+    backdrop-filter: blur(18px);
+    border-bottom: 1px solid var(--line);
+    transform: translateY(-8px);
+    opacity: 0;
+    pointer-events: none;
+    transition:
+      opacity 0.25s,
+      transform 0.3s var(--out);
+  }
+  .lp .links.open {
+    opacity: 1;
+    transform: none;
+    pointer-events: auto;
+  }
+  .lp .links a {
+    font-size: 16px;
+    padding: 12px 0;
+  }
+  .lp .hdr .wrap {
+    justify-content: space-between;
+  }
+  .lp .menu-btn {
+    display: grid;
+  }
+  .lp .hdr-cta .plain,
+  .lp .hdr-cta .lang {
+    display: none;
+  }
+}

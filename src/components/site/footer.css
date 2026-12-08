@@ -1,0 +1,84 @@
+/* Pied de page */
+.lp .foot {
+  display: block;
+  margin: 0;
+  padding: var(--space-8) 0 var(--space-7);
+  border-top: 1px solid var(--line);
+  color: inherit;
+  font-size: inherit;
+}
+.lp .foot-grid {
+  display: grid;
+  grid-template-columns: 1.4fr repeat(3, 1fr);
+  gap: 32px;
+}
+.lp .foot h3 {
+  margin: 0 0 var(--space-5);
+  font: 500 13px/1 var(--ui);
+  color: var(--fg-2);
+}
+.lp .foot a {
+  display: block;
+  font-size: 14px;
+  color: var(--muted);
+  padding: 7px 0;
+  text-decoration: none;
+  transition: color 0.15s;
+}
+.lp .foot .brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: 0;
+  font-size: 14px;
+  color: var(--fg);
+}
+.lp .foot-brand {
+  display: grid;
+  gap: var(--space-5);
+  align-content: start;
+}
+/* Réseaux : icônes seules, discrètes, à côté de la marque. */
+.lp .foot-social {
+  display: flex;
+  gap: var(--space-4);
+}
+.lp .foot .foot-social a {
+  display: inline-grid;
+  padding: 0;
+  color: var(--muted);
+}
+.lp .foot a:hover {
+  color: var(--fg);
+}
+/* Liens légaux dans la ligne du bas : en ligne, même police que le reste de la ligne. */
+.lp .foot-bottom a {
+  display: inline;
+  padding: 0;
+  font-size: inherit;
+  color: var(--fg-2);
+  text-decoration: underline;
+  text-decoration-color: var(--line-3);
+  text-underline-offset: 2px;
+  transition: text-decoration-color 0.2s;
+}
+.lp .foot-bottom a:hover {
+  text-decoration-color: var(--fg-2);
+}
+.lp .foot-bottom {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-top: var(--space-8);
+}
+@media (max-width: 860px) {
+  .lp .foot {
+    padding-top: var(--space-7);
+  }
+}
+@media (max-width: 760px) {
+  .lp .foot-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}

@@ -1,11 +1,13 @@
+import { fileURLToPath } from "node:url";
 import { defineConfig } from "vitest/config";
 
 export default defineConfig({
   resolve: {
     alias: {
-      "@": new URL("./src", import.meta.url).pathname,
-      "@payload-config": new URL("./src/payload.config.ts", import.meta.url)
-        .pathname,
+      "@": fileURLToPath(new URL("./src", import.meta.url)),
+      "@payload-config": fileURLToPath(
+        new URL("./src/payload.config.ts", import.meta.url),
+      ),
     },
   },
   test: {

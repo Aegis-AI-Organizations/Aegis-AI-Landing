@@ -1,46 +1,46 @@
-# 🌍 Architecture de la Landing Page : Marketing et Centre de Confiance
+# Architecture du site public
 
-La **Landing Page Aegis AI** est le visage public de la plateforme. Construite avec **Next.js** et optimisée pour la **Génération de Sites Statiques (SSG)**, elle sert de "Centre de Confiance" pour le marché de la cybersécurité des entreprises.
+Le site public présente Aegis AI, sa technologie, ses tarifs, son équipe et son
+journal. Il recueille également les candidatures pilote, bêta et tests UX.
+Il n'est pas le Dashboard authentifié et ne lance pas de scans.
 
----
+## Stack et rendu
 
-## 🏗️ Principes de Conception de Base
+- Next.js 16 App Router, React 19 et TypeScript.
+- Tokens CSS partagés, typographies Space Grotesk/Inter et icônes Lucide.
+- GSAP et Lenis pour certaines animations et interactions de défilement.
+- Payload CMS 3 avec SQLite et Lexical pour le journal et son administration.
 
-La Landing Page est conçue pour la **performance**, la **réduction de la surface d'attaque** et la **découvrabilité** :
+Ce n'est **pas un site uniquement statique** : CMS, traitement des candidatures
+et attribution nécessitent un comportement serveur. Rendu et cache dépendent de
+la route. Les performances se mesurent ; le framework ne garantit ni un temps de
+chargement précis, ni un classement dans les moteurs.
 
-1. **Isolation Stratégique** : Le site est complètement découplé du domaine applicatif (`app.aegis.ai`), offrant une séparation physique entre le trafic public et le cœur de l'orchestrateur privé.
-2. **Interface Docs-as-Code** : Sert de point d'entrée public principal pour notre documentation technique, extrayant dynamiquement le contenu de l'ensemble de l'écosystème de microservices.
-3. **Performance Extrême** : Utilisation de la **Génération de Sites Statiques (SSG)** pour garantir un Time-To-Interactive (TTI) inférieur à la seconde et un classement SEO maximal.
+## Routes publiques et intégrations
 
----
+Le contenu public existe en français et anglais sous `/fr` et `/en`.
+La navigation partagée mène vers :
 
-## 🔐 Sécurité et Réduction de la Surface
+- le Dashboard à `https://app.aegis-ai.fr` ;
+- l'accueil documentaire à `https://docs.aegis-ai.fr/` ou `/fr/` ;
+- la référence API, identifiée séparément, dans la documentation.
 
-Aegis met en œuvre une stratégie "Surface Minimale" pour tous les composants exposés au public :
+Le domaine documentaire et sa configuration à la racine sont préparés pour la
+publication. Validez DNS et HTTPS dans GitHub Pages avant de publier ces liens.
+C'est Docusaurus, pas la landing, qui importe les documentations des services au build.
 
-- **Zéro Dépendance à la Base de Données** : Le site Landing ne contient **aucune** connexion d'exécution aux bases de données de production Aegis ou au cœur Kubernetes. Toutes les données sont pré-extraites au moment du build.
-- **Séparation Physique du Domaine** : Hébergé sur `www.aegis.ai`, sans état de session ni cookies partagés avec le Dashboard.
-- **Immunité DDoS** : Exploitation des nœuds Edge CDN distribués mondialement pour absorber le trafic à haute intensité sans impacter le portail analyste privé.
+## Données et frontières de confiance
 
----
+La landing possède ses propres données CMS et uploads. Les formulaires valident
+les entrées et traitent des données personnelles ; l'attribution enregistre
+visites/clics et peut relier des paramètres UTM aux candidatures. Consultez la page
+de confidentialité et la configuration email/stockage déployée pour connaître
+destinataires, conservation et transferts réels.
 
-## 🛰️ Pile Technique
+Gardez identifiants CMS, paramètres email et secret Payload hors de Git. Protégez
+l'administration, maintenez les sauvegardes et appliquez les contrôles d'accès de
+l'hébergement réel. Un domaine distinct n'est pas une isolation physique ; un CDN
+ou un tunnel Cloudflare ne rend pas le site immunisé aux DDoS ou aux failles applicatives.
 
-| Composant   | Technologie           | Version |
-| ----------- | --------------------- | ------- |
-| Framework   | **Next.js** (SSG)     | 14.x    |
-| Style       | **Tailwind CSS**      | 3.x     |
-| Animation   | **Framer Motion**     | 10.x    |
-| Hébergement | **Optimisé CDN Edge** | —       |
-
----
-
-## 🌊 Flux Logique : Point d'Entrée
-
-1. **Conversion** : Des copies marketing haute fidélité et des démos interactives dirigent le trafic vers la connexion au portail privé.
-2. **Documentation** : Expose de manière transparente l'architecture de sécurité de la plateforme via le chemin `/docs`.
-3. **Conformité** : Sections dédiées à la transparence des audits SOC2/ISO et aux rapports de disponibilité (uptime).
-
----
-
-_Marketing et Ingénierie de la Confiance Aegis AI — 2026_
+Cette page ne revendique aucune certification SOC 2 ou ISO. Les contenus juridiques
+et de confidentialité doivent être vérifiés face au fonctionnement réel.

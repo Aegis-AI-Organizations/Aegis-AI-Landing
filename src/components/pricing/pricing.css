@@ -1,0 +1,407 @@
+/* Page Tarifs : même langage que l'accueil et la page Technologie. */
+.lp .pricing-hero {
+  padding: 156px 0 var(--space-6);
+}
+.lp .pricing-hero-copy {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-5);
+  text-align: center;
+}
+.lp .pricing-hero-copy .h1 {
+  max-width: 20ch;
+}
+.lp .pricing-hero-copy .h1 .em {
+  color: var(--muted);
+}
+.lp .pricing-hero-copy .lead {
+  max-width: 52ch;
+}
+
+/* Offres : colonnes ouvertes avec un filet en haut, comme « Un agent qui observe ».
+   Seul le pilote porte le filet bleu. */
+.lp .offers {
+  padding-top: var(--space-6);
+  padding-bottom: calc(var(--sec-pad) * 0.5);
+}
+/* Toute la page Tarifs est plus large que les autres (1360 px au lieu de 1200)
+   pour que les quatre offres respirent ; toutes ses sections restent alignées. */
+.lp.pricing main .wrap {
+  max-width: 1360px;
+}
+.lp .plans {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-8);
+}
+.lp .plan {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--line-2);
+}
+.lp .plan.lead-plan {
+  border-top: 2px solid var(--accent);
+}
+/* Les quatre prix partagent la même ligne de base. */
+.lp .plan-price {
+  display: flex;
+  align-items: flex-end;
+  min-height: clamp(40px, 4vw, 56px);
+  margin-top: var(--space-2);
+  font: 500 clamp(40px, 4vw, 56px) / 1 var(--display);
+  letter-spacing: -0.04em;
+  color: var(--fg);
+  white-space: nowrap;
+}
+.lp .plan-per {
+  font-size: var(--fs-small);
+  color: var(--muted);
+}
+.lp .plan-desc {
+  margin: var(--space-2) 0 var(--space-3);
+  min-height: 3.1em;
+  color: var(--fg);
+}
+.lp .plan-feat {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--space-3);
+}
+.lp .plan-feat li {
+  position: relative;
+  padding-left: var(--space-5);
+  font-size: var(--fs-body);
+  color: var(--fg-2);
+}
+.lp .plan-feat li::before {
+  content: "—";
+  position: absolute;
+  left: 0;
+  color: var(--accent-ink);
+}
+.lp .plan-cta {
+  margin-top: auto;
+  padding-top: var(--space-4);
+  min-height: 60px;
+  display: flex;
+  align-items: center;
+}
+.lp .plan-link {
+  color: var(--fg);
+  text-decoration: none;
+}
+.lp .plan-link.soon {
+  color: var(--fg-2);
+}
+.lp .plan-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* Réassurance : quatre colonnes alignées sous les quatre offres, comme les faits de la page Technologie. */
+/* Même écart au-dessus et au-dessous (1,5 × --sec-pad) : la rangée est centrée
+   entre les offres et le tableau comparatif. */
+.lp .plan-trust {
+  list-style: none;
+  margin: calc(var(--sec-pad) * 1.5) 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-8);
+}
+.lp .plan-trust li {
+  display: grid;
+  gap: var(--space-2);
+  align-content: start;
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--line);
+}
+.lp .plan-trust b {
+  font: 500 var(--fs-h3) / 1.3 var(--display);
+  color: var(--fg);
+}
+.lp .plan-trust span {
+  font-size: var(--fs-small);
+  color: var(--muted);
+}
+
+/* Même écart (1,5 × --sec-pad) entre offres, garanties, simulateur et tableau. */
+.lp .simulator {
+  padding-bottom: calc(var(--sec-pad) * 0.5);
+}
+
+/* Simulateur : réglages à gauche, réponse à droite, sur la grille de l'en-tête (.head). */
+.lp .sim {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: var(--space-8);
+  align-items: start;
+}
+/* Dernière ligne : le coût d'un test, total des trois réglages. */
+.lp .sim-total span {
+  font: 500 var(--fs-h3) / 1.3 var(--display);
+  color: var(--muted);
+}
+.lp .sim-total b {
+  font: 500 clamp(22px, 2vw, 28px) / 1.2 var(--display);
+  color: var(--accent-ink);
+}
+.lp .sim-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-4) 0;
+  border-top: 1px solid var(--line);
+}
+.lp .sim-row:first-child {
+  border-top-color: var(--line-2);
+}
+.lp .sim-row:last-child {
+  border-bottom: 1px solid var(--line);
+}
+.lp .sim-row label {
+  font: 500 var(--fs-h3) / 1.3 var(--display);
+  color: var(--fg);
+}
+.lp .sim-step {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+.lp .sim-step button {
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--line-2);
+  border-radius: 50%;
+  background: none;
+  color: var(--fg-2);
+  font: 400 18px / 1 var(--ui);
+  cursor: pointer;
+  transition:
+    color 0.2s,
+    border-color 0.2s,
+    background 0.2s;
+}
+.lp .sim-step button:hover:not(:disabled) {
+  color: var(--fg);
+  border-color: var(--accent-ink);
+  background: color-mix(in oklch, var(--accent) 12%, transparent);
+}
+.lp .sim-step button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.lp .sim-step button:focus-visible {
+  outline: 2px solid var(--accent-ink);
+  outline-offset: 2px;
+}
+.lp .sim-step input {
+  width: 3.4ch;
+  padding: 0;
+  border: 0;
+  border-bottom: 1px solid transparent;
+  background: none;
+  color: var(--fg);
+  font: 500 clamp(22px, 2vw, 28px) / 1.2 var(--display);
+  text-align: center;
+  appearance: textfield;
+  -moz-appearance: textfield;
+}
+.lp .sim-step input::-webkit-outer-spin-button,
+.lp .sim-step input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+.lp .sim-step input:hover {
+  border-bottom-color: var(--line-2);
+}
+.lp .sim-step input:focus {
+  outline: none;
+  border-bottom-color: var(--accent-ink);
+}
+.lp .sim-result {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-2);
+  padding-top: var(--space-4);
+  border-top: 2px solid var(--accent);
+}
+.lp .sim-plan {
+  margin-top: var(--space-2);
+  font: 500 clamp(40px, 4vw, 56px) / 1 var(--display);
+  letter-spacing: -0.04em;
+  color: var(--fg);
+}
+.lp .sim-price {
+  font: 500 var(--fs-h3) / 1.3 var(--display);
+  color: var(--fg-2);
+}
+.lp .sim-usage {
+  font-size: var(--fs-small);
+  color: var(--muted);
+}
+/* Jauge : trois segments égaux, remplie selon les tokens d'un test. */
+.lp .sim-meter {
+  width: 100%;
+  margin-top: var(--space-4);
+  display: grid;
+  gap: var(--space-2);
+}
+.lp .sim-track {
+  position: relative;
+  height: 6px;
+  border-radius: 999px;
+  background: linear-gradient(
+      90deg,
+      transparent calc(33.333% - 1px),
+      var(--bg) calc(33.333% - 1px),
+      var(--bg) calc(33.333% + 1px),
+      transparent calc(33.333% + 1px)
+    ),
+    linear-gradient(
+      90deg,
+      transparent calc(66.666% - 1px),
+      var(--bg) calc(66.666% - 1px),
+      var(--bg) calc(66.666% + 1px),
+      transparent calc(66.666% + 1px)
+    ),
+    var(--line-2);
+  overflow: hidden;
+}
+.lp .sim-fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--accent), var(--accent-ink));
+  transition: width 0.35s var(--out);
+}
+.lp .sim-scale {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  font-size: var(--fs-small);
+  color: var(--faint);
+}
+.lp .sim-scale em {
+  font-style: normal;
+  font-family: var(--mono);
+  font-size: 0.9em;
+}
+.lp .sim-scale .on {
+  color: var(--fg);
+}
+.lp .sim-scale .on em {
+  color: var(--accent-ink);
+}
+.lp .sim-link {
+  margin-top: var(--space-4);
+  color: var(--accent-ink);
+  text-decoration: none;
+}
+.lp .sim-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* Tableau comparatif : ouvert, filets fins, colonne Pilote en bleu. */
+.lp .compare-scroll {
+  overflow-x: auto;
+}
+.lp .compare {
+  width: 100%;
+  min-width: 720px;
+  border-collapse: collapse;
+  font-size: var(--fs-small);
+}
+.lp .compare th,
+.lp .compare td {
+  padding: var(--space-3) var(--space-4);
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+  font-weight: 400;
+}
+.lp .compare thead th {
+  padding-top: 0;
+  padding-bottom: var(--space-4);
+  border-bottom: 1px solid var(--line-2);
+  font: 500 var(--fs-h3) / 1.2 var(--display);
+  color: var(--fg);
+}
+.lp .compare thead th.lead-col {
+  color: var(--accent-ink);
+}
+.lp .compare tbody th[scope="row"] {
+  width: 32%;
+  padding-left: 0;
+  color: var(--fg-2);
+}
+.lp .compare td {
+  width: 17%;
+  color: var(--fg-2);
+}
+.lp .compare .yes {
+  color: var(--accent-ink);
+}
+.lp .compare .no {
+  color: var(--faint);
+}
+.lp .compare-note {
+  margin: var(--space-4) 0 0;
+  font-size: var(--fs-small);
+  color: var(--muted);
+}
+.lp .sim-price small {
+  font: 400 var(--fs-small) / 1.4 var(--ui);
+  color: var(--muted);
+}
+
+@media (max-width: 980px) {
+  .lp .sim {
+    grid-template-columns: 1fr;
+    gap: var(--space-6);
+  }
+}
+@media (max-width: 1100px) {
+  .lp .plan-trust {
+    grid-template-columns: 1fr 1fr;
+    row-gap: var(--space-6);
+  }
+  .lp .plans {
+    grid-template-columns: 1fr 1fr;
+    row-gap: var(--space-8);
+  }
+}
+@media (max-width: 980px) {
+  .lp .pricing-hero {
+    padding-top: 128px;
+  }
+}
+@media (max-width: 760px) {
+  /* La colonne des libellés reste visible pendant le défilement horizontal. */
+  .lp .compare tbody th[scope="row"],
+  .lp .compare thead th:first-child {
+    position: sticky;
+    left: 0;
+    z-index: 1;
+    background: var(--bg);
+  }
+}
+@media (max-width: 600px) {
+  .lp .plan-trust {
+    grid-template-columns: 1fr;
+  }
+  .lp .plans {
+    grid-template-columns: 1fr;
+    row-gap: var(--space-7);
+  }
+  .lp .plan-desc {
+    min-height: 0;
+  }
+}
