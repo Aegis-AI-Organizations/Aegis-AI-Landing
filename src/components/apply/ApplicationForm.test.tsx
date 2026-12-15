@@ -35,7 +35,7 @@ describe("ApplicationForm", () => {
       </LanguageProvider>,
     );
     expect(
-      screen.getByRole("heading", { name: /Candidate au programme pilote/ }),
+      screen.getByRole("heading", { name: /Candidatez au programme pilote/ }),
     ).toBeInTheDocument();
 
     const values: Record<string, string> = {

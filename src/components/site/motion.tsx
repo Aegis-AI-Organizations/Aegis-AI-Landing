@@ -67,10 +67,14 @@ export function useScrollTo() {
   };
 }
 
-/** Passe à true la première fois que l'élément entre dans l'écran. */
+/**
+ * Passe à true la première fois que l'élément entre dans l'écran. Par défaut, dès que
+ * son haut dépasse le bas de l'écran (moins 8 %) : sur mobile, une carte de 450px ne
+ * serait visible à 20 % qu'après un écran entier de vide.
+ */
 export function useInView<T extends Element>(
   ref: RefObject<T | null>,
-  threshold = 0.2,
+  threshold = 0,
 ) {
   const [seen, setSeen] = useState(false);
   useEffect(() => {
@@ -87,7 +91,7 @@ export function useInView<T extends Element>(
           io.disconnect();
         }
       },
-      { threshold, rootMargin: "0px 0px -6% 0px" },
+      { threshold, rootMargin: "0px 0px -8% 0px" },
     );
     io.observe(el);
     return () => io.disconnect();
@@ -194,6 +198,10 @@ export function ScrollText({
     if (!el) return;
     const words = [...el.querySelectorAll<HTMLElement>(".w")];
     const reduce = prefersReducedMotion();
+    // Sur mobile, le texte s'allume plus tôt : il est lisible dès qu'il entre à l'écran.
+    const narrow = window.matchMedia?.("(max-width: 860px)").matches ?? false;
+    const from = narrow ? Math.max(start, 1) : start;
+    const to = narrow ? Math.max(end, 0.62) : end;
     let frame = 0;
     const update = () => {
       frame = 0;
@@ -201,7 +209,7 @@ export function ScrollText({
       const top = el.getBoundingClientRect().top;
       const p = reduce
         ? 1
-        : Math.min(1, Math.max(0, (vh * start - top) / (vh * (start - end))));
+        : Math.min(1, Math.max(0, (vh * from - top) / (vh * (from - to))));
       const lit = Math.round(p * words.length);
       words.forEach((w, i) => w.classList.toggle("lit", i < lit));
     };

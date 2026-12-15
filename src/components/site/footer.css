@@ -82,3 +82,26 @@
     grid-template-columns: 1fr 1fr;
   }
 }
+@media (max-width: 860px) {
+  /* Zones tactiles d'au moins 44px dans le pied de page. */
+  .lp .foot .foot-social {
+    gap: var(--space-2);
+    margin-left: -13px;
+  }
+  .lp .foot .foot-social a {
+    width: 44px;
+    height: 44px;
+    place-items: center;
+  }
+  .lp .foot-grid a {
+    padding: 11px 0;
+  }
+  .lp .foot-bottom {
+    line-height: 2.6;
+  }
+  .lp .foot-bottom a {
+    display: inline-block;
+    padding: 4px 0;
+    line-height: 1.4;
+  }
+}

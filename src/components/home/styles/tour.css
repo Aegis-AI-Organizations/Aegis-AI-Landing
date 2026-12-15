@@ -84,3 +84,18 @@
     white-space: nowrap;
   }
 }
+@media (max-width: 980px) {
+  /* Onglets qui défilent : hauteur tactile et fondu à droite pour montrer qu'il y en a d'autres. */
+  .lp .tour-pills {
+    padding-right: 32px;
+    mask-image: linear-gradient(90deg, #000 calc(100% - 40px), transparent);
+    -webkit-mask-image: linear-gradient(
+      90deg,
+      #000 calc(100% - 40px),
+      transparent
+    );
+  }
+  .lp .tour-pills button {
+    min-height: 44px;
+  }
+}

@@ -132,13 +132,28 @@ export function SiteNav({
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
+  useEffect(() => {
+    if (!open) return;
+    // Menu ouvert : la page derrière ne défile plus, Échap le ferme.
+    const root = document.documentElement;
+    const previous = root.style.overflow;
+    root.style.overflow = "hidden";
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    window.addEventListener("keydown", onKey);
+    return () => {
+      root.style.overflow = previous;
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [open]);
   const home = `/${locale}`;
   const close = () => setOpen(false);
   const onLogo = useHomeClick(close);
   const path = pathOverride ?? PAGE_PATHS[page];
   const current = (p: SitePage) => (page === p ? "page" : undefined);
   return (
-    <header className={`hdr ${scrolled ? "scrolled" : ""}`}>
+    <header
+      className={`hdr ${scrolled ? "scrolled" : ""} ${open ? "menu-open" : ""}`}
+    >
       <div className="wrap">
         <Link
           className="brand"
@@ -184,6 +199,41 @@ export function SiteNav({
           <a href={docsUrl(locale)} target="_blank" rel="noreferrer">
             Documentation
           </a>
+          {/* Menu mobile seulement (ouvert) : ce que l'en-tête masque sous 1080px. */}
+          {open && (
+            <div className="menu-extra">
+              <a className="btn primary" href={`${home}/candidature/pilot`}>
+                {t("Démarrer un pilote")}{" "}
+                <ArrowRight className="arr" size={15} />
+              </a>
+              <a className="btn ghost" href={DASHBOARD_URL}>
+                {t("Accéder au dashboard")}
+              </a>
+              <div
+                className="menu-lang"
+                aria-label={
+                  locale === "fr" ? "Langue du site" : "Site language"
+                }
+              >
+                <Link
+                  href={`/fr${path}`}
+                  hrefLang="fr"
+                  aria-current={locale === "fr" ? "page" : undefined}
+                  onClick={close}
+                >
+                  Français
+                </Link>
+                <Link
+                  href={`/en${path}`}
+                  hrefLang="en"
+                  aria-current={locale === "en" ? "page" : undefined}
+                  onClick={close}
+                >
+                  English
+                </Link>
+              </div>
+            </div>
+          )}
         </nav>
         <div className="hdr-cta">
           <div

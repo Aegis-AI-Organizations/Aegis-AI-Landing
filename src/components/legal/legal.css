@@ -67,6 +67,11 @@
 @media (max-width: 860px) {
   .lp .legal-hero {
     padding-top: 128px;
+    padding-bottom: var(--sec-pad);
+  }
+  /* Le corps commence par un filet et sa marge : même écart visible qu'ailleurs (96px). */
+  .lp .legal-hero + .sec {
+    padding-top: var(--space-4);
   }
   .lp .legal-row {
     grid-template-columns: 1fr;

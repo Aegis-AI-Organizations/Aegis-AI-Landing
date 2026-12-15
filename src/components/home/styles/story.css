@@ -206,3 +206,23 @@
     width: 220px;
   }
 }
+/* Une seule colonne : pas de prisme (il répète celui du haut de page sans rien
+   ajouter), étapes centrées comme le reste de la page. */
+@media (max-width: 980px) {
+  .lp .story-visual {
+    display: none;
+  }
+  .lp .story-pin {
+    padding-block: var(--sec-pad);
+  }
+  .lp .caps {
+    gap: var(--space-8);
+  }
+  .lp .cap {
+    justify-items: center;
+    text-align: center;
+  }
+  .lp .cap p {
+    margin-inline: auto;
+  }
+}
