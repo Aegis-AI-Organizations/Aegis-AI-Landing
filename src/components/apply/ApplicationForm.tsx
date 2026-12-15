@@ -15,29 +15,29 @@ const COPY = {
     beta: {
       eyebrow: "Bêta Aegis",
       title: "Manifeste",
-      accent: "ton intérêt.",
+      accent: "votre intérêt.",
       intro:
-        "La bêta n’est pas encore ouverte. Présente-nous ton contexte : nous te recontacterons lorsqu’un accès adapté sera disponible.",
-      motivation: "Qu’aimerais-tu tester ou résoudre avec Aegis ?",
+        "La bêta n’est pas encore ouverte. Présentez-nous votre contexte : nous vous recontacterons lorsqu’un accès adapté sera disponible.",
+      motivation: "Qu’aimeriez-vous tester ou résoudre avec Aegis ?",
       submit: "Manifester mon intérêt",
     },
     ux: {
       eyebrow: "Recherche utilisateur",
-      title: "Participe aux",
+      title: "Participez aux",
       accent: "tests UX.",
       intro:
         "Nous sélectionnons cinq professionnels par session pour tester les parcours Aegis pendant 45 minutes et nous faire un retour direct.",
-      motivation: "Pourquoi souhaites-tu participer à un test ?",
+      motivation: "Pourquoi souhaitez-vous participer à un test ?",
       submit: "Proposer ma participation",
     },
     pilot: {
       eyebrow: "Programme pilote",
-      title: "Candidate au",
+      title: "Candidatez au",
       accent: "programme pilote.",
       intro:
-        "Décris ton infrastructure et ton besoin. Nous étudierons ensemble si un pilote Aegis est pertinent pour ton équipe.",
+        "Décrivez votre infrastructure et votre besoin. Nous étudierons ensemble si un pilote Aegis est pertinent pour votre équipe.",
       motivation:
-        "Quel problème de sécurité souhaites-tu traiter en priorité ?",
+        "Quel problème de sécurité souhaitez-vous traiter en priorité ?",
       submit: "Envoyer ma candidature",
     },
     common: {
@@ -48,24 +48,24 @@ const COPY = {
       company: "Entreprise",
       companySize: "Taille de l’entreprise",
       kubernetes: "Comment utilisez-vous Kubernetes aujourd’hui ?",
-      responsibility: "Quelle est ta responsabilité sur l’infrastructure ?",
-      availability: "Quelles sont tes disponibilités ?",
+      responsibility: "Quelle est votre responsabilité sur l’infrastructure ?",
+      availability: "Quelles sont vos disponibilités ?",
       contact:
         "J’accepte d’être recontacté par l’équipe Aegis au sujet de cette demande.",
       privacy: "J’ai pris connaissance de la ",
       privacyLink: "politique de confidentialité",
       privacyNote:
-        "Ces informations servent au suivi de ta demande. Aucune prospection automatique. Tu peux demander leur suppression à tout moment.",
-      details: "Tes coordonnées",
-      infrastructure: "Ton infrastructure",
-      request: "Ta demande",
+        "Ces informations servent au suivi de votre demande. Aucune prospection automatique. Vous pouvez demander leur suppression à tout moment.",
+      details: "Vos coordonnées",
+      infrastructure: "Votre infrastructure",
+      request: "Votre demande",
       required: "Tous les champs sont obligatoires.",
       sending: "Envoi…",
       error:
-        "La demande n’a pas pu être envoyée. Réessaie dans quelques instants.",
+        "La demande n’a pas pu être envoyée. Réessayez dans quelques instants.",
       successTitle: "Demande reçue.",
       success:
-        "L’équipe Aegis examinera ta demande et te répondra sous 5 jours ouvrés.",
+        "L’équipe Aegis examinera votre demande et vous répondra sous 5 jours ouvrés.",
       back: "Retour à l’accueil",
     },
   },

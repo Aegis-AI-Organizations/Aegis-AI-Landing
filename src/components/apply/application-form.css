@@ -192,3 +192,18 @@
     padding-block: var(--space-3);
   }
 }
+@media (max-width: 860px) {
+  /* Case à cocher plus grande ; tout le libellé reste cliquable. */
+  .lp .application-consent {
+    grid-template-columns: 24px minmax(0, 1fr);
+    min-height: 44px;
+  }
+  .lp .application-consent input {
+    width: 24px;
+    height: 24px;
+    margin-top: 0;
+  }
+  .lp .application-consent input:checked {
+    background-size: 20px 20px;
+  }
+}

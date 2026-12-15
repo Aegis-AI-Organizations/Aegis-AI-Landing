@@ -813,3 +813,9 @@
     font-size: 10.5px;
   }
 }
+/* Console étroite (téléphone) : pas de texte sous 12px. */
+@container dsh (max-width:520px) {
+  .lp .dsh :is(.dlabel, .d, small, time, .mono, p) {
+    font-size: 12px;
+  }
+}

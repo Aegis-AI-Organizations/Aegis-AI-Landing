@@ -405,3 +405,80 @@
     min-height: 0;
   }
 }
+@media (max-width: 860px) {
+  /* Zones tactiles : liens des offres et boutons du simulateur. */
+  .lp .plan-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+  .lp .sim-step button {
+    width: 44px;
+    height: 44px;
+  }
+  .lp .sim-step input {
+    min-height: 44px;
+  }
+}
+/* Téléphone : une seule règle pour toute la page. Même écart entre sections
+   (--sec-pad en haut et en bas), blocs séparés par un filet et 48px, texte centré.
+   Seuls le simulateur et le tableau restent alignés à gauche (ce sont des outils). */
+@media (max-width: 860px) {
+  .lp .pricing-hero {
+    padding-bottom: var(--sec-pad);
+  }
+  .lp :is(.offers, .simulator) {
+    padding-block: var(--sec-pad);
+  }
+  /* Le filet du pilote ouvre la section : l'écart sous le titre reste celui des autres. */
+  .lp .offers {
+    padding-top: calc(var(--sec-pad) - var(--space-6));
+  }
+  .lp .plans {
+    row-gap: 0;
+  }
+  .lp .plan {
+    align-items: center;
+    text-align: center;
+    padding: var(--space-7) 0;
+  }
+  .lp .plan:first-child {
+    padding-top: var(--space-6);
+  }
+  .lp .plan-price {
+    justify-content: center;
+  }
+  .lp .plan-feat {
+    justify-items: center;
+  }
+  .lp .plan-feat li {
+    padding-left: 0;
+  }
+  .lp .plan-feat li::before {
+    content: none;
+  }
+  .lp .plan-cta {
+    justify-content: center;
+    padding-top: var(--space-2);
+  }
+  .lp .plan-trust {
+    margin-top: 0;
+    row-gap: 0;
+  }
+  .lp .plan-trust li {
+    justify-items: center;
+    text-align: center;
+    padding: var(--space-6) 0;
+  }
+  .lp .plan-trust li:last-child {
+    padding-bottom: 0;
+  }
+  .lp .sim-result {
+    justify-items: center;
+    text-align: center;
+  }
+  .lp .sim-meter {
+    width: 100%;
+    text-align: left;
+  }
+}

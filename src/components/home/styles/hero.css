@@ -334,3 +334,9 @@
 .lp .tech:hover {
   color: var(--fg-2);
 }
+@media (max-width: 860px) {
+  /* Même écart sous le haut de page qu'entre deux sections. */
+  .lp .hero {
+    padding-bottom: var(--sec-pad);
+  }
+}

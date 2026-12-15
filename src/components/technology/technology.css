@@ -627,6 +627,10 @@
     text-align: left;
     padding: 0;
   }
+  /* Une seule colonne : la description prend toute la largeur. */
+  .lp .session-detail {
+    max-width: none;
+  }
   .lp .session {
     grid-template-columns: 1fr;
     gap: var(--space-5);
@@ -777,5 +781,88 @@
 @media (max-width: 560px) {
   .lp .harmless {
     grid-template-columns: 1fr;
+  }
+}
+/* Écran tactile : termes et onglets d'installation plus faciles à toucher, sans changer la mise en page. */
+@media (pointer: coarse) {
+  .lp .term-word {
+    position: relative;
+  }
+  .lp .term-word::after {
+    content: "";
+    position: absolute;
+    inset: -10px -4px;
+  }
+}
+@media (max-width: 860px) {
+  .lp .install-tabs button {
+    min-height: 44px;
+    min-width: 44px;
+  }
+}
+/* Téléphone : même règle que l'accueil et les tarifs. Blocs de texte centrés,
+   séparés par un filet ; le code, les onglets et l'exemple de constat restent à gauche. */
+@media (max-width: 860px) {
+  .lp .tech-hero {
+    padding-bottom: var(--sec-pad);
+  }
+  /* Frise des six étapes : centrée, sans trait vertical. */
+  .lp .session {
+    padding-left: 0;
+    gap: var(--space-6);
+  }
+  .lp .session li {
+    justify-items: center;
+    text-align: center;
+  }
+  .lp .session-dot,
+  .lp .session li:not(:last-child)::after {
+    display: none;
+  }
+  .lp :is(.harmless, .crew, .scope) {
+    gap: 0;
+  }
+  .lp .harmless li,
+  .lp .scope-col,
+  .lp .crew li {
+    justify-items: center;
+    text-align: center;
+    padding: var(--space-6) 0;
+  }
+  .lp .scope-col ul {
+    justify-items: center;
+  }
+  .lp .crew li::before {
+    left: calc(50% - 4.5px);
+  }
+  .lp .crew-target {
+    justify-content: center;
+    text-align: center;
+  }
+  .lp .layers-zone {
+    text-align: center;
+  }
+  .lp .layer {
+    justify-items: center;
+    text-align: center;
+    padding: var(--space-5) 0;
+  }
+  .lp .layer::before {
+    display: none;
+  }
+  .lp .layers-edge {
+    align-items: center;
+    text-align: center;
+  }
+}
+@media (max-width: 860px) {
+  .lp
+    :is(
+      .harmless li,
+      .scope-col,
+      .crew li,
+      .layers ol:last-child .layer
+    ):last-child {
+    padding-bottom: 0;
   }
 }

@@ -370,3 +370,88 @@
     filter: none;
   }
 }
+/* Une seule colonne : sans le schéma (illisible en petit), tout est centré comme le
+   reste de la page, avec un seul rythme vertical entre les blocs. */
+@media (max-width: 980px) {
+  .lp .td {
+    display: none;
+  }
+  .lp .td-grid {
+    margin-top: 0;
+    gap: 0;
+  }
+  .lp .td-grid .zones {
+    grid-row: 1;
+  }
+  .lp .zone {
+    justify-items: center;
+    text-align: center;
+    gap: var(--space-5);
+    padding: var(--space-7) 0;
+  }
+  .lp .zone.aegis::before {
+    display: none;
+  }
+  .lp .zone ol {
+    gap: var(--space-6);
+    padding: 0;
+  }
+  .lp .zone li {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    gap: var(--space-2);
+  }
+  .lp .zone li p {
+    grid-column: 1;
+    max-width: 36ch;
+  }
+  .lp .zone:first-child {
+    padding-top: 0;
+  }
+  .lp .zone .n {
+    font: 500 var(--fs-small) / 1 var(--mono);
+    color: var(--faint);
+  }
+  .lp .flow-cols {
+    gap: 0;
+    margin-top: 0;
+  }
+  .lp .flow-col {
+    justify-items: center;
+    text-align: center;
+    padding: var(--space-7) 0;
+  }
+  .lp .flow-col li {
+    padding-left: 0;
+  }
+  /* En fin de section (page Technologie), pas d'espace en plus avant la suivante. */
+  .lp .flow-cols:last-child .flow-col:last-child {
+    padding-bottom: 0;
+  }
+  .lp .flow-col li::before {
+    content: none;
+  }
+  .lp .flow-foot {
+    justify-items: center;
+    text-align: center;
+    gap: var(--space-6);
+    margin-top: 0;
+    padding-top: var(--space-7);
+    border-top: 1px solid var(--line);
+  }
+  .lp .flow-chips {
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+  .lp .flow-chips li:not(:last-child)::after {
+    content: none;
+  }
+  .lp .flow-links {
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+  }
+  .lp .flow-links a {
+    min-height: 44px;
+  }
+}

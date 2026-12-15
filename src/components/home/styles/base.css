@@ -358,6 +358,52 @@ html.lenis body {
 .lp .sc .hl .w.lit {
   color: var(--accent-ink);
 }
+/* Haut des pages intérieures : apparition en CSS seul, sans attendre le JavaScript.
+   Sinon le titre reste flou et la page vide tant que le JavaScript n'est pas chargé. */
+.lp :is(.tech-hero, .about-hero, .pricing-hero) :is(.fade, .split .w) {
+  animation: lp-rise 0.6s var(--out) both;
+  animation-delay: var(--d, 0s);
+}
+.lp :is(.tech-hero, .about-hero, .pricing-hero) .split .w {
+  filter: none;
+  animation-delay: calc(var(--i) * 35ms);
+}
+@keyframes lp-rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lp :is(.fade, .split .w) {
+    opacity: 1;
+    transform: none;
+    filter: none;
+    animation: none;
+    transition: none;
+  }
+}
+@media (max-width: 860px) {
+  /* Mobile : apparitions courtes, sans délai ni flou (le flou coûte cher et retarde la lecture). */
+  .lp .fade {
+    transform: translateY(10px);
+    transition-duration: 0.45s;
+    transition-delay: 0s;
+  }
+  .lp .split .w {
+    filter: none;
+    transition-duration: 0.5s;
+    transition-delay: calc(var(--i) * 25ms);
+  }
+  /* Texte pas encore allumé : lisible, juste en retrait. */
+  .lp .sc .w {
+    color: oklch(52% 0.02 255);
+  }
+}
 
 /* Sections */
 .lp .sec {
@@ -408,5 +454,49 @@ html.lenis body {
     grid-template-columns: 1fr;
     gap: var(--space-4);
     margin-bottom: var(--space-7);
+  }
+}
+@media (max-width: 860px) {
+  /* Sources et mentions : lisibles sur téléphone. */
+  .lp .src {
+    font-size: 12px;
+  }
+}
+@media (max-width: 860px) {
+  /* En-tête de section sur une colonne : le surtitre passe au-dessus du titre,
+     comme dans les autres sections (« 01 · LA COPIE », « LA CONSOLE AEGIS »). */
+  .lp .head {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .lp .head .side {
+    display: contents;
+  }
+  .lp .head .side > .label {
+    order: -1;
+    margin-bottom: calc(var(--space-2) * -1);
+  }
+  /* Centré, comme le haut de page, les étapes et la console. */
+  .lp .head {
+    align-items: center;
+    text-align: center;
+  }
+  .lp .head .side p {
+    margin-inline: auto;
+  }
+}
+@media (max-width: 860px) {
+  /* Listes centrées : une puce discrète devant chaque élément, pour les lire comme des listes. */
+  .lp :is(.plan-feat, .flow-col ul, .flow-chips, .terms) li::before {
+    content: "";
+    position: static;
+    display: inline-block;
+    width: 5px;
+    height: 5px;
+    margin-right: 10px;
+    border-radius: 50%;
+    background: var(--accent-ink);
+    vertical-align: 0.2em;
   }
 }

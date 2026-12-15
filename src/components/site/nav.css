@@ -74,17 +74,25 @@
   color: var(--fg);
   padding: 8px;
 }
+.lp .menu-extra {
+  display: none;
+}
 /* La navigation complète (libellés français, les plus longs) ne tient plus sur une
    ligne sous ~1080px : on passe au menu. */
 @media (max-width: 1080px) {
+  /* Menu plein écran, fond opaque : rien de la page ne transparaît ni ne reste cliquable. */
   .lp .links {
     position: fixed;
-    inset: 68px 0 auto;
+    top: 68px;
+    left: 0;
+    right: 0;
+    height: calc(100dvh - 68px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
     flex-direction: column;
-    padding: 16px max(20px, 4vw) 24px;
-    background: oklch(7% 0.025 255 / 0.96);
-    backdrop-filter: blur(18px);
-    border-bottom: 1px solid var(--line);
+    padding: 8px max(20px, 4vw) calc(24px + env(safe-area-inset-bottom));
+    background: var(--bg);
+    border-top: 1px solid var(--line);
     transform: translateY(-8px);
     opacity: 0;
     pointer-events: none;
@@ -97,15 +105,63 @@
     transform: none;
     pointer-events: auto;
   }
-  .lp .links a {
-    font-size: 16px;
-    padding: 12px 0;
+  .lp .links > a {
+    font: 500 22px/1.2 var(--display);
+    color: var(--fg-2);
+    padding: 14px 0;
+    border-bottom: 1px solid var(--line);
+    border-radius: 0;
+  }
+  .lp .links .menu-extra {
+    display: grid;
+    gap: 12px;
+    margin-top: auto;
+    padding-top: 32px;
+  }
+  .lp .links .menu-extra .btn {
+    justify-content: center;
+    height: 48px;
+    font-size: 15px;
+    color: var(--fg);
+  }
+  .lp .links .menu-extra .btn.primary {
+    color: #fff;
+  }
+  .lp .menu-lang {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 8px;
+  }
+  .lp .menu-lang a {
+    padding: 12px 14px;
+    font-size: 14px;
+    color: var(--faint);
+  }
+  .lp .menu-lang a[aria-current="page"] {
+    color: var(--fg);
+  }
+  /* Menu ouvert : en-tête opaque, le bouton d'en-tête devient inutile (il est dans le menu). */
+  .lp .hdr.menu-open {
+    background: var(--bg);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+  .lp .hdr.menu-open .hdr-cta .btn.ghost {
+    visibility: hidden;
   }
   .lp .hdr .wrap {
     justify-content: space-between;
   }
   .lp .menu-btn {
     display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    margin-right: -10px;
+  }
+  .lp .hdr-cta .btn.sm {
+    height: 40px;
   }
   .lp .hdr-cta .plain,
   .lp .hdr-cta .lang {

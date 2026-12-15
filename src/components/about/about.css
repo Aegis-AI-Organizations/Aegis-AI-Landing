@@ -294,3 +294,70 @@
     gap: var(--space-6);
   }
 }
+@media (max-width: 860px) {
+  .lp .origin .src {
+    font-size: 12px;
+  }
+  /* Icône LinkedIn de 15px : zone tactile de 44px sans bouger l'icône. */
+  .lp .member-in {
+    width: 44px;
+    height: 44px;
+    place-items: center;
+    margin: -14px;
+  }
+  .lp .about-hero-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+}
+/* Téléphone : même règle que le reste du site. Écart identique entre sections,
+   en-têtes et blocs centrés, séparés par un filet. */
+@media (max-width: 860px) {
+  .lp .about-hero {
+    padding-bottom: var(--sec-pad);
+  }
+  .lp.about main .sec,
+  .lp.about main .sec.about-origin {
+    padding-block: var(--sec-pad);
+  }
+  .lp.about .head {
+    align-items: center;
+  }
+  .lp .origin,
+  .lp .team,
+  .lp .figures,
+  .lp .roadmap {
+    row-gap: 0;
+    gap: 0;
+  }
+  .lp .origin li,
+  .lp .member,
+  .lp .figures li,
+  .lp .roadmap li {
+    justify-items: center;
+    text-align: center;
+    padding: var(--space-6) 0;
+  }
+  .lp .team {
+    margin-bottom: 0;
+  }
+  .lp .member-name {
+    justify-content: center;
+  }
+  .lp .figures li {
+    border-top: 1px solid var(--line);
+  }
+  .lp .roadmap {
+    margin-top: 0;
+  }
+  .lp .roadmap li::before {
+    left: calc(50% - 4.5px);
+  }
+}
+@media (max-width: 860px) {
+  /* Le dernier bloc d'une liste ne rajoute pas d'espace avant la section suivante. */
+  .lp :is(.origin li, .member, .roadmap li):last-child {
+    padding-bottom: 0;
+  }
+}
