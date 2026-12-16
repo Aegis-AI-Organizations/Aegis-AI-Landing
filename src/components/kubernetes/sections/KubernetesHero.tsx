@@ -27,7 +27,7 @@ export function KubernetesHero() {
         </Reveal>
         <Reveal className="actions" delay={0.45}>
           <PilotButton
-            label={t("Scanner mon cluster gratuitement")}
+            label={t("Tester Aegis sur mon cluster")}
             href={signupHref(locale)}
             eventType={signupEventType(locale, "kubernetes")}
           />

@@ -26,7 +26,7 @@ describe("devops-infogerance page", () => {
     );
     const cta = within(
       container.querySelector(".tech-hero") as HTMLElement,
-    ).getByRole("link", { name: /Scanner mon parc gratuitement/ });
+    ).getByRole("link", { name: /Déployer un pilote sur mon parc/ });
     expect(cta).toHaveAttribute("href", "/fr/candidature/pilot");
   });
 
