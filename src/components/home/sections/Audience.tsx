@@ -29,23 +29,23 @@ export function Audience() {
     },
   ] as const;
   return (
-    <section className="sec audience">
+    <section className="sec segments">
       <div className="wrap">
-        <span className="label audience-eyebrow">{t("Vous êtes ?")}</span>
-        <div className="audience-grid">
+        <span className="label segments-eyebrow">{t("Vous êtes ?")}</span>
+        <div className="segments-grid">
           {segments.map((s, i) => (
             <Reveal
               key={s.href}
               as="a"
               href={s.href}
-              className="audience-entry"
+              className="segment-entry"
               delay={i * 0.08}
               onClick={() => trackAttributionEvent(s.eventType, s.href)}
             >
               <s.icon className="ic" size={22} aria-hidden="true" />
               <h2 className="h3">{s.title}</h2>
               <p>{s.text}</p>
-              <span className="audience-link">
+              <span className="segment-link">
                 {s.label}
                 <ArrowRight className="arr" size={15} />
               </span>
