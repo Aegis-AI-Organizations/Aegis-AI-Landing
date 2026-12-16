@@ -14,7 +14,7 @@ function SessionLine() {
     [t("Clone"), t("copie isolée chez Aegis")],
     [t("Attaques"), t("sur la copie uniquement")],
     [t("Preuve"), t("requête · réponse · résultat")],
-    [t("Correctif"), t("rejoué avant livraison")],
+    [t("Correctif"), t("proposé, vérifié sur le clone")],
     [t("Destruction"), t("après chaque session")],
   ];
   return (
@@ -64,7 +64,7 @@ export function TechHero() {
         />
         <Reveal as="p" className="lead" delay={0.3}>
           {t(
-            "Chaque faille arrive avec sa preuve et son correctif. Voici sur quoi le produit repose et ce qu'il couvre aujourd'hui.",
+            "Chaque faille arrive avec sa preuve et un correctif proposé, vérifié dans un environnement isolé. Voici sur quoi le produit repose et ce qu'il couvre aujourd'hui.",
           )}
         </Reveal>
         <Reveal className="actions" delay={0.45}>

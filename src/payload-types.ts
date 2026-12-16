@@ -282,7 +282,18 @@ export interface FolderInterface {
  */
 export interface AttributionEvent {
   id: number;
-  eventType: "attributed_page_view" | "pilot_cta_click";
+  eventType:
+    | "attributed_page_view"
+    | "pilot_cta_click"
+    | "pilot_cta_click_kubernetes"
+    | "pilot_cta_click_devops_infogerance"
+    | "signup_cta_click_kubernetes"
+    | "signup_cta_click_devops_infogerance"
+    | "audience_click_kubernetes"
+    | "audience_click_devops_infogerance"
+    | "faq_item_open"
+    | "application_form_start"
+    | "application_form_submit";
   path: string;
   target?: string | null;
   locale?: ("fr" | "en") | null;
@@ -309,8 +320,14 @@ export interface BetaInterest {
   company: string;
   companySize: string;
   kubernetesUsage: string;
-  responsibility: string;
-  availability: string;
+  /**
+   * Non demandé par le formulaire pilote.
+   */
+  responsibility?: string | null;
+  /**
+   * Non demandé par le formulaire pilote.
+   */
+  availability?: string | null;
   motivation: string;
   locale?: ("fr" | "en") | null;
   acceptedContact: boolean;
@@ -343,8 +360,14 @@ export interface UxParticipant {
   company: string;
   companySize: string;
   kubernetesUsage: string;
-  responsibility: string;
-  availability: string;
+  /**
+   * Non demandé par le formulaire pilote.
+   */
+  responsibility?: string | null;
+  /**
+   * Non demandé par le formulaire pilote.
+   */
+  availability?: string | null;
   motivation: string;
   locale?: ("fr" | "en") | null;
   acceptedContact: boolean;
@@ -377,8 +400,14 @@ export interface PilotApplication {
   company: string;
   companySize: string;
   kubernetesUsage: string;
-  responsibility: string;
-  availability: string;
+  /**
+   * Non demandé par le formulaire pilote.
+   */
+  responsibility?: string | null;
+  /**
+   * Non demandé par le formulaire pilote.
+   */
+  availability?: string | null;
   motivation: string;
   locale?: ("fr" | "en") | null;
   acceptedContact: boolean;

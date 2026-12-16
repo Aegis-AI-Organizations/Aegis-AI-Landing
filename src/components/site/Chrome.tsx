@@ -9,9 +9,38 @@ import {
   appendAttributionToUrl,
   captureSessionAttribution,
   trackAttributionEvent,
+  type AttributionEventType,
 } from "@/lib/attribution";
 
 export const DASHBOARD_URL = "https://app.aegis-ai.fr";
+
+/**
+ * L'inscription libre (création de compte + tokens offerts) n'est pas encore
+ * en ligne : tant que NEXT_PUBLIC_SIGNUP_URL n'est pas définie, on retombe
+ * sur le formulaire de candidature pour ne jamais pointer vers un lien mort.
+ */
+export function signupHref(locale: string) {
+  return process.env.NEXT_PUBLIC_SIGNUP_URL || `/${locale}/candidature/pilot`;
+}
+
+/**
+ * Distingue, pour le suivi d'attribution, un clic qui part réellement vers
+ * l'inscription (NEXT_PUBLIC_SIGNUP_URL défini) d'un clic qui retombe sur le
+ * formulaire de candidature pilote (repli de signupHref).
+ */
+export function signupEventType(
+  locale: string,
+  persona: "kubernetes" | "devops_infogerance",
+): AttributionEventType {
+  const isFallback = signupHref(locale).startsWith("/");
+  return persona === "kubernetes"
+    ? isFallback
+      ? "pilot_cta_click_kubernetes"
+      : "signup_cta_click_kubernetes"
+    : isFallback
+      ? "pilot_cta_click_devops_infogerance"
+      : "signup_cta_click_devops_infogerance";
+}
 
 export function docsUrl(locale: string) {
   return `https://docs.aegis-ai.fr/${locale === "fr" ? "fr/" : ""}`;
@@ -57,11 +86,13 @@ export function PilotButton({
   className = "btn primary",
   trackConversion = /^https?:\/\//i.test(href) ||
     href.includes("/candidature/pilot"),
+  eventType = "pilot_cta_click",
 }: {
   label: string;
   href: string;
   className?: string;
   trackConversion?: boolean;
+  eventType?: AttributionEventType;
 }) {
   const ref = useMagnetic<HTMLAnchorElement>();
   const [destination, setDestination] = useState(href);
@@ -74,8 +105,7 @@ export function PilotButton({
       className={className}
       href={destination}
       onClick={() => {
-        if (trackConversion)
-          trackAttributionEvent("pilot_cta_click", destination);
+        if (trackConversion) trackAttributionEvent(eventType, destination);
       }}
     >
       {label} <ArrowRight className="arr" size={15} />
@@ -91,6 +121,8 @@ const PAGE_PATHS = {
   legal: "/mentions-legales",
   privacy: "/confidentialite",
   about: "/a-propos",
+  kubernetes: "/kubernetes",
+  devopsInfogerance: "/devops-infogerance",
 } as const;
 
 export type SitePage = keyof typeof PAGE_PATHS;

@@ -47,7 +47,7 @@ describe("technology page", () => {
     for (const title of [
       "Ce qui a été exploité",
       "La preuve",
-      "Le correctif",
+      "Le correctif proposé",
       "La validation",
     ])
       expect(anatomy.getByText(title)).toBeInTheDocument();

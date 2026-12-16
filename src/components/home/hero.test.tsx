@@ -71,10 +71,10 @@ describe("hero", () => {
   it("sells the product in plain language and links to the pilot", () => {
     render(<LandingPage />);
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
-      /Attaquez le clone\.\s*Jamais la production\./,
+      /La sécurité Kubernetes, testée en continu\.\s*Jamais sur votre production\./,
     );
     expect(
-      screen.getAllByRole("link", { name: /Démarrer un pilote/ })[0],
+      screen.getAllByRole("link", { name: /Rejoindre le programme pilote/ })[0],
     ).toHaveAttribute("href", "/fr/candidature/pilot");
     expect(
       screen.getAllByRole("link", { name: "Technologie" })[0],
@@ -89,21 +89,22 @@ describe("hero", () => {
   it("presents a centered hero with one primary action", () => {
     const { container } = render(<LandingPage />);
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
-      /Attaquez le clone\.\s*Jamais la production\./,
+      /La sécurité Kubernetes, testée en continu\.\s*Jamais sur votre production\./,
     );
     expect(
       screen.getByText(
-        "Des agents IA testent chaque jour une copie isolée de votre infrastructure, et vous livrent la correction.",
+        "Aegis reproduit quotidiennement vos environnements dans un espace isolé, où des agents IA détectent les failles, vérifient les corrections et génèrent des preuves exploitables.",
       ),
     ).toBeInTheDocument();
     const hero = within(container.querySelector(".hero") as HTMLElement);
-    const pilots = hero.getAllByRole("link", { name: /Démarrer un pilote/ });
+    const pilots = hero.getAllByRole("link", {
+      name: /Rejoindre le programme pilote/,
+    });
     expect(pilots).toHaveLength(1);
     expect(pilots[0]).toHaveAttribute("href", "/fr/candidature/pilot");
-    expect(hero.getByRole("link", { name: "Voir la console" })).toHaveAttribute(
-      "href",
-      "/fr#console",
-    );
+    expect(
+      hero.getByRole("link", { name: "Découvrir le fonctionnement" }),
+    ).toHaveAttribute("href", "/fr#fonctionnement");
     expect(container.querySelector(".hero .anno")).toBeNull();
     expect(container.querySelector(".hero-kpis")).toBeNull();
   });
@@ -156,7 +157,7 @@ describe("hero", () => {
     );
     const cta = within(
       container.querySelector(".hero") as HTMLElement,
-    ).getByRole("link", { name: /Démarrer un pilote/ });
+    ).getByRole("link", { name: /Rejoindre le programme pilote/ });
     const move = (el: Element, x: number, y: number) =>
       el.dispatchEvent(
         new MouseEvent("pointermove", {
@@ -183,7 +184,7 @@ describe("hero", () => {
       </LanguageProvider>,
     );
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
-      /Attack the clone\.\s*Never production\./,
+      /Kubernetes security, tested continuously\.\s*Never on your production\./,
     );
     expect(
       screen.getAllByRole("link", { name: "Technology" })[0],

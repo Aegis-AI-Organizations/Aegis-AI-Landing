@@ -1,0 +1,54 @@
+/* Remplace le schéma partagé de Transparency sur /kubernetes et /devops-infogerance
+   par un bloc terminal + une liste de checks, propre à chaque page. */
+.lp .persona-term {
+  margin-top: var(--space-6);
+  padding: var(--space-5) var(--space-6);
+  background: oklch(94% 0.008 250 / 0.03);
+  border: 1px solid var(--line);
+  overflow-x: auto;
+}
+.lp .persona-term pre {
+  margin: 0;
+  font: 400 13px/1.7 var(--mono);
+  color: var(--fg-2);
+  white-space: pre;
+}
+.lp .persona-term .acc {
+  color: var(--accent-ink);
+}
+.lp .persona-term-cap {
+  margin-top: var(--space-3);
+  font-size: var(--fs-small);
+  color: var(--faint);
+}
+.lp .persona-term-roll {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: var(--space-5);
+  color: var(--muted);
+  font-size: var(--fs-small);
+}
+.lp .persona-checks {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-6);
+  margin-top: var(--space-7);
+}
+.lp .persona-check {
+  display: grid;
+  gap: var(--space-2);
+  align-content: start;
+}
+.lp .persona-check .ic {
+  color: var(--accent-ink);
+  margin-bottom: var(--space-1);
+}
+.lp .persona-check p {
+  color: var(--fg-2);
+}
+@media (max-width: 760px) {
+  .lp .persona-checks {
+    grid-template-columns: 1fr;
+  }
+}

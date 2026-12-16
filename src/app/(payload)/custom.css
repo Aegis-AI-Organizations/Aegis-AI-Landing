@@ -19,7 +19,8 @@
   --style-radius-m: 6px;
   --app-header-height: 60px;
   --gutter-h: 32px;
-  --aegis-cyan: #00f2ff;
+  /* Matches --accent in src/components/home/styles/base.css (public site charte v1.0). */
+  --aegis-cyan: oklch(50% 0.27 270);
   --cms-border: #222936;
 }
 .cms-brand,
@@ -88,7 +89,7 @@
 }
 .cms-sidebar a[aria-current="page"] {
   color: var(--aegis-cyan);
-  background: #00f2ff0d;
+  background: color-mix(in oklch, var(--aegis-cyan) 5%, transparent);
 }
 .cms-sidebar-bottom {
   margin-top: auto;
@@ -196,8 +197,8 @@
 }
 .collection-list .search-bar__actions .pill[aria-expanded="true"] {
   color: var(--aegis-cyan);
-  border-color: #00f2ff66;
-  background: #00f2ff0a;
+  border-color: color-mix(in oklch, var(--aegis-cyan) 40%, transparent);
+  background: color-mix(in oklch, var(--aegis-cyan) 4%, transparent);
 }
 .collection-list .table {
   border-radius: 10px;
@@ -209,7 +210,7 @@
   border-top: 1px solid #22293680;
 }
 .collection-list .table tbody tr:hover td {
-  background: #00f2ff05;
+  background: color-mix(in oklch, var(--aegis-cyan) 2%, transparent);
 }
 @media (max-width: 600px) {
   .collection-list .list-header__content {
@@ -631,7 +632,7 @@ textarea:focus-visible {
 .article-visual-block .article-inline-text:focus {
   outline: 1px solid var(--aegis-cyan);
   outline-offset: 0;
-  background: #00f2ff04;
+  background: color-mix(in oklch, var(--aegis-cyan) 1.6%, transparent);
 }
 .article-visual-block .article-inline-heading {
   font-weight: 600;
@@ -721,7 +722,7 @@ textarea:focus-visible {
 }
 .article-block-actions button:hover {
   color: var(--aegis-cyan);
-  border-color: #00f2ff66;
+  border-color: color-mix(in oklch, var(--aegis-cyan) 40%, transparent);
 }
 .article-visual-block button:disabled {
   opacity: 0.35;
@@ -787,7 +788,7 @@ textarea:focus-visible {
 }
 .article-list-actions a:hover {
   color: var(--aegis-cyan);
-  background: #00f2ff0a;
+  background: color-mix(in oklch, var(--aegis-cyan) 4%, transparent);
 }
 .article-list-actions .article-delete:hover {
   color: #ff9d9d;

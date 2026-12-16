@@ -31,6 +31,11 @@ export async function AttributionDashboard() {
   const rows = new Map<string, CampaignRow>();
   let views = 0;
   let conversions = 0;
+  let faqOpens = 0;
+  let formStarts = 0;
+  let formSubmits = 0;
+  let audienceClicks = 0;
+  let pilotFallbacks = 0;
   for (const event of result.docs) {
     const campaign = event.utm_campaign || "(sans campagne)";
     const source = event.utm_source || "(inconnue)";
@@ -43,6 +48,21 @@ export async function AttributionDashboard() {
     if (event.eventType === "pilot_cta_click") {
       conversions += 1;
       row.conversions += 1;
+    }
+    if (event.eventType === "faq_item_open") faqOpens += 1;
+    if (event.eventType === "application_form_start") formStarts += 1;
+    if (event.eventType === "application_form_submit") formSubmits += 1;
+    if (
+      event.eventType === "audience_click_kubernetes" ||
+      event.eventType === "audience_click_devops_infogerance"
+    ) {
+      audienceClicks += 1;
+    }
+    if (
+      event.eventType === "pilot_cta_click_kubernetes" ||
+      event.eventType === "pilot_cta_click_devops_infogerance"
+    ) {
+      pilotFallbacks += 1;
     }
     rows.set(key, row);
   }
@@ -68,6 +88,11 @@ export async function AttributionDashboard() {
           ["Clics pilote", conversions],
           ["Taux de conversion", `${rate.toFixed(1)} %`],
           ["Campagnes", campaigns.length],
+          ["Clics audience", audienceClicks],
+          ["Ouvertures FAQ", faqOpens],
+          ["Formulaires démarrés", formStarts],
+          ["Candidatures envoyées", formSubmits],
+          ["Replis vers le pilote (persona)", pilotFallbacks],
         ].map(([label, value]) => (
           <section
             key={label}

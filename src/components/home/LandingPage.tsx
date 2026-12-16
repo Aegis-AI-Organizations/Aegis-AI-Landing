@@ -1,6 +1,7 @@
 "use client";
 import { SiteFooter, SiteNav } from "../site/Chrome";
 import { SmoothScroll } from "../site/motion";
+import { Audience } from "./sections/Audience";
 import { Faq } from "./sections/Faq";
 import { Hero } from "./sections/Hero";
 import { Pilot } from "./sections/Pilot";
@@ -17,6 +18,7 @@ export default function LandingPage() {
         <SiteNav page="home" />
         <main>
           <Hero />
+          <Audience />
           <Problem />
           <Story />
           <Tour />

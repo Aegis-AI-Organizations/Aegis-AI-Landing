@@ -83,11 +83,14 @@ export function validateApplicationInput(input: unknown): ValidationResult {
     company,
     companySize,
     kubernetesUsage,
-    responsibility,
-    availability,
     motivation,
   })) {
     if (!value) errors[key] = "required";
+  }
+  // Le formulaire pilote est raccourci et n'affiche pas ces deux champs.
+  if (formType !== "pilot") {
+    if (!responsibility) errors.responsibility = "required";
+    if (!availability) errors.availability = "required";
   }
   if (workEmail && !EMAIL.test(workEmail)) errors.workEmail = "invalid email";
   if (raw.acceptedContact !== true) errors.acceptedContact = "required";

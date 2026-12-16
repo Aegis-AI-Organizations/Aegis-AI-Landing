@@ -22,7 +22,9 @@ describe("localized root layout", () => {
     const metadata = await generateMetadata({
       params: Promise.resolve({ lang: "en" }),
     });
-    expect(metadata.title).toContain("Attack the clone");
+    expect(metadata.title).toContain(
+      "Kubernetes security, tested continuously",
+    );
     expect(metadata.alternates?.languages).toEqual({ fr: "/fr", en: "/en" });
   });
 });

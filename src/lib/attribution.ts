@@ -8,7 +8,20 @@ export const UTM_KEYS = [
 
 export type UtmKey = (typeof UTM_KEYS)[number];
 export type Attribution = Partial<Record<UtmKey, string>>;
-export type AttributionEventType = "attributed_page_view" | "pilot_cta_click";
+export const ATTRIBUTION_EVENT_TYPES = [
+  "attributed_page_view",
+  "pilot_cta_click",
+  "pilot_cta_click_kubernetes",
+  "pilot_cta_click_devops_infogerance",
+  "signup_cta_click_kubernetes",
+  "signup_cta_click_devops_infogerance",
+  "audience_click_kubernetes",
+  "audience_click_devops_infogerance",
+  "faq_item_open",
+  "application_form_start",
+  "application_form_submit",
+] as const;
+export type AttributionEventType = (typeof ATTRIBUTION_EVENT_TYPES)[number];
 
 export const ATTRIBUTION_STORAGE_KEY = "aegis:utm-attribution:v1";
 const MAX_VALUE_LENGTH = 160;

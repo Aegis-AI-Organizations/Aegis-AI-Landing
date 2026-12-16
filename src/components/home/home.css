@@ -1,6 +1,7 @@
 @import "./styles/base.css";
 @import "../site/nav.css";
 @import "./styles/hero.css";
+@import "./styles/audience.css";
 @import "./styles/problem.css";
 @import "./styles/story.css";
 @import "./styles/tour.css";
@@ -8,4 +9,7 @@
 @import "./styles/pilot.css";
 @import "./styles/faq.css";
 @import "../site/footer.css";
+@import "./styles/problems.css";
+@import "./styles/benefits.css";
+@import "./styles/persona-transparency.css";
 @import "../technology/technology.css";

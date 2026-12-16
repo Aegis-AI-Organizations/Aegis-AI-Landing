@@ -48,16 +48,16 @@ export function Anatomy() {
           </span>
         </>
       ),
-      title: t("Le correctif"),
+      title: t("Le correctif proposé"),
       text: t(
-        "La ligne de code ou de configuration à changer, prête à relire.",
+        "La ligne de code ou de configuration à changer, prête à relire et à appliquer par vos équipes.",
       ),
     },
     {
       code: <span className="ok">✓ {t("attaque rejouée : échec")}</span>,
       title: t("La validation"),
       text: t(
-        "L'attaque est rejouée sur le clone avec le correctif : elle doit échouer avant de vous être livrée.",
+        "L'attaque est rejouée sur le clone avec le correctif proposé : elle doit échouer avant que vos équipes ne l'appliquent.",
       ),
     },
   ];

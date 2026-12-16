@@ -95,7 +95,9 @@ html.lenis body {
 .lp .wrap {
   max-width: 1200px;
   margin: 0 auto;
-  padding-inline: max(20px, 4vw);
+  /* Le padding doit cesser de croître une fois que max-width plafonne la boîte,
+     sinon la colonne de contenu continue de rétrécir sur les très grands écrans. */
+  padding-inline: clamp(20px, 4vw, 48px);
 }
 .lp .mono {
   font-family: var(--mono);
