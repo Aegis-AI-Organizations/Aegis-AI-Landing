@@ -31,14 +31,14 @@ const commonFields: Field[] = [
   {
     name: "responsibility",
     label: "Responsabilité sur l’infrastructure",
+    admin: { description: "Non demandé par le formulaire pilote." },
     type: "textarea",
-    required: true,
   },
   {
     name: "availability",
     label: "Disponibilité",
+    admin: { description: "Non demandé par le formulaire pilote." },
     type: "textarea",
-    required: true,
   },
   {
     name: "motivation",
@@ -79,8 +79,10 @@ const notifyTeam: CollectionAfterChangeHook = async ({
     `Contact : ${doc.firstName} ${doc.lastName} <${doc.workEmail}>`,
     `Entreprise : ${doc.company}`,
     `Fonction : ${doc.role}`,
-    `Disponibilité : ${doc.availability}`,
-  ].join("\n");
+    doc.availability ? `Disponibilité : ${doc.availability}` : null,
+  ]
+    .filter(Boolean)
+    .join("\n");
   const sends: Promise<unknown>[] = [];
   if (destination) {
     sends.push(

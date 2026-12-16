@@ -2,15 +2,13 @@ import config from "@payload-config";
 import { getPayload } from "payload";
 import { NextRequest, NextResponse } from "next/server";
 import {
+  ATTRIBUTION_EVENT_TYPES,
   UTM_KEYS,
   sanitizeAttributionValue,
   type AttributionEventType,
 } from "@/lib/attribution";
 
-const EVENT_TYPES = new Set<AttributionEventType>([
-  "attributed_page_view",
-  "pilot_cta_click",
-]);
+const EVENT_TYPES = new Set<AttributionEventType>(ATTRIBUTION_EVENT_TYPES);
 
 function cleanPath(value: unknown) {
   if (typeof value !== "string") return undefined;

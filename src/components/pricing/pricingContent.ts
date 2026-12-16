@@ -139,7 +139,7 @@ export const pricingContent = {
       ["Revente MSP / MSSP", [false, false, false, true]],
     ] as [string, (string | boolean)[]][],
     productNote:
-      "Produit complet : agent Rust en lecture seule, clone isolé, attaques IA quotidiennes, preuve et correctif de chaque faille, console et rapports.",
+      "Produit complet : agent Rust en lecture seule, clone isolé, attaques IA quotidiennes, preuve et correctif proposé pour chaque faille, console et rapports.",
     faqLabel: "Questions",
     faqTitle: "Avant de",
     faqAccent: "choisir.",
@@ -273,7 +273,7 @@ export const pricingContent = {
       ["MSP / MSSP resale", [false, false, false, true]],
     ] as [string, (string | boolean)[]][],
     productNote:
-      "Full product: read-only Rust agent, isolated clone, daily AI attacks, proof and fix for every finding, console and reports.",
+      "Full product: read-only Rust agent, isolated clone, daily AI attacks, proof and a proposed fix for every finding, console and reports.",
     faqLabel: "Questions",
     faqTitle: "Before you",
     faqAccent: "choose.",

@@ -1,0 +1,49 @@
+/* Audience : aiguille les deux profils vers leur page dédiée, en entrées simples (pas des cartes). */
+.lp .sec.audience {
+  /* Asymétrique : le bandeau techno juste au-dessus est dense, il faut plus d'air
+     pour s'en détacher ; en dessous, le Problem ajoute déjà son propre padding. */
+  padding: var(--space-8) 0 var(--space-5);
+}
+.lp .audience-eyebrow {
+  display: block;
+  margin-bottom: var(--space-4);
+}
+.lp .audience-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-6);
+}
+.lp .audience-entry {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-3);
+}
+.lp .audience-entry .ic {
+  color: var(--accent-ink);
+  margin-bottom: var(--space-1);
+}
+.lp .audience-entry p {
+  color: var(--fg-2);
+  max-width: 38ch;
+}
+.lp .audience-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: var(--space-2);
+  font: 500 14px/1 var(--ui);
+  color: var(--accent-ink);
+}
+.lp .audience-entry .arr {
+  transition: transform 0.25s var(--snap);
+}
+.lp .audience-entry:hover .arr {
+  transform: translateX(3px);
+}
+@media (max-width: 860px) {
+  .lp .audience-grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-5);
+  }
+}

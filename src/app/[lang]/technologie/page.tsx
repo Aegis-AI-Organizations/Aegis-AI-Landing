@@ -11,8 +11,8 @@ export async function generateMetadata({
     title: lang === "en" ? "Technology — Aegis AI" : "Technologie — Aegis AI",
     description:
       lang === "en"
-        ? "Proof for every finding, a tested fix, the architecture and what Aegis AI supports today."
-        : "La preuve de chaque faille, un correctif testé, l’architecture et ce qu’Aegis AI prend en charge aujourd’hui.",
+        ? "Proof for every finding, a proposed and verified fix, the architecture and what Aegis AI supports today."
+        : "La preuve de chaque faille, un correctif proposé et vérifié, l’architecture et ce qu’Aegis AI prend en charge aujourd’hui.",
     alternates: {
       languages: { fr: "/fr/technologie", en: "/en/technologie" },
     },

@@ -4,7 +4,10 @@ import { FormEvent, useState } from "react";
 import Link from "next/link";
 import { CheckCircle2 } from "lucide-react";
 import { useLanguage } from "../../i18n/Language";
-import { attributionFieldsForSubmission } from "@/lib/attribution";
+import {
+  attributionFieldsForSubmission,
+  trackAttributionEvent,
+} from "@/lib/attribution";
 import type { ApplicationType } from "@/lib/application-forms";
 import { SiteFooter, SiteNav } from "../site/Chrome";
 import "../home/home.css";
@@ -133,6 +136,13 @@ export default function ApplicationForm({ type }: { type: ApplicationType }) {
   const [state, setState] = useState<"idle" | "sending" | "success" | "error">(
     "idle",
   );
+  const [started, setStarted] = useState(false);
+
+  function handleFormStart() {
+    if (started) return;
+    setStarted(true);
+    trackAttributionEvent("application_form_start", type);
+  }
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -156,6 +166,7 @@ export default function ApplicationForm({ type }: { type: ApplicationType }) {
       return;
     }
     form.reset();
+    trackAttributionEvent("application_form_submit", type);
     setState("success");
   }
 
@@ -204,7 +215,11 @@ export default function ApplicationForm({ type }: { type: ApplicationType }) {
             </span>
           </div>
         </section>
-        <form className="application-form" onSubmit={submit}>
+        <form
+          className="application-form"
+          onSubmit={submit}
+          onChange={handleFormStart}
+        >
           <p className="application-required">{copy.common.required}</p>
           <fieldset className="application-section">
             <legend className="h3">{copy.common.details}</legend>
@@ -285,22 +300,31 @@ export default function ApplicationForm({ type }: { type: ApplicationType }) {
                 required
               />
             </label>
-            <label>
-              {copy.common.responsibility}
-              <textarea
-                name="responsibility"
-                rows={3}
-                maxLength={500}
-                required
-              />
-            </label>
+            {type !== "pilot" && (
+              <label>
+                {copy.common.responsibility}
+                <textarea
+                  name="responsibility"
+                  rows={3}
+                  maxLength={500}
+                  required
+                />
+              </label>
+            )}
           </fieldset>
           <fieldset className="application-section">
             <legend className="h3">{copy.common.request}</legend>
-            <label>
-              {copy.common.availability}
-              <textarea name="availability" rows={3} maxLength={500} required />
-            </label>
+            {type !== "pilot" && (
+              <label>
+                {copy.common.availability}
+                <textarea
+                  name="availability"
+                  rows={3}
+                  maxLength={500}
+                  required
+                />
+              </label>
+            )}
             <label>
               {formCopy.motivation}
               <textarea name="motivation" rows={5} maxLength={2000} required />

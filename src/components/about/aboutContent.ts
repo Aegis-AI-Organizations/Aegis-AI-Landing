@@ -187,7 +187,7 @@ export const aboutContent: Record<
       {
         state: "now",
         label: "En cours",
-        text: "Les correctifs en pull request, et la bêta privée avec nos premiers pilotes.",
+        text: "Les correctifs proposés en pull request, et la bêta privée avec nos premiers pilotes.",
       },
       {
         state: "next",
@@ -268,7 +268,7 @@ export const aboutContent: Record<
       {
         state: "now",
         label: "In progress",
-        text: "Fixes as pull requests, and the private beta with our first pilots.",
+        text: "Proposed fixes as pull requests, and the private beta with our first pilots.",
       },
       {
         state: "next",

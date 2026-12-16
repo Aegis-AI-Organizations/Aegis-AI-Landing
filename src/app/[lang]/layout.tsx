@@ -45,12 +45,12 @@ export async function generateMetadata({
     metadataBase: new URL(process.env.SITE_URL || "http://localhost:3001"),
     title:
       lang === "en"
-        ? "Aegis AI — Attack the clone. Never production."
-        : "Aegis AI — Attaquez le clone. Jamais la production.",
+        ? "Aegis AI — Kubernetes security, tested continuously. Never on your production."
+        : "Aegis AI — La sécurité Kubernetes, testée en continu. Jamais sur votre production.",
     description:
       lang === "en"
-        ? "AI agents test an isolated copy of your infrastructure every day. Find your vulnerabilities before attackers do, with the fix ready to apply."
-        : "Des agents IA testent chaque jour une copie isolée de votre infrastructure. Trouvez vos failles avant les attaquants, avec la correction prête à appliquer.",
+        ? "Aegis reproduces your environments daily in an isolated space, where AI agents detect flaws, verify fixes, and generate actionable proof."
+        : "Aegis reproduit quotidiennement vos environnements dans un espace isolé, où des agents IA détectent les failles, vérifient les corrections et génèrent des preuves exploitables.",
     alternates: { languages: { fr: "/fr", en: "/en" } },
   };
 }

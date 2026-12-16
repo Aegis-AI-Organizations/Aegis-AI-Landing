@@ -54,4 +54,31 @@ describe("application form validation", () => {
       validateApplicationInput({ ...valid, formType: "newsletter" }),
     ).toEqual(expect.objectContaining({ success: false }));
   });
+
+  it("does not require responsibility/availability on the shortened pilot form", () => {
+    const result = validateApplicationInput({
+      ...valid,
+      responsibility: "",
+      availability: "",
+    });
+    expect(result.success).toBe(true);
+  });
+
+  it("still requires responsibility/availability on beta and UX forms", () => {
+    const result = validateApplicationInput({
+      ...valid,
+      formType: "beta",
+      responsibility: "",
+      availability: "",
+    });
+    expect(result).toEqual(
+      expect.objectContaining({
+        success: false,
+        errors: expect.objectContaining({
+          responsibility: "required",
+          availability: "required",
+        }),
+      }),
+    );
+  });
 });

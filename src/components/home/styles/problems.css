@@ -1,0 +1,45 @@
+/* Grille des quatre problèmes concrets, partagée entre les pages /kubernetes et /devops-infogerance. Entrées plates, pas de carte. */
+.lp .sec.problems {
+  /* Contenu court : un padding --sec-pad classique laisse un vide disproportionné en dessous. */
+  padding: var(--space-6) 0;
+}
+.lp .sec.problems .head {
+  /* Pas de colonne latérale ici : le titre occupe toute la largeur, comme la grille en dessous. */
+  grid-template-columns: 1fr;
+}
+.lp .problems-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-6);
+  margin-top: var(--space-6);
+}
+.lp .problem-card {
+  display: grid;
+  gap: var(--space-2);
+  align-content: start;
+}
+.lp .problem-card .ic {
+  color: var(--accent-ink);
+  margin-bottom: var(--space-1);
+}
+.lp .problem-card .n {
+  font: 500 var(--fs-h3) / 1 var(--display);
+  color: var(--fg-2);
+  font-variant-numeric: tabular-nums;
+}
+.lp .problem-card p {
+  color: var(--fg-2);
+}
+@media (max-width: 1100px) {
+  /* En dessous de 1100px, 4 colonnes deviennent trop étroites : le texte le plus long
+     bascule sur une ligne de plus que ses voisins avant que le point de rupture à 980px
+     n'arrive. On passe à 2 colonnes plus tôt pour garder de la marge. */
+  .lp .problems-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (max-width: 560px) {
+  .lp .problems-grid {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,32 @@
+/* Grille des trois bénéfices concrets, partagée entre les pages /kubernetes et /devops-infogerance. Entrées plates, pas de carte. */
+.lp .sec.benefits {
+  /* Contenu court : un padding --sec-pad classique laisse un vide disproportionné en dessous. */
+  padding: var(--space-6) 0;
+}
+.lp .sec.benefits .head {
+  /* Pas de colonne latérale ici : le titre occupe toute la largeur, comme la grille en dessous. */
+  grid-template-columns: 1fr;
+}
+.lp .benefits-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-6);
+  margin-top: var(--space-6);
+}
+.lp .benefit-card {
+  display: grid;
+  gap: var(--space-2);
+  align-content: start;
+}
+.lp .benefit-card .ic {
+  color: var(--accent-ink);
+  margin-bottom: var(--space-1);
+}
+.lp .benefit-card p {
+  color: var(--fg-2);
+}
+@media (max-width: 760px) {
+  .lp .benefits-grid {
+    grid-template-columns: 1fr;
+  }
+}

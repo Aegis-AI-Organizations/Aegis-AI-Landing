@@ -99,22 +99,22 @@ export function Hero() {
           className="h1 display"
           lines
           parts={[
-            t("Attaquez le clone."),
-            { text: t("Jamais la production."), tone: "em" },
+            t("La sécurité Kubernetes, testée en continu."),
+            { text: t("Jamais sur votre production."), tone: "em" },
           ]}
         />
         <Reveal as="p" className="lead" delay={0.35}>
           {t(
-            "Des agents IA testent chaque jour une copie isolée de votre infrastructure, et vous livrent la correction.",
+            "Aegis reproduit quotidiennement vos environnements dans un espace isolé, où des agents IA détectent les failles, vérifient les corrections et génèrent des preuves exploitables.",
           )}
         </Reveal>
         <Reveal className="actions" delay={0.5}>
           <PilotButton
-            label={t("Démarrer un pilote")}
+            label={t("Rejoindre le programme pilote")}
             href={`/${locale}/candidature/pilot`}
           />
-          <a className="btn ghost" href={`/${locale}#console`}>
-            {t("Voir la console")}
+          <a className="btn ghost" href={`/${locale}#fonctionnement`}>
+            {t("Découvrir le fonctionnement")}
           </a>
         </Reveal>
       </div>

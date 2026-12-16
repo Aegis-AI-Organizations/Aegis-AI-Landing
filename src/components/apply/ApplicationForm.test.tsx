@@ -14,9 +14,13 @@ vi.mock("../site/motion", () => ({
   useScrollTo: () => () => {},
 }));
 vi.mock("next/navigation", () => ({ usePathname: () => "/fr/candidature" }));
+const { trackAttributionEvent } = vi.hoisted(() => ({
+  trackAttributionEvent: vi.fn(),
+}));
 vi.mock("@/lib/attribution", async (original) => ({
   ...(await original<Record<string, unknown>>()),
   attributionFieldsForSubmission: () => ({ utm_source: "linkedin" }),
+  trackAttributionEvent,
 }));
 
 afterEach(() => {
@@ -46,8 +50,6 @@ describe("ApplicationForm", () => {
       company: "Aegis",
       companySize: "11-50",
       kubernetesUsage: "Trois clusters",
-      responsibility: "Responsable plateforme",
-      availability: "Mardi matin",
       motivation: "Tester la plateforme",
     };
     for (const [name, value] of Object.entries(values)) {
@@ -55,6 +57,12 @@ describe("ApplicationForm", () => {
         target: { value },
       });
     }
+    expect(document.querySelector('[name="responsibility"]')).toBeNull();
+    expect(document.querySelector('[name="availability"]')).toBeNull();
+    expect(trackAttributionEvent).toHaveBeenCalledExactlyOnceWith(
+      "application_form_start",
+      "pilot",
+    );
     fireEvent.click(document.querySelector('[name="acceptedContact"]')!);
     fireEvent.click(document.querySelector('[name="acceptedPrivacy"]')!);
     fireEvent.submit(document.querySelector("form")!);
@@ -73,6 +81,10 @@ describe("ApplicationForm", () => {
     expect(
       await screen.findByRole("heading", { name: "Demande reçue." }),
     ).toHaveFocus();
+    expect(trackAttributionEvent).toHaveBeenCalledWith(
+      "application_form_submit",
+      "pilot",
+    );
   });
 
   it("renders English UX copy", () => {

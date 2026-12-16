@@ -38,6 +38,39 @@ export const AttributionEvents: CollectionConfig = {
       options: [
         { label: "Visite attribuée", value: "attributed_page_view" },
         { label: "Clic pilote", value: "pilot_cta_click" },
+        {
+          label: "Clic pilote — Kubernetes",
+          value: "pilot_cta_click_kubernetes",
+        },
+        {
+          label: "Clic pilote — Infogérance",
+          value: "pilot_cta_click_devops_infogerance",
+        },
+        {
+          label: "Clic inscription — Kubernetes",
+          value: "signup_cta_click_kubernetes",
+        },
+        {
+          label: "Clic inscription — Infogérance",
+          value: "signup_cta_click_devops_infogerance",
+        },
+        {
+          label: "Clic audience — Kubernetes",
+          value: "audience_click_kubernetes",
+        },
+        {
+          label: "Clic audience — Infogérance",
+          value: "audience_click_devops_infogerance",
+        },
+        { label: "Ouverture FAQ", value: "faq_item_open" },
+        {
+          label: "Formulaire de candidature démarré",
+          value: "application_form_start",
+        },
+        {
+          label: "Candidature envoyée",
+          value: "application_form_submit",
+        },
       ],
     },
     { name: "path", label: "Page", type: "text", required: true },
