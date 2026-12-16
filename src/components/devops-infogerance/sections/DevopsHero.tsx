@@ -27,7 +27,7 @@ export function DevopsHero() {
         </Reveal>
         <Reveal className="actions" delay={0.45}>
           <PilotButton
-            label={t("Scanner mon parc gratuitement")}
+            label={t("Déployer un pilote sur mon parc")}
             href={signupHref(locale)}
             eventType={signupEventType(locale, "devops_infogerance")}
           />

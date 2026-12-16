@@ -26,7 +26,7 @@ describe("kubernetes page", () => {
     );
     const cta = within(
       container.querySelector(".tech-hero") as HTMLElement,
-    ).getByRole("link", { name: /Scanner mon cluster gratuitement/ });
+    ).getByRole("link", { name: /Tester Aegis sur mon cluster/ });
     expect(cta).toHaveAttribute("href", "/fr/candidature/pilot");
   });
 
