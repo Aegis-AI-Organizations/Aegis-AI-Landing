@@ -29,6 +29,9 @@ export async function generateMetadata({
       description,
       url: canonical,
       locale: lang === "en" ? "en_US" : "fr_FR",
+      images: [
+        { url: "/logo.png", width: 1024, height: 1024, alt: "Aegis AI" },
+      ],
     },
   };
 }

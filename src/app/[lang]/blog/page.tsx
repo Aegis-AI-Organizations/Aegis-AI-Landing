@@ -12,15 +12,28 @@ export async function generateMetadata({
   params: Promise<{ lang: string }>;
 }): Promise<Metadata> {
   const { lang } = await params;
+  const title = lang === "fr" ? "Le journal — Aegis AI" : "Journal — Aegis AI";
+  const description =
+    lang === "fr"
+      ? "Retours de terrain, guides et nouveautés pour sécuriser votre infrastructure avec Aegis AI."
+      : "Security research, product updates and guides from Aegis AI.";
+  const canonical = `/${lang}/blog`;
   return {
-    title: lang === "fr" ? "Le journal — Aegis AI" : "Journal — Aegis AI",
-    description:
-      lang === "fr"
-        ? "Retours de terrain, guides et nouveautés pour sécuriser votre infrastructure avec Aegis AI."
-        : "Security research, product updates and guides from Aegis AI.",
+    title,
+    description,
     alternates: {
-      canonical: `/${lang}/blog`,
+      canonical,
       languages: { fr: "/fr/blog", en: "/en/blog" },
+    },
+    openGraph: {
+      type: "website",
+      title,
+      description,
+      url: canonical,
+      locale: lang === "en" ? "en_US" : "fr_FR",
+      images: [
+        { url: "/logo.png", width: 1024, height: 1024, alt: "Aegis AI" },
+      ],
     },
   };
 }
